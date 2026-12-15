@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROC Curve Generator Studio | Project 020</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-purple-600 flex items-center justify-center text-xl shadow-lg shadow-sky-500/20">
+                    📈
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-sky-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+                        ROC Curve Generator Studio
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 020 · AUC-ROC Discrimination, Score Overlap & Youden's J Optimizer</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="snapOptimalThreshold()" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Snap Optimal J
+                </button>
+                <button onclick="toggleSweepAnimation()" id="btn-sweep" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/20">
+                    <i data-lucide="play" class="w-3.5 h-3.5" id="sweep-icon"></i> <span id="sweep-text">Sweep τ</span>
+                </button>
+                <button onclick="resetSimulator()" title="Reset" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Area Under Curve (AUC)</div>
+                <div class="text-2xl font-bold font-mono text-sky-400 mt-1" id="kpi-auc">0.9227</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-auc-grade">Excellent Discrimination</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Gini Coefficient</div>
+                <div class="text-2xl font-bold font-mono text-purple-400 mt-1" id="kpi-gini">0.8454</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">2 × AUC − 1</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">TPR (Sensitivity) @ τ</div>
+                <div class="text-2xl font-bold font-mono text-emerald-400 mt-1" id="kpi-tpr">84.0%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-tpr-sub">True Positives Caught</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">FPR (1 − Specificity) @ τ</div>
+                <div class="text-2xl font-bold font-mono text-rose-400 mt-1" id="kpi-fpr">14.2%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">False Alarm Rate</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Youden's J Statistic</div>
+                <div class="text-2xl font-bold font-mono text-amber-400 mt-1" id="kpi-youden">0.698</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-opt-tau">Optimal τ* = 0.50</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Interactive ROC Curve (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📈</span>
+                            <h2 class="text-base font-bold text-white">Receiver Operating Characteristic (ROC) Curve</h2>
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-amber-950 text-amber-300 border border-amber-800" id="badge-operating">
+                            τ = 0.50 | (0.14, 0.84)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Every threshold τ maps to one point (FPR, TPR) on the curve. Drag the decision threshold slider or change class separation $d'$ below to see how the curve responds.
+                    </p>
+                    <div class="h-80 relative">
+                        <canvas id="chart-roc"></canvas>
+                    </div>
+                </div>
+
+                <!-- Class Score Distribution Overlap -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📊</span>
+                            <h2 class="text-base font-bold text-white">Class Probability Score Distributions</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Cutoff Line: τ = <strong class="text-amber-400" id="lbl-dist-tau">0.50</strong></span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Scores to the right of the yellow cutoff line are predicted Positive. Overlapping tails create False Positives (blue right of τ) and False Negatives (pink left of τ).
+                    </p>
+                    <div class="h-52 relative">
+                        <canvas id="chart-dist"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Controls & Confusion Matrix (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Interactive Controls Card -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i> Threshold & Classifier Parameters
+                    </h3>
+
+                    <!-- Preset Model Selector -->
+                    <div class="space-y-1.5 text-xs">
+                        <label class="text-slate-300 font-medium">Model / Separability Preset:</label>
+                        <select id="sel-preset" onchange="applyPreset()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <option value="logreg">Project 020 Baseline (Logistic Regression · AUC ~0.92)</option>
+                            <option value="rf">Strong Classifier (Random Forest · AUC ~0.96)</option>
+                            <option value="weak">Noisy / Weak Classifier (AUC ~0.72)</option>
+                            <option value="random">Random Guessing Baseline (AUC = 0.50)</option>
+                        </select>
+                    </div>
+
+                    <!-- Threshold Slider -->
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Decision Threshold (τ):</label>
+                            <span class="font-mono text-amber-400 font-bold" id="lbl-tau">0.50</span>
+                        </div>
+                        <input type="range" id="inp-tau" min="0.01" max="0.99" step="0.01" value="0.50" oninput="onThresholdChange(this.value)" class="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>0.01 (Flag Almost All)</span>
+                            <span>0.50</span>
+                            <span>0.99 (Very Strict)</span>
+                        </div>
+                    </div>
+
+                    <!-- Class Separability d' Slider -->
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Class Separability (d' Signal Strength):</label>
+                            <span class="font-mono text-sky-400 font-bold" id="lbl-sep">2.00</span>
+                        </div>
+                        <input type="range" id="inp-sep" min="0.0" max="3.5" step="0.1" value="2.0" oninput="onSeparabilityChange(this.value)" class="w-full accent-sky-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>0.0 (Overlap / Chance)</span>
+                            <span>2.0</span>
+                            <span>3.5 (Near Perfect)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live 2x2 Confusion Matrix at Threshold tau -->
+                <div class="glass-panel p-5 rounded-2xl space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="grid" class="w-4 h-4 text-emerald-400"></i> Live Confusion Matrix (N = 300 Test)
+                        </h3>
+                        <span class="text-xs font-mono text-slate-400" id="cm-acc-tag">Acc: 84.7%</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-emerald-300">True Positive (TP)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-tp">126</div>
+                            <div class="text-[10px] text-slate-400">Actual + | Pred +</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-rose-300">False Positive (FP)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-fp">21</div>
+                            <div class="text-[10px] text-slate-400">Actual − | Pred +</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-amber-300">False Negative (FN)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-fn">24</div>
+                            <div class="text-[10px] text-slate-400">Actual + | Pred −</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-sky-300">True Negative (TN)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-tn">129</div>
+                            <div class="text-[10px] text-slate-400">Actual − | Pred −</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+                        <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400">Precision</div>
+                            <div class="font-mono font-bold text-cyan-300" id="metric-prec">85.7%</div>
+                        </div>
+                        <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400">Specificity</div>
+                            <div class="font-mono font-bold text-indigo-300" id="metric-spec">86.0%</div>
+                        </div>
+                        <div class="bg-slate-900/80 p-2 rounded-lg border border-slate-800">
+                            <div class="text-[10px] text-slate-400">F1-Score</div>
+                            <div class="font-mono font-bold text-purple-300" id="metric-f1">84.8%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Insight Card -->
+                <div class="glass-panel p-4 rounded-xl border-l-4 border-sky-500 text-xs text-slate-300 leading-relaxed">
+                    <div class="font-bold text-sky-300 uppercase tracking-wide text-[10px] mb-1 flex items-center gap-1">
+                        <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-400"></i> Interpreting AUC-ROC
+                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        <strong>AUC</strong> equals the probability that a randomly chosen positive instance receives a higher predicted score than a randomly chosen negative instance. Unlike accuracy, AUC is completely <strong>threshold-invariant</strong>.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 020 ROC Curve Generator
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        let separability = 2.02; // calibrated so AUC ~ 0.923 matching Project 020 baseline
+        let threshold = 0.50;
+        let sweepInterval = null;
+        let rocChart = null;
+        let distChart = null;
+
+        // Standard Normal PDF & CDF
+        function normalPDF(x, mean, std) {
+            const z = (x - mean) / std;
+            return Math.exp(-0.5 * z * z) / (std * Math.sqrt(2 * Math.PI));
+        }
+
+        function normalCDF(x) {
+            const t = 1 / (1 + 0.2316419 * Math.abs(x));
+            const d = 0.3989423 * Math.exp(-x * x / 2);
+            let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+            if (x > 0) prob = 1 - prob;
+            return prob;
+        }
+
+        // Map probability score s in [0, 1] via logit transform to Gaussian signal distributions
+        // Negative class centered at -d'/2, Positive class centered at +d'/2 with std=1
+        function getRatesAtThreshold(tau, dPrime) {
+            const clampedTau = Math.min(0.999, Math.max(0.001, tau));
+            const logit = Math.log(clampedTau / (1 - clampedTau));
+            const meanNeg = -dPrime / 2;
+            const meanPos = dPrime / 2;
+            const std = 1.0;
+
+            const fpr = 1 - normalCDF((logit - meanNeg) / std);
+            const tpr = 1 - normalCDF((logit - meanPos) / std);
+            return { fpr, tpr };
+        }
+
+        function computeFullROC(dPrime) {
+            const points = [];
+            const steps = 120;
+            let bestJ = -Infinity;
+            let optTau = 0.50;
+            let optPoint = { fpr: 0, tpr: 0 };
+
+            // Sweep threshold from 0.999 down to 0.001 so curve goes from (0,0) to (1,1)
+            for (let i = 0; i <= steps; i++) {
+                const t = 0.999 - (i / steps) * 0.998;
+                const { fpr, tpr } = getRatesAtThreshold(t, dPrime);
+                points.push({ x: fpr, y: tpr, tau: t });
+                const j = tpr - fpr;
+                if (j > bestJ) {
+                    bestJ = j;
+                    optTau = t;
+                    optPoint = { fpr, tpr };
+                }
+            }
+
+            // Trapezoidal AUC integration
+            let aucVal = 0;
+            for (let i = 1; i < points.length; i++) {
+                const dx = points[i].x - points[i - 1].x;
+                const avgY = 0.5 * (points[i].y + points[i - 1].y);
+                aucVal += dx * avgY;
+            }
+
+            return { points, aucVal, bestJ, optTau, optPoint };
+        }
+
+        function updateAll() {
+            const { points, aucVal, bestJ, optTau, optPoint } = computeFullROC(separability);
+            const { fpr, tpr } = getRatesAtThreshold(threshold, separability);
+            const gini = 2 * aucVal - 1;
+            const youden = tpr - fpr;
+
+            // Update KPIs
+            document.getElementById('kpi-auc').textContent = aucVal.toFixed(4);
+            document.getElementById('kpi-gini').textContent = gini.toFixed(4);
+            document.getElementById('kpi-tpr').textContent = `${(tpr * 100).toFixed(1)}%`;
+            document.getElementById('kpi-fpr').textContent = `${(fpr * 100).toFixed(1)}%`;
+            document.getElementById('kpi-youden').textContent = youden.toFixed(3);
+            document.getElementById('kpi-opt-tau').textContent = `Optimal τ* = ${optTau.toFixed(2)}`;
+
+            let grade = "Random Guessing";
+            if (aucVal >= 0.90) grade = "Excellent Discrimination";
+            else if (aucVal >= 0.80) grade = "Good Discrimination";
+            else if (aucVal >= 0.70) grade = "Fair Discrimination";
+            else if (aucVal >= 0.55) grade = "Weak Discrimination";
+            document.getElementById('kpi-auc-grade').textContent = grade;
+
+            document.getElementById('badge-operating').textContent = `τ = ${threshold.toFixed(2)} | (${fpr.toFixed(2)}, ${tpr.toFixed(2)})`;
+            document.getElementById('lbl-dist-tau').textContent = threshold.toFixed(2);
+
+            // Confusion Matrix on N=300 balanced test samples (matching Project 020)
+            const totalPos = 150;
+            const totalNeg = 150;
+            const tp = Math.round(tpr * totalPos);
+            const fn = totalPos - tp;
+            const fp = Math.round(fpr * totalNeg);
+            const tn = totalNeg - fp;
+
+            document.getElementById('cm-tp').textContent = tp;
+            document.getElementById('cm-fp').textContent = fp;
+            document.getElementById('cm-fn').textContent = fn;
+            document.getElementById('cm-tn').textContent = tn;
+
+            const acc = (tp + tn) / (totalPos + totalNeg);
+            const prec = (tp + fp) > 0 ? tp / (tp + fp) : 0;
+            const spec = (tn + fp) > 0 ? tn / (tn + fp) : 0;
+            const f1 = (prec + tpr) > 0 ? (2 * prec * tpr) / (prec + tpr) : 0;
+
+            document.getElementById('cm-acc-tag').textContent = `Acc: ${(acc * 100).toFixed(1)}%`;
+            document.getElementById('metric-prec').textContent = `${(prec * 100).toFixed(1)}%`;
+            document.getElementById('metric-spec').textContent = `${(spec * 100).toFixed(1)}%`;
+            document.getElementById('metric-f1').textContent = `${(f1 * 100).toFixed(1)}%`;
+
+            renderROCChart(points, aucVal, { x: fpr, y: tpr }, { x: optPoint.fpr, y: optPoint.tpr });
+            renderDistChart();
+        }
+
+        function renderROCChart(rocPoints, aucVal, activePt, optPt) {
+            const ctx = document.getElementById('chart-roc').getContext('2d');
+            if (rocChart) rocChart.destroy();
+
+            rocChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: `ROC Curve (AUC = ${aucVal.toFixed(4)})`,
+                            data: rocPoints,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.14)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.25,
+                            pointRadius: 0,
+                            order: 3
+                        },
+                        {
+                            label: 'Random Baseline (AUC = 0.50)',
+                            data: [{ x: 0, y: 0 }, { x: 1, y: 1 }],
+                            borderColor: '#64748b',
+                            borderDash: [6, 6],
+                            borderWidth: 1.5,
+                            fill: false,
+                            pointRadius: 0,
+                            order: 4
+                        },
+                        {
+                            label: 'Optimal Youden J',
+                            data: [optPt],
+                            type: 'scatter',
+                            backgroundColor: '#10b981',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 7,
+                            order: 2
+                        },
+                        {
+                            label: `Active Operating Point (τ=${threshold.toFixed(2)})`,
+                            data: [activePt],
+                            type: 'scatter',
+                            backgroundColor: '#facc15',
+                            borderColor: '#0f172a',
+                            borderWidth: 2,
+                            pointRadius: 9,
+                            pointHoverRadius: 11,
+                            order: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1,
+                            title: { display: true, text: 'False Positive Rate (1 − Specificity)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        y: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1.02,
+                            title: { display: true, text: 'True Positive Rate (Sensitivity)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderDistChart() {
+            const bins = 60;
+            const negData = [];
+            const posData = [];
+            const meanNeg = -separability / 2;
+            const meanPos = separability / 2;
+            let maxDensity = 0;
+
+            for (let i = 1; i < bins; i++) {
+                const p = i / bins;
+                const logit = Math.log(p / (1 - p));
+                const jacobian = 1 / (p * (1 - p));
+                // Smooth clamped density on probability domain
+                const dNeg = Math.min(4.5, normalPDF(logit, meanNeg, 1.0) * jacobian * 0.25);
+                const dPos = Math.min(4.5, normalPDF(logit, meanPos, 1.0) * jacobian * 0.25);
+                negData.push({ x: p, y: dNeg });
+                posData.push({ x: p, y: dPos });
+                maxDensity = Math.max(maxDensity, dNeg, dPos);
+            }
+
+            const cutoffLine = [
+                { x: threshold, y: 0 },
+                { x: threshold, y: Math.max(1.2, maxDensity * 1.05) }
+            ];
+
+            const ctx = document.getElementById('chart-dist').getContext('2d');
+            if (distChart) distChart.destroy();
+
+            distChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Actual Negative (Class 0)',
+                            data: negData,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.22)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Actual Positive (Class 1)',
+                            data: posData,
+                            borderColor: '#ec4899',
+                            backgroundColor: 'rgba(236, 72, 153, 0.22)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2,
+                            pointRadius: 0
+                        },
+                        {
+                            label: `Cutoff τ = ${threshold.toFixed(2)}`,
+                            data: cutoffLine,
+                            borderColor: '#facc15',
+                            borderDash: [5, 4],
+                            borderWidth: 2.5,
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 10 } } }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1,
+                            title: { display: true, text: 'Predicted Probability P(y = 1 | x)', color: '#94a3b8', font: { size: 10 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        },
+                        y: {
+                            display: false,
+                            min: 0
+                        }
+                    }
+                }
+            });
+        }
+
+        function onThresholdChange(val) {
+            threshold = parseFloat(val);
+            document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+            updateAll();
+        }
+
+        function onSeparabilityChange(val) {
+            separability = parseFloat(val);
+            document.getElementById('lbl-sep').textContent = separability.toFixed(2);
+            updateAll();
+        }
+
+        function applyPreset() {
+            const preset = document.getElementById('sel-preset').value;
+            if (preset === 'logreg') separability = 2.02;
+            else if (preset === 'rf') separability = 2.48;
+            else if (preset === 'weak') separability = 0.85;
+            else separability = 0.0;
+
+            document.getElementById('inp-sep').value = separability;
+            document.getElementById('lbl-sep').textContent = separability.toFixed(2);
+            updateAll();
+        }
+
+        function snapOptimalThreshold() {
+            const { optTau } = computeFullROC(separability);
+            threshold = Math.min(0.99, Math.max(0.01, parseFloat(optTau.toFixed(2))));
+            document.getElementById('inp-tau').value = threshold;
+            document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+            updateAll();
+        }
+
+        function toggleSweepAnimation() {
+            if (sweepInterval) {
+                clearInterval(sweepInterval);
+                sweepInterval = null;
+                document.getElementById('sweep-text').textContent = 'Sweep τ';
+                document.getElementById('sweep-icon').setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            } else {
+                document.getElementById('sweep-text').textContent = 'Pause';
+                document.getElementById('sweep-icon').setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+                let dir = 1;
+                sweepInterval = setInterval(() => {
+                    threshold += dir * 0.02;
+                    if (threshold >= 0.97) { threshold = 0.97; dir = -1; }
+                    if (threshold <= 0.03) { threshold = 0.03; dir = 1; }
+                    document.getElementById('inp-tau').value = threshold.toFixed(2);
+                    document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+                    updateAll();
+                }, 80);
+            }
+        }
+
+        function resetSimulator() {
+            if (sweepInterval) toggleSweepAnimation();
+            document.getElementById('sel-preset').value = 'logreg';
+            separability = 2.02;
+            threshold = 0.50;
+            document.getElementById('inp-sep').value = separability;
+            document.getElementById('lbl-sep').textContent = separability.toFixed(2);
+            document.getElementById('inp-tau').value = threshold;
+            document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+            updateAll();
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            updateAll();
+        };
+    </script>
+</body>
+</html>
