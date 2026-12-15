@@ -46,7 +46,7 @@ Most machine learning resources offer either abstract theory or fragmented code 
 * 🐍 **Executable Python Scripts (`main.py`)**: Clean, dependency-resolved code ready to run directly in terminal.
 * 📓 **Interactive Jupyter Notebooks (`notebook.ipynb`)**: Pre-built with problem framing, execution blocks, and visual plots for Google Colab or VS Code.
 * 🏗️ **Architectural Blueprints (`README.md`)**: Each project specifies Problem Framing, Baseline Models, Evaluation Metrics, Dataset Ideas, and 4 Production Upgrade Paths.
-* 🌐 **Interactive Streamlit Web Apps (`app.py`)**: Live visual parameter tuning, metrics monitoring, and interactive regression plots.
+* 🌐 **Interactive Streamlit & Standalone Web Apps (`app.py` / `index.html`)**: Live visual parameter tuning, metrics monitoring, 3D WebGL visualizations, and interactive plots.
 * 🗂️ **Zero Bloat & 100% Offline-Friendly**: Clean, modular structure without unnecessary heavy dependencies.
 
 ---
@@ -154,7 +154,7 @@ Not sure where to begin? Follow these recommended mastery pathways:
 
 ## 🌐 Interactive Web Dashboards
 
-Selected projects include interactive **Streamlit web applications** featuring live parameter tuning and real-time visualization:
+Selected projects include interactive **Streamlit web applications (`app.py`)** and **zero-dependency browser / Three.js 3D UIs (`index.html`)** featuring live parameter tuning and real-time visualization:
 
 * 🏡 **[Project 0001: House Price Valuation Dashboard](01_Machine_Learning_Basic_Projects/PROJECT_0001_linear_regression_model_for_predicting_house_prices/app.py)**  
   * Real-time property parameter sliders (Square Footage, Presets)
@@ -226,6 +226,71 @@ Selected projects include interactive **Streamlit web applications** featuring l
   * Dynamic real-time inference playground with batch CSV scoring
   * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0010_gradient_boosting_algorithm_implementation/app.py`
 
+* 🚨 **[Project 0011: Statistical Anomaly Detection Studio](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/app.py)**  
+  * Parametric Z-Score, Modified Z-Score (MAD), Tukey IQR, Mahalanobis Distance, and Minimum Covariance Determinant (MCD)
+  * Multi-method consensus voting, 2D confidence ellipses, and streaming Bollinger Band telemetry
+  * Custom CSV outlier scanner with real-time live inference and contribution explainer
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/app.py`
+
+* 🎬 **[Project 0012: Movie Recommendation System Studio](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/index.html)**  
+  * User-based (Top-Peer & Weighted Consensus) and Item-based collaborative filtering with Cosine Similarity
+  * Interactive user-preference lab, Plotly similarity heatmaps, and live editable rating matrix
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/app.py`
+
+* 🔬 **[Project 0013: Principal Component Analysis (PCA) Studio](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/app.py)**  
+  * Scree plots, loading biplots, image compression reconstruction curves, and first-principles SVD verification
+  * Downstream ML benchmarking comparing raw vs. dimensionality-reduced feature spaces
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/app.py`
+
+* 🎛️ **[Project 0014: Feature Selection Techniques Studio](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/app.py)**  
+  * Filter, Wrapper (RFE / RFECV / Sequential), Embedded (L1 Regularization Paths), and Consensus feature selection
+  * Multicollinearity pruning, selection stability metrics, and downstream benchmark comparisons
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/app.py`
+
+* 🧊 **[Project 0015: 3D Cross-Validation Visualizer](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/app.py)** • **[3D Three.js WebGL Studio](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/index.html)**  
+  * Hardware-accelerated Three.js 3D fold slices, 3D PCA feature clouds, decision planes, and 3D accuracy podiums
+  * Side-by-side comparison of Stratified K-Fold, Standard K-Fold, ShuffleSplit, and TimeSeriesSplit
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/app.py`
+
+* ⚡ **[Project 0016: Grid Search Hyperparameter Tuning Studio](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/index.html)**  
+  * Interactive 2D heatmaps, 3D response surfaces, and multi-dimensional parallel coordinate sweeps
+  * Overfitting train-vs-validation checks, confusion matrix, ROC curves, and live diagnostic simulator
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/app.py`
+
+* 🔮 **[Project 0017: Bayesian Hyperparameter Optimization Studio](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/index.html)**  
+  * Gaussian Process surrogate ($Mat\acute{e}rn\ \nu=2.5$) with $\pm 1.96\sigma$ epistemic uncertainty bands and 3D posterior manifolds
+  * Expected Improvement (EI), Upper Confidence Bound (UCB), and Probability of Improvement (PI) acquisition curves
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/app.py`
+
+* 📊 **[Project 0018: Correlation Analysis Studio](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/index.html)**  
+  * Pearson, Spearman, and Kendall correlation heatmaps with p-value significance matrices
+  * Bivariate OLS scatter plots, 3D feature manifolds, Variance Inflation Factor (VIF) diagnostics, and CSV upload
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/app.py`
+
+* 🎯 **[Project 0019: Confusion Matrix Diagnostic Studio](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/index.html)**  
+  * Normalized confusion matrices, per-class decomposition, error-space scatter inspection, and MCC / Cohen's Kappa
+  * Interactive decision threshold tuning ($\tau$), ROC/PR trade-off curves, and theoretical cost sandbox
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/app.py`
+
+* 📈 **[Project 0020: ROC Curve Generator & Threshold Studio](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/index.html)**  
+  * Multi-model ROC comparison (AUC-ROC, Gini), Youden's $J$ optimal threshold snapping, and class score overlap histograms
+  * 3D ROC-threshold manifold ($\text{FPR} \times \text{TPR} \times \tau$), KS separation plots, and CSV threshold export
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/app.py`
+
+* 🎯 **[Project 0021: Precision-Recall Curve Plotter Studio](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/index.html)**  
+  * Average Precision (AP), Iso-$F_1$ contour curves, $F_\beta$ priority optimization, and PR vs. ROC imbalance diagnostics
+  * 3D Precision-Recall-Threshold manifold, precision/recall vs. cutoff curves, and CSV export
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/app.py`
+
+* 📉 **[Project 0022: Learning Curve & Bias-Variance Studio](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/app.py)** • **[Standalone Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/index.html)**  
+  * Cross-validated learning curves with $\pm 1\sigma$ confidence bands and automated High Bias / High Variance diagnosis
+  * Multi-model sample efficiency comparison, `validation_curve` complexity sweeps, and fit latency profiling
+  * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/app.py`
+
+* 🕸️ **[Project 0401: Node Classification GNN Studio](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py)** • **[Category 11 GNN WebGL Studio](11_Graph_Neural_Networks_Projects/index.html)**  
+  * Interactive graph topology and node classification workbench across network benchmarks
+  * *Run with:* `streamlit run 11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py`
+
 ---
 
 ## 📚 Complete Project Directory (All 1,000 Projects)
@@ -247,18 +312,18 @@ Selected projects include interactive **Streamlit web applications** featuring l
 | 0008 | [Support vector machine for classification](01_Machine_Learning_Basic_Projects/PROJECT_0008_support_vector_machine_for_classification/README.md) | `Intermediate` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0008_support_vector_machine_for_classification/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0008_support_vector_machine_for_classification/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0008_support_vector_machine_for_classification/app.py) |
 | 0009 | [Random forest classifier](01_Machine_Learning_Basic_Projects/PROJECT_0009_random_forest_classifier/README.md) | `Intermediate` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0009_random_forest_classifier/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0009_random_forest_classifier/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0009_random_forest_classifier/app.py) |
 | 0010 | [Gradient boosting algorithm implementation](01_Machine_Learning_Basic_Projects/PROJECT_0010_gradient_boosting_algorithm_implementation/README.md) | `Intermediate` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0010_gradient_boosting_algorithm_implementation/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0010_gradient_boosting_algorithm_implementation/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0010_gradient_boosting_algorithm_implementation/app.py) |
-| 0011 | [Anomaly detection using statistics](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/notebook.ipynb) |
-| 0012 | [Simple recommendation system](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/notebook.ipynb) |
-| 0013 | [Principal component analysis implementation](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/notebook.ipynb) |
-| 0014 | [Feature selection techniques](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/notebook.ipynb) |
-| 0015 | [Cross-validation implementation](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/notebook.ipynb) |
-| 0016 | [Grid search for hyperparameter tuning](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/notebook.ipynb) |
-| 0017 | [Bayesian optimization for hyperparameters](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/notebook.ipynb) |
-| 0018 | [Correlation analysis tool](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/notebook.ipynb) |
-| 0019 | [Confusion matrix visualization](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/notebook.ipynb) |
-| 0020 | [ROC curve generator](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/notebook.ipynb) |
-| 0021 | [Precision-recall curve plotter](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/notebook.ipynb) |
-| 0022 | [Learning curve visualizations](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/notebook.ipynb) |
+| 0011 | [Anomaly detection using statistics](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0011_anomaly_detection_using_statistics/app.py) |
+| 0012 | [Simple recommendation system](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0012_simple_recommendation_system/index.html) |
+| 0013 | [Principal component analysis implementation](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0013_principal_component_analysis_implementation/app.py) |
+| 0014 | [Feature selection techniques](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0014_feature_selection_techniques/app.py) |
+| 0015 | [Cross-validation implementation](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/app.py) • [🧊 3D Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/index.html) |
+| 0016 | [Grid search for hyperparameter tuning](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0016_grid_search_for_hyperparameter_tuning/index.html) |
+| 0017 | [Bayesian optimization for hyperparameters](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/index.html) |
+| 0018 | [Correlation analysis tool](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0018_correlation_analysis_tool/index.html) |
+| 0019 | [Confusion matrix visualization](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0019_confusion_matrix_visualization/index.html) |
+| 0020 | [ROC curve generator](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/index.html) |
+| 0021 | [Precision-recall curve plotter](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0021_precision_recall_curve_plotter/index.html) |
+| 0022 | [Learning curve visualizations](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/notebook.ipynb) • [🌐 Web App](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/app.py) • [🖥️ Web UI](01_Machine_Learning_Basic_Projects/PROJECT_0022_learning_curve_visualizations/index.html) |
 | 0023 | [Data normalization techniques](01_Machine_Learning_Basic_Projects/PROJECT_0023_data_normalization_techniques/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0023_data_normalization_techniques/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0023_data_normalization_techniques/notebook.ipynb) |
 | 0024 | [Feature engineering toolkit](01_Machine_Learning_Basic_Projects/PROJECT_0024_feature_engineering_toolkit/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0024_feature_engineering_toolkit/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0024_feature_engineering_toolkit/notebook.ipynb) |
 | 0025 | [Time series forecasting with ARIMA](01_Machine_Learning_Basic_Projects/PROJECT_0025_time_series_forecasting_with_arima/README.md) | `Beginner` | [🐍 Script](01_Machine_Learning_Basic_Projects/PROJECT_0025_time_series_forecasting_with_arima/main.py) • [📓 Notebook](01_Machine_Learning_Basic_Projects/PROJECT_0025_time_series_forecasting_with_arima/notebook.ipynb) |
@@ -718,7 +783,7 @@ Selected projects include interactive **Streamlit web applications** featuring l
 
 | # | Project Title | Difficulty | Executable Assets |
 |---|---|:---:|:---|
-| 0401 | [Node classification implementation](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/README.md) | `Applied` | [🐍 Script](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/main.py) • [📓 Notebook](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/notebook.ipynb) |
+| 0401 | [Node classification implementation](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/README.md) | `Applied` | [🐍 Script](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/main.py) • [📓 Notebook](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/notebook.ipynb) • [🌐 Web App](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py) |
 | 0402 | [Link prediction in graphs](11_Graph_Neural_Networks_Projects/PROJECT_0402_link_prediction_in_graphs/README.md) | `Applied` | [🐍 Script](11_Graph_Neural_Networks_Projects/PROJECT_0402_link_prediction_in_graphs/main.py) • [📓 Notebook](11_Graph_Neural_Networks_Projects/PROJECT_0402_link_prediction_in_graphs/notebook.ipynb) |
 | 0403 | [Graph clustering implementation](11_Graph_Neural_Networks_Projects/PROJECT_0403_graph_clustering_implementation/README.md) | `Applied` | [🐍 Script](11_Graph_Neural_Networks_Projects/PROJECT_0403_graph_clustering_implementation/main.py) • [📓 Notebook](11_Graph_Neural_Networks_Projects/PROJECT_0403_graph_clustering_implementation/notebook.ipynb) |
 | 0404 | [Community detection in graphs](11_Graph_Neural_Networks_Projects/PROJECT_0404_community_detection_in_graphs/README.md) | `Applied` | [🐍 Script](11_Graph_Neural_Networks_Projects/PROJECT_0404_community_detection_in_graphs/main.py) • [📓 Notebook](11_Graph_Neural_Networks_Projects/PROJECT_0404_community_detection_in_graphs/notebook.ipynb) |
