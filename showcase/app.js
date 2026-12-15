@@ -24,6 +24,7 @@ const SVG_ICONS = {
 
   // Asset Badges
   studio: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`,
+  webUI: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
   python: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.91 0c-3.15 0-5.07.72-5.07 3.32v2.45h5.17v.75H4.82C2.18 6.52 0 8.04 0 11.23c0 3.2 2.18 4.67 4.82 4.67h1.49v-2.2c0-2.02 1.77-3.72 3.79-3.72h5.16v-.75H10.1v-2.7c0-2.43 1.93-3.72 5.07-3.72 2.94 0 4.9.72 4.9 3.03H17.8c0-1.07-.84-1.84-2.13-1.84h-3.76zM8.3 1.83a.92.92 0 1 1 0 1.84.92.92 0 0 1 0-1.84zm3.79 12.98c-2.02 0-3.79 1.7-3.79 3.72v2.2h1.49c2.64 0 4.82-1.47 4.82-4.67 0-3.19-2.18-4.71-4.82-4.71h-1.49v.74h5.16v2.72zm3.61 7.36a.92.92 0 1 1 0-1.84.92.92 0 0 1 0 1.84z"/></svg>`,
   colab: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.94 4.54A7.47 7.47 0 0 0 12 6.43a7.47 7.47 0 0 0-4.94-1.89C2.94 4.54 0 7.48 0 11.6c0 4.12 2.94 7.06 7.06 7.06a7.47 7.47 0 0 0 4.94-1.89 7.47 7.47 0 0 0 4.94 1.89c4.12 0 7.06-2.94 7.06-7.06 0-4.12-2.94-7.06-7.06-7.06zM7.06 16.32c-2.73 0-4.72-1.99-4.72-4.72s1.99-4.72 4.72-4.72c1.47 0 2.8.63 3.74 1.64-1.2 1.34-1.94 3.12-1.94 5.08 0 1.05.21 2.05.6 2.96-.64.48-1.39.76-2.4.76zm9.88 0c-1.01 0-1.76-.28-2.4-.76.39-.91.6-1.91.6-2.96 0-1.96-.74-3.74-1.94-5.08.94-1.01 2.27-1.64 3.74-1.64 2.73 0 4.72 1.99 4.72 4.72s-1.99 4.72-4.72 4.72z"/></svg>`,
   github: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>`,
@@ -73,6 +74,7 @@ const STATE = {
   selectedCategory: 'all',
   selectedDifficulty: 'all',
   onlyInteractive: false,
+  onlyWebUI: false,
   sortBy: 'id_asc',
   viewMode: 'grid', // 'grid' | 'table'
   currentPage: 1,
@@ -86,6 +88,7 @@ const DOM = {
   categorySelect: document.getElementById('categorySelect'),
   difficultySelect: document.getElementById('difficultySelect'),
   onlyInteractiveToggle: document.getElementById('onlyInteractiveToggle'),
+  onlyWebUIToggle: document.getElementById('onlyWebUIToggle'),
   sortSelect: document.getElementById('sortSelect'),
   domainCarousel: document.getElementById('domainCarousel'),
   resultsCount: document.getElementById('resultsCount'),
@@ -94,6 +97,7 @@ const DOM = {
   statTotal: document.getElementById('statTotal'),
   statCategories: document.getElementById('statCategories'),
   statApps: document.getElementById('statApps'),
+  statWebUIs: document.getElementById('statWebUIs'),
   modalOverlay: document.getElementById('modalOverlay'),
   modalCard: document.getElementById('modalCard'),
   modalTitleBar: document.getElementById('modalTitleBar'),
@@ -108,7 +112,7 @@ const DOM = {
 // Initialize Application
 async function init() {
   try {
-    const res = await fetch('projects.json?v=2.2');
+    const res = await fetch('projects.json?v=2.4');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     
@@ -138,9 +142,20 @@ function updateStatsHeader() {
   if (DOM.statTotal) DOM.statTotal.textContent = STATE.allProjects.length.toLocaleString();
   if (DOM.statCategories) DOM.statCategories.textContent = STATE.categories.length;
   if (DOM.statApps) {
-    const appsCount = STATE.allProjects.filter(p => p.has_app).length;
+    const appsCount = STATE.allProjects.filter(p => p.has_app || p.has_web_ui).length;
     DOM.statApps.textContent = appsCount;
   }
+  if (DOM.statWebUIs) {
+    const webUICount = STATE.allProjects.filter(p => p.has_web_ui).length;
+    DOM.statWebUIs.textContent = webUICount;
+  }
+}
+
+function getWebUIUrl(p) {
+  if (window.location.protocol === 'file:') {
+    return `../${p.path}/index.html`;
+  }
+  return `https://htmlpreview.github.io/?https://github.com/HarshChoudhary2003/1000-AI-projects/blob/main/${p.path}/index.html`;
 }
 
 // Render Domain Carousel with Vector Icons
@@ -207,7 +222,11 @@ function applyFilters() {
       if (!pDiff.includes(STATE.selectedDifficulty.toLowerCase())) return false;
     }
     
-    if (STATE.onlyInteractive && !p.has_app) {
+    if (STATE.onlyInteractive && !(p.has_app || p.has_web_ui)) {
+      return false;
+    }
+
+    if (STATE.onlyWebUI && !p.has_web_ui) {
       return false;
     }
     
@@ -298,8 +317,9 @@ function renderTableView(items) {
                 </td>
                 <td><span style="font-size: 0.78rem; color: #CBD5E1;">${p.diff}</span></td>
                 <td>
-                  <div style="display: flex; gap: 6px;">
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                     ${p.has_app ? `<span class="badge-asset has-studio" title="Streamlit Web Studio">${SVG_ICONS.studio} Studio</span>` : ''}
+                    ${p.has_web_ui ? `<span class="badge-asset has-webui" title="Standalone Browser / 3D UI">${SVG_ICONS.webUI} Web UI</span>` : ''}
                     <span class="badge-asset" title="Python CLI Pipeline">${SVG_ICONS.python} CLI</span>
                     ${p.has_notebook ? `<span class="badge-asset" title="Google Colab">${SVG_ICONS.colab} Colab</span>` : ''}
                   </div>
@@ -335,6 +355,7 @@ function createCardHTML(p) {
       
       <div class="card-badges-row">
         ${p.has_app ? `<span class="badge-asset has-studio"><span class="pulse-green"></span> ${SVG_ICONS.studio} Live Studio</span>` : ''}
+        ${p.has_web_ui ? `<span class="badge-asset has-webui"><span class="pulse-cyan"></span> ${SVG_ICONS.webUI} Browser UI</span>` : ''}
         ${p.has_script ? `<span class="badge-asset">${SVG_ICONS.python} Python CLI</span>` : ''}
         ${p.has_notebook ? `<span class="badge-asset">${SVG_ICONS.colab} Colab Notebook</span>` : ''}
       </div>
@@ -344,6 +365,11 @@ function createCardHTML(p) {
           ${SVG_ICONS.terminal} Inspect & Run
         </button>
         <div class="action-icon-links">
+          ${p.has_web_ui ? `
+            <a href="${getWebUIUrl(p)}" target="_blank" rel="noopener noreferrer" class="icon-action-btn webui-btn" title="Open Interactive Browser / 3D UI">
+              ${SVG_ICONS.webUI}
+            </a>
+          ` : ''}
           <a href="${p.github_url}" target="_blank" rel="noopener noreferrer" class="icon-action-btn" title="View Source on GitHub">
             ${SVG_ICONS.github}
           </a>
@@ -421,6 +447,7 @@ function openProjectModal(projectId) {
   
   const cloneCmd = `git clone https://github.com/HarshChoudhary2003/1000-AI-projects.git\ncd "1000-AI-projects/${p.path}"\npip install -r requirements.txt\npython main.py`;
   const streamCmd = p.has_app ? `cd "1000-AI-projects/${p.path}"\nstreamlit run app.py` : '';
+  const webUICmd = p.has_web_ui ? `start "${p.path}/index.html"` : '';
   
   DOM.modalBody.innerHTML = `
     <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
@@ -462,9 +489,27 @@ function openProjectModal(projectId) {
         </button>
       </div>
     ` : ''}
+
+    <!-- Standalone Zero-Dependency Browser / 3D WebGL UI -->
+    ${p.has_web_ui ? `
+      <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #38BDF8; text-transform: uppercase; letter-spacing: 0.05em;">
+        <span style="display:inline-flex; align-items:center; gap:6px;">${SVG_ICONS.webUI} Standalone Browser / 3D WebGL UI (Zero Dependency)</span>
+      </div>
+      <div class="terminal-code-block webui-code">
+        <span>${escapeHTML(webUICmd)}</span>
+        <button class="btn-terminal-copy" onclick="copySnippet('${escapeAttr(webUICmd)}')">
+          ${SVG_ICONS.copy} Copy Path
+        </button>
+      </div>
+    ` : ''}
     
     <!-- Quick Action Launchers -->
     <div class="modal-actions-row">
+      ${p.has_web_ui ? `
+        <a href="${getWebUIUrl(p)}" target="_blank" rel="noopener noreferrer" class="btn-open-modal btn-modal-webui">
+          ${SVG_ICONS.webUI} Launch Browser UI
+        </a>
+      ` : ''}
       <a href="${p.github_url}" target="_blank" rel="noopener noreferrer" class="btn-open-modal btn-modal-primary">
         ${SVG_ICONS.github} View Source on GitHub
       </a>
@@ -517,6 +562,7 @@ function resetFilters() {
   STATE.selectedCategory = 'all';
   STATE.selectedDifficulty = 'all';
   STATE.onlyInteractive = false;
+  STATE.onlyWebUI = false;
   STATE.sortBy = 'id_asc';
   
   if (DOM.searchInput) DOM.searchInput.value = '';
@@ -524,6 +570,7 @@ function resetFilters() {
   if (DOM.categorySelect) DOM.categorySelect.value = 'all';
   if (DOM.difficultySelect) DOM.difficultySelect.value = 'all';
   if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = false;
+  if (DOM.onlyWebUIToggle) DOM.onlyWebUIToggle.checked = false;
   if (DOM.sortSelect) DOM.sortSelect.value = 'id_asc';
   
   document.querySelectorAll('.domain-pill').forEach(btn => btn.classList.remove('active'));
@@ -577,6 +624,13 @@ function attachEventListeners() {
     STATE.onlyInteractive = e.target.checked;
     applyFilters();
   });
+
+  if (DOM.onlyWebUIToggle) {
+    DOM.onlyWebUIToggle.addEventListener('change', (e) => {
+      STATE.onlyWebUI = e.target.checked;
+      applyFilters();
+    });
+  }
   
   DOM.sortSelect.addEventListener('change', (e) => {
     STATE.sortBy = e.target.value;

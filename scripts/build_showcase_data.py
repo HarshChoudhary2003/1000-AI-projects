@@ -89,11 +89,13 @@ def build_index(root_dir=".", output_path="showcase/projects.json"):
             title = clean_title(proj)
             files = os.listdir(proj_path)
             has_app = 'app.py' in files
+            has_web_ui = 'index.html' in files
+            has_launcher = 'run_ui.bat' in files
             has_script = 'main.py' in files
             has_notebook = 'notebook.ipynb' in files
             has_reqs = 'requirements.txt' in files
             
-            if has_app:
+            if has_app or has_web_ui:
                 cat_app_count += 1
                 
             diff = "Beginner" if cat_num <= 3 else ("Intermediate" if cat_num <= 13 else "Advanced")
@@ -131,6 +133,8 @@ def build_index(root_dir=".", output_path="showcase/projects.json"):
                 "tags": tags[:6],
                 "desc": overview,
                 "has_app": has_app,
+                "has_web_ui": has_web_ui,
+                "has_launcher": has_launcher,
                 "has_script": has_script,
                 "has_notebook": has_notebook,
                 "has_reqs": has_reqs,
@@ -155,7 +159,9 @@ def build_index(root_dir=".", output_path="showcase/projects.json"):
         "metadata": {
             "total_projects": len(projects),
             "total_categories": len(category_summary),
-            "total_interactive_apps": sum(1 for p in projects if p["has_app"]),
+            "total_interactive_apps": sum(1 for p in projects if p["has_app"] or p["has_web_ui"]),
+            "total_streamlit_apps": sum(1 for p in projects if p["has_app"]),
+            "total_web_uis": sum(1 for p in projects if p["has_web_ui"]),
             "repo_owner": REPO_OWNER,
             "repo_name": REPO_NAME,
             "repo_url": f"https://github.com/{REPO_OWNER}/{REPO_NAME}",

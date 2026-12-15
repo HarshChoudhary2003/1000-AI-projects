@@ -22,7 +22,7 @@
   <link rel="preload" href="projects.json" as="fetch" crossorigin="anonymous">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=2.3">
+  <link rel="stylesheet" href="style.css?v=2.4">
 </head>
 <body>
 
@@ -75,7 +75,7 @@
     </h2>
     <p class="hero-subtitle">
       A meticulously engineered, production-ready curriculum bridging machine learning theory and execution.
-      Filter 1,000 isolated implementations, launch live Streamlit studios, or run one-click Google Colab notebooks.
+      Filter 1,000 isolated implementations, launch live Streamlit &amp; Three.js 3D WebGL studios, or run one-click Google Colab notebooks.
     </p>
 
     <!-- Stats Matrix -->
@@ -89,8 +89,12 @@
         <span class="stat-box-label">Domain Categories</span>
       </div>
       <div class="stat-box">
-        <span class="stat-box-val" id="statApps" style="color: #34D399;">7</span>
+        <span class="stat-box-val" id="statApps" style="color: #34D399;">23</span>
         <span class="stat-box-label">Live Web Studios</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-box-val" id="statWebUIs" style="color: #38BDF8;">9</span>
+        <span class="stat-box-label">Browser / 3D UIs</span>
       </div>
       <div class="stat-box">
         <span class="stat-box-val">1,000</span>
@@ -152,7 +156,14 @@
         <label class="switch-label">
           <input type="checkbox" id="onlyInteractiveToggle" style="display: none;">
           <span class="custom-switch"></span>
-          <span>Only Live Web Studios (Streamlit)</span>
+          <span>Live Web Studios</span>
+        </label>
+
+        <!-- Standalone Browser UI Switch -->
+        <label class="switch-label">
+          <input type="checkbox" id="onlyWebUIToggle" style="display: none;">
+          <span class="custom-switch"></span>
+          <span>Browser / 3D UIs</span>
         </label>
       </div>
 
@@ -246,6 +257,6 @@
   </footer>
 
   <!-- Application Logic -->
-  <script src="app.js?v=2.3"></script>
+  <script src="app.js?v=2.4"></script>
 </body>
 </html>
