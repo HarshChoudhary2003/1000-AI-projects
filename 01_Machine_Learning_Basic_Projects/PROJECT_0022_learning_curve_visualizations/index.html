@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Curve & Bias-Variance Studio | Project 022</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-cyan-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-600 to-pink-500 flex items-center justify-center text-xl shadow-lg shadow-cyan-500/20">
+                    📉
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-cyan-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent">
+                        Learning Curve &amp; Bias-Variance Studio
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 022 · Sample Efficiency, Generalization Gap &amp; Underfitting vs. Overfitting</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleGrowAnimation()" id="btn-grow" class="text-xs px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-cyan-600/20">
+                    <i data-lucide="play" class="w-3.5 h-3.5" id="grow-icon"></i> <span id="grow-text">Animate Scaling</span>
+                </button>
+                <button onclick="resetStudio()" title="Reset" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Training Score @ N</div>
+                <div class="text-2xl font-bold font-mono text-cyan-400 mt-1" id="kpi-train">99.89%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-n-tag">N = 1,198 Samples</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Validation Score @ N</div>
+                <div class="text-2xl font-bold font-mono text-emerald-400 mt-1" id="kpi-val">97.50%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">3-Fold Cross-Validation</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Generalization Gap</div>
+                <div class="text-2xl font-bold font-mono text-purple-400 mt-1" id="kpi-gap">2.39%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Train − Validation</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Data Scaling Gain</div>
+                <div class="text-2xl font-bold font-mono text-amber-400 mt-1" id="kpi-gain">+14.19%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">From N=239 to N=1,198</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Fit Diagnosis</div>
+                <div class="text-lg font-bold text-emerald-400 mt-1.5 truncate" id="kpi-diag">Well-Balanced Fit</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-diag-sub">Low Bias · Low Variance</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Learning Curve & Complexity Chart (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📉</span>
+                            <h2 class="text-base font-bold text-white">Learning Curve (Training vs. Validation Accuracy)</h2>
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" id="badge-regime">
+                            Project 022 Baseline
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Shaded ribbons represent ±1σ cross-validation variance across folds. Watch how the Train-Val gap shrinks as more training samples are supplied.
+                    </p>
+                    <div class="h-80 relative">
+                        <canvas id="chart-lc"></canvas>
+                    </div>
+                </div>
+
+                <!-- Generalization Gap & Data Scaling Gain Bar Chart -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📊</span>
+                            <h2 class="text-base font-bold text-white">Generalization Gap Across Training Sizes</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Gap = Train% − Val%</span>
+                    </div>
+                    <div class="h-48 relative">
+                        <canvas id="chart-gap"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Controls & Bias-Variance Diagnosis (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Regime & Complexity Controls -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i data-lucide="sliders" class="w-4 h-4 text-cyan-400"></i> Regime &amp; Complexity Controls
+                    </h3>
+
+                    <!-- Preset Selector -->
+                    <div class="space-y-1.5 text-xs">
+                        <label class="text-slate-300 font-medium">Select Learning Regime:</label>
+                        <select id="sel-regime" onchange="applyRegime()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <option value="baseline">Project 022 Baseline (SVC gamma=0.001 on Digits)</option>
+                            <option value="overfit">High Variance / Overfitting (Complex Unregularized Model)</option>
+                            <option value="underfit">High Bias / Underfitting (Overly Simple Model)</option>
+                            <option value="sweetspot">Ideal Regularized Fit (Smooth Convergence)</option>
+                        </select>
+                    </div>
+
+                    <!-- Sample Size Inspector Slider -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Inspect Training Size Step:</label>
+                            <span class="font-mono text-amber-400 font-bold" id="lbl-step">N = 1,198 (100%)</span>
+                        </div>
+                        <input type="range" id="inp-step" min="0" max="4" step="1" value="4" oninput="onStepChange(this.value)" class="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>239 (20%)</span>
+                            <span>479</span>
+                            <span>718</span>
+                            <span>958</span>
+                            <span>1198 (100%)</span>
+                        </div>
+                    </div>
+
+                    <!-- Complexity Slider -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Model Complexity (Bias ↔ Variance):</label>
+                            <span class="font-mono text-cyan-400 font-bold" id="lbl-comp">0.55</span>
+                        </div>
+                        <input type="range" id="inp-comp" min="0.10" max="1.00" step="0.05" value="0.55" oninput="onCustomSlider()" class="w-full accent-cyan-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>High Bias (Simple)</span>
+                            <span>Balanced</span>
+                            <span>High Variance (Complex)</span>
+                        </div>
+                    </div>
+
+                    <!-- Label Noise Slider -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Irreducible Noise Level:</label>
+                            <span class="font-mono text-pink-400 font-bold" id="lbl-noise">2.0%</span>
+                        </div>
+                        <input type="range" id="inp-noise" min="0" max="18" step="1" value="2" oninput="onCustomSlider()" class="w-full accent-pink-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Actionable Diagnosis Card -->
+                <div class="glass-panel p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2.5" id="diag-card">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="stethoscope" class="w-4 h-4 text-emerald-400"></i> Automated Fit Diagnosis
+                        </h3>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800" id="diag-pill">
+                            Balanced
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed" id="diag-text">
+                        The SVC (gamma=0.001) baseline achieves 99.89% training accuracy and climbs steadily from 83.31% (239 samples) to 97.50% validation accuracy (1,198 samples) with a narrow 2.39% gap.
+                    </p>
+                    <div class="pt-1 text-[11px] text-slate-400 border-t border-slate-800" id="diag-action">
+                        <strong>Recommendation:</strong> Performance is strong; collecting slightly more edge-case digits may push validation above 98%.
+                    </div>
+                </div>
+
+                <!-- Cheat Sheet Card -->
+                <div class="glass-panel p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
+                    <div class="font-bold text-indigo-300 uppercase tracking-wide text-[10px] flex items-center gap-1">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Bias-Variance Quick Reference
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                            <div class="font-semibold text-amber-300">High Bias (Underfit)</div>
+                            <div class="text-slate-400 mt-0.5">Low Train &amp; Low Val. Fix: More features or higher capacity.</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-slate-900/90 border border-slate-800">
+                            <div class="font-semibold text-rose-400">High Variance (Overfit)</div>
+                            <div class="text-slate-400 mt-0.5">High Train &amp; Low Val. Fix: More data or regularization.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 022 Learning Curve Visualizations
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        const SAMPLE_SIZES = [239, 479, 718, 958, 1198];
+        const BASELINE_TRAIN = [99.72, 99.86, 99.91, 99.93, 99.89];
+        const BASELINE_VAL = [83.31, 92.93, 95.27, 96.55, 97.50];
+
+        let regime = 'baseline';
+        let activeStep = 4;
+        let complexity = 0.55;
+        let noisePct = 2;
+        let growInterval = null;
+
+        let lcChart = null;
+        let gapChart = null;
+
+        function computeCurves() {
+            if (regime === 'baseline') {
+                return {
+                    sizes: SAMPLE_SIZES,
+                    train: BASELINE_TRAIN,
+                    val: BASELINE_VAL,
+                    trainStd: [0.3, 0.2, 0.15, 0.12, 0.1],
+                    valStd: [2.8, 1.9, 1.4, 1.0, 0.8]
+                };
+            }
+
+            // Parametric curve generator driven by complexity (0.1..1.0) & noisePct (0..18)
+            const ceiling = Math.max(60, 100 - noisePct * 0.95);
+            const train = [];
+            const val = [];
+            const trainStd = [];
+            const valStd = [];
+
+            SAMPLE_SIZES.forEach((n, idx) => {
+                const frac = (idx + 1) / SAMPLE_SIZES.length; // 0.2 -> 1.0
+
+                // Training score: higher complexity -> memorizes training set closer to 100%
+                const biasDrop = Math.pow(1 - complexity, 1.8) * 28;
+                const tr = Math.min(100, Math.max(55, (ceiling + (1 - ceiling/100) * complexity * 6) - biasDrop * (0.8 + 0.2 * frac)));
+
+                // Validation score: peaks at moderate complexity (~0.55), drops at extreme high variance or high bias
+                const overfitPenalty = Math.max(0, complexity - 0.58) * 42 * (1.25 - 0.45 * frac);
+                const dataBoost = Math.log(1 + frac * 4.5) / Math.log(5.5); // 0.51 -> 1.0
+                const v = Math.min(tr, Math.max(45, (ceiling - biasDrop - overfitPenalty) * (0.76 + 0.24 * dataBoost)));
+
+                train.push(parseFloat(tr.toFixed(2)));
+                val.push(parseFloat(v.toFixed(2)));
+                trainStd.push(parseFloat((1.2 - frac * 0.6).toFixed(2)));
+                valStd.push(parseFloat((3.5 - frac * 1.9 + complexity * 1.2).toFixed(2)));
+            });
+
+            return { sizes: SAMPLE_SIZES, train, val, trainStd, valStd };
+        }
+
+        function updateUI() {
+            const { sizes, train, val, trainStd, valStd } = computeCurves();
+            const tr = train[activeStep];
+            const vl = val[activeStep];
+            const gap = tr - vl;
+            const gain = val[val.length - 1] - val[0];
+            const nCurr = sizes[activeStep];
+
+            document.getElementById('kpi-train').textContent = `${tr.toFixed(2)}%`;
+            document.getElementById('kpi-n-tag').textContent = `N = ${nCurr.toLocaleString()} Samples`;
+            document.getElementById('kpi-val').textContent = `${vl.toFixed(2)}%`;
+            document.getElementById('kpi-gap').textContent = `${gap.toFixed(2)}%`;
+            document.getElementById('kpi-gain').textContent = `+${gain.toFixed(2)}%`;
+            document.getElementById('lbl-step').textContent = `N = ${nCurr.toLocaleString()} (${(activeStep + 1) * 20}%)`;
+
+            // Diagnosis Card
+            const kpiDiag = document.getElementById('kpi-diag');
+            const kpiSub = document.getElementById('kpi-diag-sub');
+            const diagCard = document.getElementById('diag-card');
+            const diagPill = document.getElementById('diag-pill');
+            const diagText = document.getElementById('diag-text');
+            const diagAction = document.getElementById('diag-action');
+
+            if (vl < 82.0 && gap < 8.0) {
+                kpiDiag.textContent = 'High Bias (Underfit)';
+                kpiDiag.className = 'text-lg font-bold text-amber-400 mt-1.5 truncate';
+                kpiSub.textContent = 'Model Too Simple';
+                diagCard.className = 'glass-panel p-5 rounded-2xl border-l-4 border-amber-500 space-y-2.5';
+                diagPill.textContent = 'High Bias';
+                diagPill.className = 'text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-amber-950 text-amber-300 border border-amber-800';
+                diagText.textContent = `Both Training (${tr.toFixed(1)}%) and Validation (${vl.toFixed(1)}%) plateau low. Adding more samples alone will not significantly improve accuracy.`;
+                diagAction.innerHTML = '<strong>Recommendation:</strong> Increase model complexity, add informative features, or relax regularization.';
+            } else if (gap >= 8.0) {
+                kpiDiag.textContent = 'High Variance (Overfit)';
+                kpiDiag.className = 'text-lg font-bold text-rose-400 mt-1.5 truncate';
+                kpiSub.textContent = 'Large Train-Val Gap';
+                diagCard.className = 'glass-panel p-5 rounded-2xl border-l-4 border-rose-500 space-y-2.5';
+                diagPill.textContent = 'High Variance';
+                diagPill.className = 'text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-rose-950 text-rose-300 border border-rose-800';
+                diagText.textContent = `Training accuracy (${tr.toFixed(1)}%) far exceeds Validation (${vl.toFixed(1)}%), leaving a ${gap.toFixed(1)}% generalization gap.`;
+                diagAction.innerHTML = '<strong>Recommendation:</strong> Collect more training data, apply stronger regularization, or reduce model depth/gamma.';
+            } else {
+                kpiDiag.textContent = 'Well-Balanced Fit';
+                kpiDiag.className = 'text-lg font-bold text-emerald-400 mt-1.5 truncate';
+                kpiSub.textContent = 'Low Bias · Low Variance';
+                diagCard.className = 'glass-panel p-5 rounded-2xl border-l-4 border-emerald-500 space-y-2.5';
+                diagPill.textContent = 'Balanced';
+                diagPill.className = 'text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800';
+                diagText.textContent = `Strong Validation accuracy (${vl.toFixed(2)}%) with a tight generalization gap (${gap.toFixed(2)}%).`;
+                diagAction.innerHTML = '<strong>Recommendation:</strong> Model generalizes reliably; monitor for distribution drift in production.';
+            }
+
+            renderLCChart(sizes, train, val, trainStd, valStd);
+            renderGapChart(sizes, train, val);
+        }
+
+        function renderLCChart(sizes, train, val, trainStd, valStd) {
+            const ctx = document.getElementById('chart-lc').getContext('2d');
+            if (lcChart) lcChart.destroy();
+
+            const valUpper = val.map((v, i) => Math.min(100, v + valStd[i]));
+            const valLower = val.map((v, i) => Math.max(40, v - valStd[i]));
+
+            lcChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: sizes,
+                    datasets: [
+                        {
+                            label: 'Training Score (%)',
+                            data: train,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.25,
+                            pointRadius: sizes.map((_, idx) => idx === activeStep ? 8 : 5),
+                            pointBackgroundColor: sizes.map((_, idx) => idx === activeStep ? '#facc15' : '#38bdf8'),
+                            order: 1
+                        },
+                        {
+                            label: 'Validation Score (%)',
+                            data: val,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                            borderWidth: 3,
+                            tension: 0.25,
+                            pointRadius: sizes.map((_, idx) => idx === activeStep ? 8 : 5),
+                            pointBackgroundColor: sizes.map((_, idx) => idx === activeStep ? '#facc15' : '#10b981'),
+                            order: 2
+                        },
+                        {
+                            label: 'Val +1σ',
+                            data: valUpper,
+                            borderColor: 'transparent',
+                            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                            fill: '+1',
+                            tension: 0.25,
+                            pointRadius: 0,
+                            order: 3
+                        },
+                        {
+                            label: 'Val -1σ',
+                            data: valLower,
+                            borderColor: 'transparent',
+                            fill: false,
+                            tension: 0.25,
+                            pointRadius: 0,
+                            order: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#cbd5e1',
+                                font: { size: 11 },
+                                filter: (item) => !item.text.includes('σ')
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Training Set Size (Samples)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#94a3b8', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        y: {
+                            min: 50,
+                            max: 102,
+                            title: { display: true, text: 'Accuracy (%)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderGapChart(sizes, train, val) {
+            const gaps = train.map((t, i) => parseFloat((t - val[i]).toFixed(2)));
+            const ctx = document.getElementById('chart-gap').getContext('2d');
+            if (gapChart) gapChart.destroy();
+
+            gapChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sizes.map(s => `N=${s}`),
+                    datasets: [{
+                        label: 'Generalization Gap (%)',
+                        data: gaps,
+                        backgroundColor: gaps.map((g, i) => i === activeStep ? '#facc15' : (g >= 8 ? '#f43f5e' : '#a855f7')),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            min: 0,
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8', font: { size: 10 } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function applyRegime() {
+            regime = document.getElementById('sel-regime').value;
+            const badge = document.getElementById('badge-regime');
+
+            if (regime === 'baseline') {
+                complexity = 0.55;
+                noisePct = 2;
+                badge.textContent = 'Project 022 Baseline';
+            } else if (regime === 'overfit') {
+                complexity = 0.95;
+                noisePct = 4;
+                badge.textContent = 'High Variance (Overfit)';
+            } else if (regime === 'underfit') {
+                complexity = 0.15;
+                noisePct = 3;
+                badge.textContent = 'High Bias (Underfit)';
+            } else {
+                complexity = 0.58;
+                noisePct = 1;
+                badge.textContent = 'Ideal Balanced Fit';
+            }
+
+            document.getElementById('inp-comp').value = complexity;
+            document.getElementById('lbl-comp').textContent = complexity.toFixed(2);
+            document.getElementById('inp-noise').value = noisePct;
+            document.getElementById('lbl-noise').textContent = `${noisePct}.0%`;
+            updateUI();
+        }
+
+        function onCustomSlider() {
+            regime = 'custom';
+            complexity = parseFloat(document.getElementById('inp-comp').value);
+            noisePct = parseInt(document.getElementById('inp-noise').value, 10);
+            document.getElementById('lbl-comp').textContent = complexity.toFixed(2);
+            document.getElementById('lbl-noise').textContent = `${noisePct}.0%`;
+            document.getElementById('badge-regime').textContent = 'Custom Simulation';
+            updateUI();
+        }
+
+        function onStepChange(val) {
+            activeStep = parseInt(val, 10);
+            updateUI();
+        }
+
+        function toggleGrowAnimation() {
+            if (growInterval) {
+                clearInterval(growInterval);
+                growInterval = null;
+                document.getElementById('grow-text').textContent = 'Animate Scaling';
+                document.getElementById('grow-icon').setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            } else {
+                activeStep = 0;
+                document.getElementById('inp-step').value = 0;
+                updateUI();
+                document.getElementById('grow-text').textContent = 'Pause';
+                document.getElementById('grow-icon').setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+
+                growInterval = setInterval(() => {
+                    activeStep = (activeStep + 1) % SAMPLE_SIZES.length;
+                    document.getElementById('inp-step').value = activeStep;
+                    updateUI();
+                }, 900);
+            }
+        }
+
+        function resetStudio() {
+            if (growInterval) toggleGrowAnimation();
+            document.getElementById('sel-regime').value = 'baseline';
+            activeStep = 4;
+            document.getElementById('inp-step').value = 4;
+            applyRegime();
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            updateUI();
+        };
+    </script>
+</body>
+</html>

@@ -3,56 +3,50 @@
 **Category:** Machine Learning - Basic Projects  
 **Difficulty:** Beginner  
 **Domain:** foundational machine learning  
-**Tags:** `Beginner`, `learning`, `curve`, `visualizations`, `machine`, `basic`
+**Tags:** `Beginner`, `learning`, `curve`, `visualizations`, `machine`, `bias-variance`, `streamlit`, `ui`
 
 ---
 
 ## 📖 Project Overview
-This project builds a production-minded learning curve visualizations workflow inside the broader area of foundational machine learning. It follows the same pattern as a strong portfolio implementation: define the prediction or decision task, prepare a small baseline dataset, train a reliable model, evaluate it with appropriate metrics, and outline the path to a deployable application.
+This project builds an interactive Learning Curve & Bias-Variance Diagnostic Studio. Learning curves reveal how training and cross-validation scores evolve as dataset size grows—allowing practitioners to instantly diagnose **High Bias (Underfitting)**, **High Variance (Overfitting)**, and computational scalability before investing in more data collection. This project includes both a **Streamlit Analytics Studio** and a **Standalone Zero-Dependency Web UI**.
 
 ---
 
 ## 🎯 Learning Objectives (What You Will Build)
-1. Translate learning curve visualizations from an idea into a measurable ML task.
-2. Build a reproducible Python baseline with clean preprocessing and evaluation.
-3. Identify the production risks that appear once the prototype meets real data.
+1. Compute cross-validated learning curves (`learning_curve`) across varying sample counts.
+2. Diagnose **High Bias (Underfitting)** vs. **High Variance (Overfitting)** from the Train-Validation generalization gap.
+3. Sweep hyperparameter complexity using **Validation Curves** (`validation_curve`) to locate the optimal sweet spot.
+4. Profile model fit latency and sample efficiency across competing classifiers.
 
 ---
 
 ## 🏗️ Implementation Blueprint
 ### Problem Frame
-Define the target, inputs, and success criteria for learning curve visualizations.
+Determine whether additional training data or model complexity adjustments will improve generalization.
 
 ### Baseline
-Create a simple, reproducible model before adding advanced architecture or tooling.
+Support Vector Classifier (`SVC(gamma=0.001)`) evaluated on `load_digits()` ($N=1,797$, $64$ pixel features) across 5 training sizes (`[239, 479, 718, 958, 1198]`), scaling validation accuracy from `83.31%` up to `97.50%`.
 
-### Evaluation
-Use metrics that match the real-world decision cost, not just leaderboard accuracy.
+### Evaluation Metrics
+- **Training & Cross-Validation Accuracy ($\pm 1\sigma$ confidence bands)**
+- **Generalization Gap** ($\text{Train Accuracy} - \text{Validation Accuracy}$)
+- **Data Scaling Gain** & **Fit Latency (ms)**
 
-### Deployment
-Ship the model with validation, monitoring, documentation, and rollback strategy.
+### Deployment & UI
+Interactive Streamlit application (`app.py`) with Plotly visualizers, plus a zero-dependency standalone web dashboard (`index.html`).
 
 ---
 
 ## 🛠️ Stack & Validation Plan
 
 ### Recommended Tools & Libraries
-- Python
+- Python 3.x
 - NumPy
-- pandas
 - scikit-learn
-- Matplotlib
-
-### Dataset Suggestions
-- Synthetic starter data
-- UCI datasets
-- Kaggle tabular datasets
-
-### Evaluation Metrics
-- Accuracy
-- F1-score
-- RMSE
-- Cross-validation score
+- pandas
+- Streamlit
+- Plotly
+- Chart.js (Standalone Web UI)
 
 ---
 
@@ -71,18 +65,36 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 2. Run Implementation
+### 2. Run Baseline CLI
 ```bash
 python main.py
 ```
 
+### 3. Launch Interactive UIs
+
+#### Option A: Streamlit Learning Curve Studio
+```bash
+streamlit run app.py
+```
+*(Or double-click `run_ui.bat` on Windows)*
+
+**Features:**
+- 📉 **Learning Curves & $\pm 1\sigma$ Bands**: Visualize SVC, Decision Tree, Random Forest, Logistic Regression, and Naive Bayes across Digits, Breast Cancer, or Wine datasets with an automated fit diagnosis verdict.
+- ⚖️ **Multi-Model Sample Efficiency**: Compare which models learn fastest at small sample sizes.
+- 🎚️ **Validation Curve Sweep**: Trace training vs. validation accuracy across `gamma`, `max_depth`, or `C`.
+- ⏱️ **Scalability & Fit Latency**: Plot training time (ms) vs. sample size and compute budget efficiency.
+- 🔢 **Digits Pixel Preview & Export**: Inspect `8×8` handwritten digit images and export curve metrics to CSV.
+
+#### Option B: Standalone Web Interface (Zero Dependency)
+- Open **[`index.html`](index.html)** directly in any web browser.
+- Switch between **Project 022 Baseline**, **Overfitting (High Variance)**, **Underfitting (High Bias)**, and **Balanced Fit** regimes.
+- Animate data scaling from 20% to 100% of samples and watch the generalization gap contract.
+
 ---
 
 ## 📈 Production Hardening & Next Steps
-- Replace the starter data with a real dataset such as Synthetic starter data.
-- Add experiment tracking so model versions, parameters, and metrics are auditable.
-- Create a small API or dashboard that exposes predictions to real users.
-- Add monitoring for drift, missing inputs, latency, and degraded model quality.
+- Combine learning curves with learning-rate schedules and early stopping for deep learning pipelines.
+- Track data-scaling ROI curves to estimate how many labeled samples are needed to hit production accuracy targets.
 
 ---
 *Part of the 1,000 AI Projects Implementation Library.*
