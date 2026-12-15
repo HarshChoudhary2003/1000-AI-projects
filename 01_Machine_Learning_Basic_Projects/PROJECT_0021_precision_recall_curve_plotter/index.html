@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision-Recall Curve Plotter Studio | Project 021</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 via-purple-600 to-sky-500 flex items-center justify-center text-xl shadow-lg shadow-rose-500/20">
+                    🎯
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-rose-400 via-purple-300 to-sky-400 bg-clip-text text-transparent">
+                        Precision-Recall Curve Plotter
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 021 · Imbalanced Classification, Iso-F1 Contours & F-Beta Tuning</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="snapOptimalFBeta()" class="text-xs px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-emerald-600/20">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span id="btn-snap-label">Snap Max F1</span>
+                </button>
+                <button onclick="toggleSweepAnimation()" id="btn-sweep" class="text-xs px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-purple-600/20">
+                    <i data-lucide="play" class="w-3.5 h-3.5" id="sweep-icon"></i> <span id="sweep-text">Sweep τ</span>
+                </button>
+                <button onclick="resetSimulator()" title="Reset" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Average Precision (AP)</div>
+                <div class="text-2xl font-bold font-mono text-rose-400 mt-1" id="kpi-ap">0.9635</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-lift">9.6× over random</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Baseline Random AP</div>
+                <div class="text-2xl font-bold font-mono text-sky-400 mt-1" id="kpi-baseline">0.1000</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-prevalence-tag">Prevalence π = 10.0%</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Precision @ τ</div>
+                <div class="text-2xl font-bold font-mono text-emerald-400 mt-1" id="kpi-prec">90.2%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">TP / (TP + FP)</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Recall @ τ</div>
+                <div class="text-2xl font-bold font-mono text-purple-400 mt-1" id="kpi-rec">86.1%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">TP / (TP + FN)</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide" id="kpi-fbeta-lbl">F1-Score @ τ</div>
+                <div class="text-2xl font-bold font-mono text-amber-400 mt-1" id="kpi-fbeta">0.881</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-opt-tau">Optimal τ* = 0.45</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Interactive PR Curve + P/R vs Threshold (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🎯</span>
+                            <h2 class="text-base font-bold text-white">Precision-Recall Curve & Iso-F1 Contours</h2>
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-amber-950 text-amber-300 border border-amber-800" id="badge-operating">
+                            τ = 0.50 | (R: 0.86, P: 0.90)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Dotted grey arcs show constant Iso-F1 curves (0.2, 0.4, 0.6, 0.8). The dashed horizontal line shows the No-Skill baseline equal to class prevalence π.
+                    </p>
+                    <div class="h-80 relative">
+                        <canvas id="chart-pr"></canvas>
+                    </div>
+                </div>
+
+                <!-- Precision & Recall vs Threshold Dual Curve -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🎚️</span>
+                            <h2 class="text-base font-bold text-white">Precision, Recall &amp; F-Beta vs. Cutoff Threshold (τ)</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">Cutoff: <strong class="text-amber-400" id="lbl-thresh-chart">0.50</strong></span>
+                    </div>
+                    <div class="h-52 relative">
+                        <canvas id="chart-thresh"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Controls & Confusion Matrix (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Interactive Controls Card -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i data-lucide="sliders" class="w-4 h-4 text-rose-400"></i> Imbalance &amp; Threshold Controls
+                    </h3>
+
+                    <!-- Threshold Slider -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Decision Threshold (τ):</label>
+                            <span class="font-mono text-amber-400 font-bold" id="lbl-tau">0.50</span>
+                        </div>
+                        <input type="range" id="inp-tau" min="0.01" max="0.99" step="0.01" value="0.50" oninput="onThresholdChange(this.value)" class="w-full accent-amber-400 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>0.01 (High Recall)</span>
+                            <span>0.50</span>
+                            <span>0.99 (High Precision)</span>
+                        </div>
+                    </div>
+
+                    <!-- Class Prevalence Slider -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Positive Class Prevalence (π):</label>
+                            <span class="font-mono text-sky-400 font-bold" id="lbl-prev">10% (90:10)</span>
+                        </div>
+                        <input type="range" id="inp-prev" min="0.02" max="0.50" step="0.02" value="0.10" oninput="onPrevalenceChange(this.value)" class="w-full accent-sky-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>2% (Severe Rare)</span>
+                            <span>10% (Baseline)</span>
+                            <span>50% (Balanced)</span>
+                        </div>
+                    </div>
+
+                    <!-- Signal Strength d' -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Classifier Signal Strength (d'):</label>
+                            <span class="font-mono text-rose-400 font-bold" id="lbl-sep">3.20</span>
+                        </div>
+                        <input type="range" id="inp-sep" min="0.5" max="4.0" step="0.1" value="3.2" oninput="onSepChange(this.value)" class="w-full accent-rose-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                    </div>
+
+                    <!-- F-Beta Weight -->
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">F-Beta Priority Weight (β):</label>
+                            <span class="font-mono text-purple-400 font-bold" id="lbl-beta">1.00 (Balanced F1)</span>
+                        </div>
+                        <input type="range" id="inp-beta" min="0.25" max="2.50" step="0.25" value="1.00" oninput="onBetaChange(this.value)" class="w-full accent-purple-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>0.25 (Precision)</span>
+                            <span>1.0 (F1)</span>
+                            <span>2.5 (Recall)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live 2x2 Confusion Matrix (N = 360 Test Split matching 30% of 1200) -->
+                <div class="glass-panel p-5 rounded-2xl space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="grid" class="w-4 h-4 text-emerald-400"></i> Test Confusion Matrix (N = 360)
+                        </h3>
+                        <span class="text-xs font-mono text-slate-400" id="cm-pos-neg">36 Pos / 324 Neg</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-emerald-300">True Positive (TP)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-tp">31</div>
+                            <div class="text-[10px] text-slate-400">Caught Positive</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-rose-300">False Positive (FP)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-fp">3</div>
+                            <div class="text-[10px] text-slate-400">False Alarm</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-amber-300">False Negative (FN)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-fn">5</div>
+                            <div class="text-[10px] text-slate-400">Missed Positive</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-700/60">
+                            <div class="text-[10px] uppercase font-semibold text-sky-300">True Negative (TN)</div>
+                            <div class="text-xl font-bold font-mono text-white mt-0.5" id="cm-tn">321</div>
+                            <div class="text-[10px] text-slate-400">Correct Rejection</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Educational Insight Card -->
+                <div class="glass-panel p-4 rounded-xl border-l-4 border-rose-500 text-xs text-slate-300 leading-relaxed">
+                    <div class="font-bold text-rose-300 uppercase tracking-wide text-[10px] mb-1 flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-400"></i> Why Precision-Recall for 90:10 Data?
+                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        Notice how sliding the <strong>Prevalence (π)</strong> down to 2% causes Precision to plunge for the exact same classifier signal! Unlike ROC-AUC, Precision-Recall exposes false-alarm inflation on rare events like fraud or disease screening.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 021 Precision-Recall Curve Plotter
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        let prevalence = 0.10;
+        let separability = 3.20;
+        let threshold = 0.50;
+        let betaWeight = 1.00;
+        let sweepInterval = null;
+
+        let prChart = null;
+        let threshChart = null;
+
+        function normalCDF(x) {
+            const t = 1 / (1 + 0.2316419 * Math.abs(x));
+            const d = 0.3989423 * Math.exp(-x * x / 2);
+            let prob = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+            if (x > 0) prob = 1 - prob;
+            return prob;
+        }
+
+        function computeMetricsAtTau(tau, dPrime, pi) {
+            const clampedTau = Math.min(0.999, Math.max(0.001, tau));
+            const logit = Math.log(clampedTau / (1 - clampedTau));
+            const meanNeg = -dPrime / 2;
+            const meanPos = dPrime / 2;
+
+            const fpr = 1 - normalCDF(logit - meanNeg);
+            const tpr = 1 - normalCDF(logit - meanPos);
+
+            // Bayes rule precision with class prevalence pi
+            const tpRate = tpr * pi;
+            const fpRate = fpr * (1 - pi);
+            const precision = (tpRate + fpRate) > 1e-9 ? (tpRate / (tpRate + fpRate)) : 1.0;
+            const recall = tpr;
+
+            const denom = (betaWeight * betaWeight * precision) + recall;
+            const fBeta = denom > 0 ? ((1 + betaWeight * betaWeight) * precision * recall) / denom : 0;
+
+            return { precision, recall, fBeta, fpr, tpr };
+        }
+
+        function buildFullPRCurve() {
+            const steps = 120;
+            const prPoints = [];
+            const threshTrace = [];
+            let bestFBeta = -1;
+            let optTau = 0.50;
+            let optPt = { x: 0, y: 1 };
+
+            // Sweep tau from 0.999 down to 0.001 (Recall grows from 0 to 1)
+            for (let i = 0; i <= steps; i++) {
+                const t = 0.999 - (i / steps) * 0.998;
+                const m = computeMetricsAtTau(t, separability, prevalence);
+                prPoints.push({ x: m.recall, y: m.precision });
+                threshTrace.push({ tau: t, p: m.precision, r: m.recall, f: m.fBeta });
+
+                if (m.fBeta > bestFBeta) {
+                    bestFBeta = m.fBeta;
+                    optTau = t;
+                    optPt = { x: m.recall, y: m.precision };
+                }
+            }
+
+            // Compute Average Precision via trapezoidal integration over Recall
+            let apVal = 0;
+            for (let i = 1; i < prPoints.length; i++) {
+                const dRec = prPoints[i].x - prPoints[i - 1].x;
+                const avgP = 0.5 * (prPoints[i].y + prPoints[i - 1].y);
+                apVal += dRec * avgP;
+            }
+
+            return { prPoints, threshTrace, apVal, bestFBeta, optTau, optPt };
+        }
+
+        function buildIsoF1Datasets() {
+            const isoLevels = [0.2, 0.4, 0.6, 0.8];
+            return isoLevels.map(f => {
+                const pts = [];
+                for (let r = f / 2 + 0.01; r <= 1.001; r += 0.02) {
+                    const rr = Math.min(1.0, r);
+                    const p = (f * rr) / (2 * rr - f);
+                    if (p <= 1.0 && p >= 0) {
+                        pts.push({ x: rr, y: p });
+                    }
+                }
+                return {
+                    label: `F1=${f.toFixed(1)}`,
+                    data: pts,
+                    borderColor: 'rgba(148, 163, 184, 0.22)',
+                    borderDash: [3, 4],
+                    borderWidth: 1.2,
+                    fill: false,
+                    pointRadius: 0,
+                    tension: 0.3,
+                    order: 5
+                };
+            });
+        }
+
+        function updateAll() {
+            const { prPoints, threshTrace, apVal, bestFBeta, optTau, optPt } = buildFullPRCurve();
+            const active = computeMetricsAtTau(threshold, separability, prevalence);
+            const lift = prevalence > 0 ? (apVal / prevalence) : 1.0;
+
+            // Update KPIs
+            document.getElementById('kpi-ap').textContent = apVal.toFixed(4);
+            document.getElementById('kpi-lift').textContent = `${lift.toFixed(1)}× over random`;
+            document.getElementById('kpi-baseline').textContent = prevalence.toFixed(4);
+            document.getElementById('kpi-prevalence-tag').textContent = `Prevalence π = ${(prevalence * 100).toFixed(1)}%`;
+            document.getElementById('kpi-prec').textContent = `${(active.precision * 100).toFixed(1)}%`;
+            document.getElementById('kpi-rec').textContent = `${(active.recall * 100).toFixed(1)}%`;
+            document.getElementById('kpi-fbeta').textContent = active.fBeta.toFixed(3);
+            document.getElementById('kpi-fbeta-lbl').textContent = `F${betaWeight}-Score @ τ`;
+            document.getElementById('kpi-opt-tau').textContent = `Optimal τ* = ${optTau.toFixed(2)}`;
+            document.getElementById('btn-snap-label').textContent = `Snap Max F${betaWeight}`;
+
+            document.getElementById('badge-operating').textContent = `τ = ${threshold.toFixed(2)} | (R: ${active.recall.toFixed(2)}, P: ${active.precision.toFixed(2)})`;
+            document.getElementById('lbl-thresh-chart').textContent = threshold.toFixed(2);
+
+            // Confusion matrix counts on N = 360 test samples (30% of 1200)
+            const N_TEST = 360;
+            const totalPos = Math.max(1, Math.round(N_TEST * prevalence));
+            const totalNeg = N_TEST - totalPos;
+            const tp = Math.round(active.tpr * totalPos);
+            const fn = totalPos - tp;
+            const fp = Math.round(active.fpr * totalNeg);
+            const tn = totalNeg - fp;
+
+            document.getElementById('cm-pos-neg').textContent = `${totalPos} Pos / ${totalNeg} Neg`;
+            document.getElementById('cm-tp').textContent = tp;
+            document.getElementById('cm-fp').textContent = fp;
+            document.getElementById('cm-fn').textContent = fn;
+            document.getElementById('cm-tn').textContent = tn;
+
+            renderPRChart(prPoints, apVal, { x: active.recall, y: active.precision }, optPt);
+            renderThreshChart(threshTrace);
+        }
+
+        function renderPRChart(prPoints, apVal, activePt, optPt) {
+            const ctx = document.getElementById('chart-pr').getContext('2d');
+            if (prChart) prChart.destroy();
+
+            const isoDatasets = buildIsoF1Datasets();
+
+            prChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        ...isoDatasets,
+                        {
+                            label: `PR Curve (AP = ${apVal.toFixed(4)})`,
+                            data: prPoints,
+                            borderColor: '#f43f5e',
+                            backgroundColor: 'rgba(244, 63, 94, 0.14)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.25,
+                            pointRadius: 0,
+                            order: 3
+                        },
+                        {
+                            label: `No-Skill Baseline (${(prevalence * 100).toFixed(1)}%)`,
+                            data: [{ x: 0, y: prevalence }, { x: 1, y: prevalence }],
+                            borderColor: '#64748b',
+                            borderDash: [6, 6],
+                            borderWidth: 1.5,
+                            fill: false,
+                            pointRadius: 0,
+                            order: 4
+                        },
+                        {
+                            label: `Max F${betaWeight}`,
+                            data: [optPt],
+                            type: 'scatter',
+                            backgroundColor: '#10b981',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 7,
+                            order: 2
+                        },
+                        {
+                            label: `Active Cutoff (τ=${threshold.toFixed(2)})`,
+                            data: [activePt],
+                            type: 'scatter',
+                            backgroundColor: '#facc15',
+                            borderColor: '#0f172a',
+                            borderWidth: 2,
+                            pointRadius: 9,
+                            order: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#cbd5e1',
+                                font: { size: 10 },
+                                filter: (item) => !item.text.startsWith('F1=')
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1,
+                            title: { display: true, text: 'Recall (Sensitivity)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        y: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1.03,
+                            title: { display: true, text: 'Precision (Positive Predictive Value)', color: '#94a3b8', font: { size: 11 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderThreshChart(trace) {
+            const ordered = [...trace].reverse(); // tau 0 -> 1
+            const ctx = document.getElementById('chart-thresh').getContext('2d');
+            if (threshChart) threshChart.destroy();
+
+            threshChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Precision',
+                            data: ordered.map(d => ({ x: d.tau, y: d.p })),
+                            borderColor: '#10b981',
+                            borderWidth: 2.2,
+                            fill: false,
+                            pointRadius: 0
+                        },
+                        {
+                            label: 'Recall',
+                            data: ordered.map(d => ({ x: d.tau, y: d.r })),
+                            borderColor: '#a855f7',
+                            borderWidth: 2.2,
+                            fill: false,
+                            pointRadius: 0
+                        },
+                        {
+                            label: `F${betaWeight}-Score`,
+                            data: ordered.map(d => ({ x: d.tau, y: d.f })),
+                            borderColor: '#f43f5e',
+                            borderDash: [4, 4],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        },
+                        {
+                            label: `Cutoff τ=${threshold.toFixed(2)}`,
+                            data: [{ x: threshold, y: 0 }, { x: threshold, y: 1.02 }],
+                            borderColor: '#facc15',
+                            borderDash: [5, 4],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 0 },
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 10 } } }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            min: 0,
+                            max: 1,
+                            title: { display: true, text: 'Decision Threshold (τ)', color: '#94a3b8', font: { size: 10 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        },
+                        y: {
+                            min: 0,
+                            max: 1.05,
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function onThresholdChange(val) {
+            threshold = parseFloat(val);
+            document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+            updateAll();
+        }
+
+        function onPrevalenceChange(val) {
+            prevalence = parseFloat(val);
+            const pct = Math.round(prevalence * 100);
+            document.getElementById('lbl-prev').textContent = `${pct}% (${100 - pct}:${pct})`;
+            updateAll();
+        }
+
+        function onSepChange(val) {
+            separability = parseFloat(val);
+            document.getElementById('lbl-sep').textContent = separability.toFixed(2);
+            updateAll();
+        }
+
+        function onBetaChange(val) {
+            betaWeight = parseFloat(val);
+            let desc = "Balanced F1";
+            if (betaWeight < 1) desc = "Precision-Focused";
+            else if (betaWeight > 1) desc = "Recall-Focused";
+            document.getElementById('lbl-beta').textContent = `${betaWeight.toFixed(2)} (${desc})`;
+            updateAll();
+        }
+
+        function snapOptimalFBeta() {
+            const { optTau } = buildFullPRCurve();
+            threshold = Math.min(0.99, Math.max(0.01, parseFloat(optTau.toFixed(2))));
+            document.getElementById('inp-tau').value = threshold;
+            document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+            updateAll();
+        }
+
+        function toggleSweepAnimation() {
+            if (sweepInterval) {
+                clearInterval(sweepInterval);
+                sweepInterval = null;
+                document.getElementById('sweep-text').textContent = 'Sweep τ';
+                document.getElementById('sweep-icon').setAttribute('data-lucide', 'play');
+                lucide.createIcons();
+            } else {
+                document.getElementById('sweep-text').textContent = 'Pause';
+                document.getElementById('sweep-icon').setAttribute('data-lucide', 'pause');
+                lucide.createIcons();
+                let dir = 1;
+                sweepInterval = setInterval(() => {
+                    threshold += dir * 0.02;
+                    if (threshold >= 0.97) { threshold = 0.97; dir = -1; }
+                    if (threshold <= 0.03) { threshold = 0.03; dir = 1; }
+                    document.getElementById('inp-tau').value = threshold.toFixed(2);
+                    document.getElementById('lbl-tau').textContent = threshold.toFixed(2);
+                    updateAll();
+                }, 80);
+            }
+        }
+
+        function resetSimulator() {
+            if (sweepInterval) toggleSweepAnimation();
+            prevalence = 0.10;
+            separability = 3.20;
+            threshold = 0.50;
+            betaWeight = 1.00;
+            document.getElementById('inp-prev').value = prevalence;
+            document.getElementById('lbl-prev').textContent = '10% (90:10)';
+            document.getElementById('inp-sep').value = separability;
+            document.getElementById('lbl-sep').textContent = '3.20';
+            document.getElementById('inp-tau').value = threshold;
+            document.getElementById('lbl-tau').textContent = '0.50';
+            document.getElementById('inp-beta').value = betaWeight;
+            document.getElementById('lbl-beta').textContent = '1.00 (Balanced F1)';
+            updateAll();
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            updateAll();
+        };
+    </script>
+</body>
+</html>
