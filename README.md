@@ -1,53 +1,83 @@
-# 🚀 1000 AI Projects: The Ultimate Machine Learning & AI Implementation Hub
+<p align="center">
+  <img src="assets/hero.svg" width="100%" alt="1,000 AI Projects — ML Basics / Deep Learning / Vision / NLP / RL / GenAI / Agents">
+</p>
 
 <div align="center">
 
-[![GitHub Stars](https://img.shields.io/github/stars/HarshChoudhary2003/1000-AI-projects?style=for-the-badge&color=gold)](https://github.com/HarshChoudhary2003/1000-AI-projects/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/HarshChoudhary2003/1000-AI-projects?style=for-the-badge&color=blue)](https://github.com/HarshChoudhary2003/1000-AI-projects/network/members)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-1000%20Notebooks-orange.svg?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-UI%20Enabled-FF4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Vercel Showcase](https://img.shields.io/badge/Vercel-Live%20Showcase%20Hub-black.svg?style=for-the-badge&logo=vercel&logoColor=white)](https://1000-ai-projects-showcase.vercel.app/)
-
-**An end-to-end open-source library containing 1,000 fully implemented, standalone AI & Machine Learning projects across 25 specialized domains.**
-
-[🌐 Live Web Showcase (Vercel)](https://1000-ai-projects-showcase.vercel.app/) • [Explore Directory](#-curriculum--category-overview) • [Quickstart Guide](#-quickstart-guide) • [Learning Tracks](#-structured-learning-tracks) • [Interactive Web Apps](#-interactive-web-dashboards)
+[![GitHub Stars](https://img.shields.io/github/stars/HarshChoudhary2003/1000-AI-projects?style=for-the-badge&color=d7ff3c&labelColor=0b1030)](https://github.com/HarshChoudhary2003/1000-AI-projects/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/HarshChoudhary2003/1000-AI-projects?style=for-the-badge&color=3de0ff&labelColor=0b1030)](https://github.com/HarshChoudhary2003/1000-AI-projects/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-8b6cff.svg?style=for-the-badge&labelColor=0b1030)](LICENSE)
+[![Python: 3.10+](https://img.shields.io/badge/Python-3.10+-3ddc84.svg?style=for-the-badge&logo=python&logoColor=white&labelColor=0b1030)](https://www.python.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-1000%20Notebooks-ff7a45.svg?style=for-the-badge&logo=jupyter&logoColor=white&labelColor=0b1030)](https://jupyter.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-26%20Live%20Labs-FF4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white&labelColor=0b1030)](https://streamlit.io/)
+[![Vercel Showcase](https://img.shields.io/badge/Vercel-Live%20Showcase%20Hub-white.svg?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0b1030)](https://1000-ai-projects-showcase.vercel.app/)
 
 </div>
+
+<p align="center">
+  <img src="assets/about-hub.svg" width="100%" alt="From Linear Regression to Multi-Agent AI Swarms. 25 Symmetric Domains x 40 Production Blueprints. 26 Live Streamlit Labs & 12 Browser / 3D UIs.">
+</p>
+
+<p align="center">
+  <a href="https://1000-ai-projects-showcase.vercel.app/"><img src="assets/link-showcase.svg" width="24%" alt="Live Web Hub: Vercel Showcase"></a>
+  <a href="#-interactive-web-dashboards"><img src="assets/link-studios.svg" width="24%" alt="Interactive Labs: 26 Live Studios"></a>
+  <a href="#-curriculum--category-overview"><img src="assets/link-curriculum.svg" width="24%" alt="Full Catalog: 25 AI Domains"></a>
+  <a href="#-quickstart-guide"><img src="assets/link-quickstart.svg" width="24%" alt="Run Locally: Clone & Setup"></a>
+</p>
+
+<p align="center">
+  <img src="assets/domain-city-3d.svg" width="100%" alt="Isometric 3D skyline of all 25 AI domains and 1,000 projects across tracks.">
+</p>
+
+<p align="center">
+  <img src="assets/ai-aquarium.svg" width="100%" alt="AI Reef Tank: all 1,000 projects mapped 1:1 across 25 domains and 40 columns with a swimming AI fish.">
+</p>
+
+<p align="center">
+  <img src="assets/tech-stack.svg" width="100%" alt="Core runtime and visualization stack: Python, Scikit-Learn, PyTorch, NumPy, Pandas, Jupyter, Streamlit, Three.js WebGL, Plotly, OpenCV, LangChain, Vercel.">
+</p>
 
 ---
 
 ## 🌐 Live Web Showcase Hub
 
-Experience all 1,000 projects live in production on Vercel:
+Experience all **1,000 projects** with zero-latency search, 25-domain filtering, and one-click launchers live in production:
 
 👉 **[Launch 1,000 AI Projects Live Showcase](https://1000-ai-projects-showcase.vercel.app/)**
 
-* 🚀 **Zero-Latency Search & Exploration**: Instant client-side search across all 1,000 standalone AI projects.
-* 🗂️ **25 Domain Matrix**: Jump between ML Basics, Deep Learning, Computer Vision, NLP, Reinforcement Learning, Generative AI, and more.
-* ⚡ **Live Interactive Studios**: One-click launchers for Streamlit web apps and Google Colab notebooks.
-* 💻 **Run Locally**:
-  ```bash
-  # Python 3
-  python -m http.server 3000 --directory showcase
-  # or Node / npx
-  npx serve showcase
-  ```
-  *Open your browser at `http://localhost:3000` to browse the interactive catalog.*
+| Feature | What You Get |
+|---|---|
+| 🚀 **Zero-Latency Explorer** | Instant client-side search across all **1,000** standalone AI projects & **25** specialized domains |
+| ⚡ **Interactive Studios** | Direct links to **26** Streamlit apps (`app.py`), **12** standalone Browser/3D WebGL UIs (`index.html`), & Colab notebooks |
+| 🏗️ **Modular Blueprints** | Every folder ships with `main.py`, `notebook.ipynb`, architectural `README.md`, and `requirements.txt` |
+
+<details>
+<summary><strong>💻 Run the Showcase Hub Locally</strong> (<code>python -m http.server 3000</code> or <code>npx serve showcase</code>)</summary>
+
+```bash
+# Python 3
+python -m http.server 3000 --directory showcase
+# or Node / npx
+npx serve showcase
+```
+
+*Open `http://localhost:3000` in your browser to explore the local catalog.*
+
+</details>
 
 ---
 
 ## 🌟 Why This Repository?
 
-Most machine learning resources offer either abstract theory or fragmented code snippets. **1,000 AI Projects** provides a structured, production-minded bridge from concept to execution:
+<p align="center">
+  <img src="assets/header-architecture.svg" width="100%" alt="Modular architecture across 1,000 standalone folders">
+</p>
 
-* 📦 **1,000 Self-Contained Project Folders**: Every project is an isolated module containing its own executable code, documentation, and dependencies.
-* 🐍 **Executable Python Scripts (`main.py`)**: Clean, dependency-resolved code ready to run directly in terminal.
-* 📓 **Interactive Jupyter Notebooks (`notebook.ipynb`)**: Pre-built with problem framing, execution blocks, and visual plots for Google Colab or VS Code.
-* 🏗️ **Architectural Blueprints (`README.md`)**: Each project specifies Problem Framing, Baseline Models, Evaluation Metrics, Dataset Ideas, and 4 Production Upgrade Paths.
-* 🌐 **Interactive Streamlit & Standalone Web Apps (`app.py` / `index.html`)**: Live visual parameter tuning, metrics monitoring, 3D WebGL visualizations, and interactive plots.
-* 🗂️ **Zero Bloat & 100% Offline-Friendly**: Clean, modular structure without unnecessary heavy dependencies.
+<p align="center">
+  <img src="assets/architecture-blueprint.svg" width="100%" alt="Inside every PROJECT_XXXX folder: main.py, notebook.ipynb, README.md, app.py or index.html, and requirements.txt">
+</p>
+
+Most machine learning resources offer either abstract theory or fragmented snippets. **1,000 AI Projects** is engineered as a standalone execution library—every module ships offline-ready with reproducible benchmarks, notebooks, interactive UIs, and 4 production upgrade paths.
 
 ---
 
@@ -55,106 +85,99 @@ Most machine learning resources offer either abstract theory or fragmented code 
 
 The repository is partitioned symmetrically into **25 specialized categories** (40 projects each):
 
-| # | Domain Category | Projects | Difficulty | Core Methodologies & Focus | Quick Link |
-|:---:|---|:---:|:---:|---|:---:|
-| **01** | **Machine Learning - Basic Projects** | `0001 – 0040` | `Beginner` / `Applied` | Regression, Classification, Clustering, Decision Trees, KNN, SVM, PCA | [View 40 Projects](#01-machine-learning--basic-projects) |
-| **02** | **Machine Learning - Intermediate Projects** | `0041 – 0080` | `Beginner` / `Applied` | Ensembles, XGBoost, LightGBM, Churn Prediction, Fraud Detection | [View 40 Projects](#02-machine-learning--intermediate-projects) |
-| **03** | **Deep Learning - Basic Projects** | `0081 – 0120` | `Beginner` / `Applied` | MLPs, CNNs, RNNs, LSTMs, MNIST, Transfer Learning, Style Transfer | [View 40 Projects](#03-deep-learning--basic-projects) |
-| **04** | **Deep Learning - Intermediate Projects** | `0121 – 0160` | `Beginner` / `Applied` | Transformers, GANs, CycleGAN, YOLO, SimCLR, Model Pruning | [View 40 Projects](#04-deep-learning--intermediate-projects) |
-| **05** | **Natural Language Processing Projects** | `0161 – 0200` | `Beginner` / `Applied` | Sentiment, NER, Topic Modeling, Summarization, Word2Vec, Fake News | [View 40 Projects](#05-natural-language-processing-projects) |
-| **06** | **Computer Vision Projects** | `0201 – 0240` | `Beginner` / `Applied` | Object Detection, Face Detection, OCR, Segmentation, Pose Estimation | [View 40 Projects](#06-computer-vision-projects) |
-| **07** | **Reinforcement Learning Projects** | `0241 – 0280` | `Beginner` / `Applied` | Q-Learning, MCTS, DQN, Policy Gradients, Actor-Critic, PPO, DDPG | [View 40 Projects](#07-reinforcement-learning-projects) |
-| **08** | **Time Series Analysis Projects** | `0281 – 0320` | `Beginner` / `Applied` | ARIMA, Prophet, LSTMs, Seasonality, Fourier Transforms, Anomaly Detection | [View 40 Projects](#08-time-series-analysis-projects) |
-| **09** | **Recommendation Systems Projects** | `0321 – 0360` | `Beginner` / `Applied` | Collaborative Filtering, SVD++, Neural CF, Context-Aware, Session-Based | [View 40 Projects](#09-recommendation-systems-projects) |
-| **10** | **Generative Models Projects** | `0361 – 0400` | `Beginner` / `Applied` | VAEs, GANs, StyleGAN, Normalizing Flows, Diffusion Models, Text-to-Image | [View 40 Projects](#10-generative-models-projects) |
-| **11** | **Graph Neural Networks Projects** | `0401 – 0440` | `Beginner` / `Applied` | Node Classification, Link Prediction, GCN, GAT, GraphSAGE, Knowledge Graphs | [View 40 Projects](#11-graph-neural-networks-projects) |
-| **12** | **Healthcare AI Projects** | `0441 – 0480` | `Beginner` / `Applied` | Medical Imaging, X-Ray / MRI Analysis, ECG Processing, Drug Discovery | [View 40 Projects](#12-healthcare-ai-projects) |
-| **13** | **Finance and Economics Projects** | `0481 – 0520` | `Beginner` / `Applied` | Algo Trading, Volatility Forecasting, Credit Default, Fraud Detection, ESG | [View 40 Projects](#13-finance-and-economics-projects) |
-| **14** | **Natural Language Processing - Advanced Projects** | `0521 – 0560` | `Beginner` / `Applied` | RAG, LLM Evaluation, Hallucination Detection, Text-to-SQL, Prompt Security | [View 40 Projects](#14-natural-language-processing--advanced-projects) |
-| **15** | **Computer Vision - Advanced Projects** | `0561 – 0600` | `Beginner` / `Applied` | NeRFs, Visual SLAM, 3D Object Detection, Deepfake Detection, ViTs | [View 40 Projects](#15-computer-vision--advanced-projects) |
-| **16** | **Reinforcement Learning - Advanced Projects** | `0601 – 0640` | `Beginner` / `Applied` | RLHF, Multi-Agent Warehouses, Safe RL, Offline RL, Robotics Arm Control | [View 40 Projects](#16-reinforcement-learning--advanced-projects) |
-| **17** | **Robotics and Control Projects** | `0641 – 0680` | `Beginner` / `Applied` | Kinematics, Path Planning, Drone Navigation, Hybrid PID+ML, Obstacle Avoidance | [View 40 Projects](#17-robotics-and-control-projects) |
-| **18** | **Audio and Speech Processing Projects** | `0681 – 0720` | `Beginner` / `Applied` | ASR (Speech-to-Text), TTS, Voice Conversion, Music Separation, Audio Denoising | [View 40 Projects](#18-audio-and-speech-processing-projects) |
-| **19** | **Explainable AI and Interpretability Projects** | `0721 – 0760` | `Beginner` / `Applied` | SHAP, LIME, Integrated Gradients, Attention Visualization, Counterfactuals | [View 40 Projects](#19-explainable-ai-and-interpretability-projects) |
-| **20** | **Edge AI and IoT Projects** | `0761 – 0800` | `Beginner` / `Applied` | TinyML, INT8 Quantization, Model Pruning, ONNX Runtime, Microcontroller AI | [View 40 Projects](#20-edge-ai-and-iot-projects) |
-| **21** | **Business and Operations Projects** | `0801 – 0840` | `Beginner` / `Applied` | Demand Forecasting, Dynamic Pricing, Supply Chain, Customer Lifetime Value | [View 40 Projects](#21-business-and-operations-projects) |
-| **22** | **Environmental and Social Applications Projects** | `0841 – 0880` | `Beginner` / `Applied` | Air Quality, Wildfire Prediction, Solar Energy, Deforestation, Carbon Tracking | [View 40 Projects](#22-environmental-and-social-applications-projects) |
-| **23** | **Security and Privacy Projects** | `0881 – 0920` | `Beginner` / `Applied` | Differential Privacy, Federated Learning, Adversarial Attacks, Model Watermarking | [View 40 Projects](#23-security-and-privacy-projects) |
-| **24** | **Multi-modal AI Projects** | `0921 – 0960` | `Beginner` / `Applied` | Vision-Language Matching, Audio-Visual Sentiment, Image Captioning, Cross-Modal | [View 40 Projects](#24-multi-modal-ai-projects) |
-| **25** | **Meta and Hybrid AI Projects** | `0961 – 1000` | `Beginner` / `Applied` | Autonomous Agents, Multi-Agent Swarms, AutoML, MLOps, LLM-as-a-Judge, Capstone OS | [View 40 Projects](#25-meta-and-hybrid-ai-projects) |
+| # | Track | Domain Category | Projects | Interactive Studios | Core Methodologies & Focus | Quick Link |
+|:---:|:---:|---|:---:|:---:|---|:---:|
+| **01** | `Track 1` | **Machine Learning - Basic Projects** | `0001 – 0040` | `23 Live Apps` | Regression, Classification, Clustering, Decision Trees, KNN, SVM, PCA | [View 40 Projects](#01-machine-learning--basic-projects) |
+| **02** | `Track 1` | **Machine Learning - Intermediate Projects** | `0041 – 0080` | `2 Live Apps` | Ensembles, XGBoost, LightGBM, Churn Prediction, Fraud Detection | [View 40 Projects](#02-machine-learning--intermediate-projects) |
+| **03** | `Track 2` | **Deep Learning - Basic Projects** | `0081 – 0120` | `—` | MLPs, CNNs, RNNs, LSTMs, MNIST, Transfer Learning, Style Transfer | [View 40 Projects](#03-deep-learning--basic-projects) |
+| **04** | `Track 2` | **Deep Learning - Intermediate Projects** | `0121 – 0160` | `—` | Transformers, GANs, CycleGAN, YOLO, SimCLR, Model Pruning | [View 40 Projects](#04-deep-learning--intermediate-projects) |
+| **05** | `Track 2` | **Natural Language Processing Projects** | `0161 – 0200` | `—` | Sentiment, NER, Topic Modeling, Summarization, Word2Vec, Fake News | [View 40 Projects](#05-natural-language-processing-projects) |
+| **06** | `Track 2` | **Computer Vision Projects** | `0201 – 0240` | `—` | Object Detection, Face Detection, OCR, Segmentation, Pose Estimation | [View 40 Projects](#06-computer-vision-projects) |
+| **07** | `Track 3` | **Reinforcement Learning Projects** | `0241 – 0280` | `—` | Q-Learning, MCTS, DQN, Policy Gradients, Actor-Critic, PPO, DDPG | [View 40 Projects](#07-reinforcement-learning-projects) |
+| **08** | `Track 4` | **Time Series Analysis Projects** | `0281 – 0320` | `—` | ARIMA, Prophet, LSTMs, Seasonality, Fourier Transforms, Anomaly Detection | [View 40 Projects](#08-time-series-analysis-projects) |
+| **09** | `Track 4` | **Recommendation Systems Projects** | `0321 – 0360` | `—` | Collaborative Filtering, SVD++, Neural CF, Context-Aware, Session-Based | [View 40 Projects](#09-recommendation-systems-projects) |
+| **10** | `Track 4` | **Generative Models Projects** | `0361 – 0400` | `—` | VAEs, GANs, StyleGAN, Normalizing Flows, Diffusion Models, Text-to-Image | [View 40 Projects](#10-generative-models-projects) |
+| **11** | `Track 4` | **Graph Neural Networks Projects** | `0401 – 0440` | `1 Live App` | Node Classification, Link Prediction, GCN, GAT, GraphSAGE, Knowledge Graphs | [View 40 Projects](#11-graph-neural-networks-projects) |
+| **12** | `Track 4` | **Healthcare AI Projects** | `0441 – 0480` | `—` | Medical Imaging, X-Ray / MRI Analysis, ECG Processing, Drug Discovery | [View 40 Projects](#12-healthcare-ai-projects) |
+| **13** | `Track 4` | **Finance and Economics Projects** | `0481 – 0520` | `—` | Algo Trading, Volatility Forecasting, Credit Default, Fraud Detection, ESG | [View 40 Projects](#13-finance-and-economics-projects) |
+| **14** | `Track 4` | **Natural Language Processing - Advanced Projects** | `0521 – 0560` | `—` | RAG, LLM Evaluation, Hallucination Detection, Text-to-SQL, Prompt Security | [View 40 Projects](#14-natural-language-processing--advanced-projects) |
+| **15** | `Track 4` | **Computer Vision - Advanced Projects** | `0561 – 0600` | `—` | NeRFs, Visual SLAM, 3D Object Detection, Deepfake Detection, ViTs | [View 40 Projects](#15-computer-vision--advanced-projects) |
+| **16** | `Track 4` | **Reinforcement Learning - Advanced Projects** | `0601 – 0640` | `—` | RLHF, Multi-Agent Warehouses, Safe RL, Offline RL, Robotics Arm Control | [View 40 Projects](#16-reinforcement-learning--advanced-projects) |
+| **17** | `Track 4` | **Robotics and Control Projects** | `0641 – 0680` | `—` | Kinematics, Path Planning, Drone Navigation, Hybrid PID+ML, Obstacle Avoidance | [View 40 Projects](#17-robotics-and-control-projects) |
+| **18** | `Track 4` | **Audio and Speech Processing Projects** | `0681 – 0720` | `—` | ASR (Speech-to-Text), TTS, Voice Conversion, Music Separation, Audio Denoising | [View 40 Projects](#18-audio-and-speech-processing-projects) |
+| **19** | `Track 4` | **Explainable AI and Interpretability Projects** | `0721 – 0760` | `—` | SHAP, LIME, Integrated Gradients, Attention Visualization, Counterfactuals | [View 40 Projects](#19-explainable-ai-and-interpretability-projects) |
+| **20** | `Track 4` | **Edge AI and IoT Projects** | `0761 – 0800` | `—` | TinyML, INT8 Quantization, Model Pruning, ONNX Runtime, Microcontroller AI | [View 40 Projects](#20-edge-ai-and-iot-projects) |
+| **21** | `Track 4` | **Business and Operations Projects** | `0801 – 0840` | `—` | Demand Forecasting, Dynamic Pricing, Supply Chain, Customer Lifetime Value | [View 40 Projects](#21-business-and-operations-projects) |
+| **22** | `Track 4` | **Environmental and Social Applications Projects** | `0841 – 0880` | `—` | Air Quality, Wildfire Prediction, Solar Energy, Deforestation, Carbon Tracking | [View 40 Projects](#22-environmental-and-social-applications-projects) |
+| **23** | `Track 4` | **Security and Privacy Projects** | `0881 – 0920` | `—` | Differential Privacy, Federated Learning, Adversarial Attacks, Model Watermarking | [View 40 Projects](#23-security-and-privacy-projects) |
+| **24** | `Track 4` | **Multi-modal AI Projects** | `0921 – 0960` | `—` | Vision-Language Matching, Audio-Visual Sentiment, Image Captioning, Cross-Modal | [View 40 Projects](#24-multi-modal-ai-projects) |
+| **25** | `Track 4` | **Meta and Hybrid AI Projects** | `0961 – 1000` | `—` | Autonomous Agents, Multi-Agent Swarms, AutoML, MLOps, LLM-as-a-Judge, Capstone OS | [View 40 Projects](#25-meta-and-hybrid-ai-projects) |
 
 ---
 
 ## 🚀 Quickstart Guide
 
-### 1. Clone the Repository
+<p align="center">
+  <img src="assets/quickstart-terminal.svg" width="100%" alt="Quickstart terminal steps: clone, activate venv, run script or launch Streamlit studio">
+</p>
+
+<details>
+<summary><strong>📋 Copy-Paste Setup &amp; Launch Commands</strong> (Windows / macOS / Linux)</summary>
+
 ```bash
+# 1. Clone the repository
 git clone https://github.com/HarshChoudhary2003/1000-AI-projects.git
 cd 1000-AI-projects
-```
 
-### 2. Environment Setup
-```bash
-# Create and activate a Python virtual environment
+# 2. Create & activate a virtual environment
 python -m venv venv
+.\venv\Scripts\activate      # Windows
+source venv/bin/activate     # macOS / Linux
 
-# Windows:
-.\venv\Scripts\activate
-# macOS / Linux:
-source venv/bin/activate
-```
-
-### 3. Run Any Project
-
-Navigate into any project directory to run its script, launch its notebook, or start its Streamlit UI:
-
-```bash
-# Example 1: Run Linear Regression House Price Estimator
+# 3. Run any project script or interactive Streamlit studio
 cd "01_Machine_Learning_Basic_Projects/PROJECT_0001_linear_regression_model_for_predicting_house_prices"
 pip install -r requirements.txt
 python main.py
-
-# Example 2: Launch its interactive Streamlit Web Dashboard
 streamlit run app.py
-
-# Example 3: Run Monte Carlo Tree Search (Reinforcement Learning)
-cd "../../07_Reinforcement_Learning_Projects/PROJECT_0252_monte_carlo_tree_search"
-python main.py
 ```
+
+</details>
 
 ---
 
 ## 🧭 Structured Learning Tracks
 
-Not sure where to begin? Follow these recommended mastery pathways:
+<p align="center">
+  <img src="assets/header-tracks.svg" width="100%" alt="Learning Tracks Header">
+</p>
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 🔰 TRACK 1: Foundational & Applied Machine Learning (Projects 0001 – 0080)   │
-│    • Linear/Logistic Regression → Decision Trees → Ensembles → XGBoost     │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 🧠 TRACK 2: Deep Learning, Computer Vision & NLP (Projects 0081 – 0240)      │
-│    • PyTorch Basics → CNNs → YOLO → RNNs/LSTMs → Transformers & BERT       │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 🤖 TRACK 3: Reinforcement Learning & Autonomous Agents (Projects 0241–0280)  │
-│    • Q-Learning → MCTS → DQN → Policy Gradients → Actor-Critic → PPO/DDPG   │
-└──────────────────────────────────────┬──────────────────────────────────────┘
-                                       │
-┌──────────────────────────────────────▼──────────────────────────────────────┐
-│ 🏢 TRACK 4: Industry AI, Generative Models & MLOps (Projects 0281 – 1000)   │
-│    • Time Series → VAEs/Diffusion → GNNs → Healthcare/Finance → LLM Agents │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <img src="assets/learning-tracks.svg" width="100%" alt="Four progressive AI learning tracks spanning projects 0001 through 1000">
+</p>
 
 ---
 
 ## 🌐 Interactive Web Dashboards
 
+<p align="center">
+  <img src="assets/header-studios.svg" width="100%" alt="Flagship Interactive Studios Header">
+</p>
+
+<p align="center">
+  <a href="01_Machine_Learning_Basic_Projects/PROJECT_0015_cross_validation_implementation/index.html"><img src="assets/studio-1.svg" width="49%" alt="Project 0015: 3D Cross-Validation Studio"></a>
+  <a href="01_Machine_Learning_Basic_Projects/PROJECT_0017_bayesian_optimization_for_hyperparameters/index.html"><img src="assets/studio-2.svg" width="49%" alt="Project 0017: Bayesian GP Tuning Studio"></a>
+  <a href="01_Machine_Learning_Basic_Projects/PROJECT_0020_roc_curve_generator/index.html"><img src="assets/studio-3.svg" width="49%" alt="Project 0020: ROC Curve & 3D Manifold"></a>
+  <a href="01_Machine_Learning_Basic_Projects/PROJECT_0023_data_normalization_techniques/index.html"><img src="assets/studio-4.svg" width="49%" alt="Project 0023: Scaling & Outlier Lab"></a>
+  <a href="02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/index.html"><img src="assets/studio-5.svg" width="49%" alt="Project 0041: Digit Vision Canvas"></a>
+  <a href="02_Machine_Learning_Intermediate_Projects/PROJECT_0042_sentiment_analysis_for_movie_reviews/index.html"><img src="assets/studio-6.svg" width="49%" alt="Project 0042: Movie Sentiment XAI Studio"></a>
+</p>
+
 Selected projects include interactive **Streamlit web applications (`app.py`)** and **zero-dependency browser / Three.js 3D UIs (`index.html`)** featuring live parameter tuning and real-time visualization:
+
+<details>
+<summary><strong>🎛️ Expand Full Catalog of 26 Interactive Streamlit &amp; Standalone Web Studios (Projects 0001–0023, 0041–0042, 0401)</strong></summary>
+
+
 
 * 🏡 **[Project 0001: House Price Valuation Dashboard](01_Machine_Learning_Basic_Projects/PROJECT_0001_linear_regression_model_for_predicting_house_prices/app.py)**  
   * Real-time property parameter sliders (Square Footage, Presets)
@@ -306,9 +329,15 @@ Selected projects include interactive **Streamlit web applications (`app.py`)** 
   * Interactive graph topology and node classification workbench across network benchmarks
   * *Run with:* `streamlit run 11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py`
 
+</details>
+
 ---
 
 ## 📚 Complete Project Directory (All 1,000 Projects)
+
+<p align="center">
+  <img src="assets/header-directory.svg" width="100%" alt="Complete Project Directory: 1,000 standalone projects indexed across 25 domains">
+</p>
 
 
 ### 📁 01. Machine Learning - Basic Projects (40 Projects)
@@ -1531,7 +1560,11 @@ This repository is licensed under the [MIT License](LICENSE). You are free to us
 
 <div align="center">
 
+<a href="https://github.com/HarshChoudhary2003/1000-AI-projects">
+  <img src="assets/footer-wave.svg" width="100%" alt="Crafted by Harsh Choudhary, 1,000 AI Projects MIT Open Source">
+</a>
+
 **Created with ❤️ by [Harsh Choudhary](https://github.com/HarshChoudhary2003)**  
-*Star ⭐ this repository if it helps your machine learning journey!*
+*Star ⭐ this repository if it accelerates your machine learning journey!*
 
 </div>
