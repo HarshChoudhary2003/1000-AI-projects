@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta &amp; Hybrid AI Operating System Studio (0961–1000) | 1,000 AI Projects</title>
+  <meta name="description" content="Advanced interactive 3D WebGL Meta & Hybrid AI Workbench unifying all 40 projects (0961-1000): AutoML, Multi-Agent Swarms, RAG Evaluation, Drift Monitoring, LLM Routing, Guardrails, and Capstone AI OS.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050814'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d7ff3c'/%3E%3Ccircle cx='7' cy='8' r='3' fill='%2300f5d4'/%3E%3Ccircle cx='25' cy='8' r='3' fill='%23a855f7'/%3E%3Ccircle cx='25' cy='24' r='3' fill='%23f59e0b'/%3E%3Ccircle cx='7' cy='24' r='3' fill='%2338bdf8'/%3E%3Cline x1='7' y1='8' x2='16' y2='16' stroke='%2300f5d4' stroke-width='1.8'/%3E%3Cline x1='25' y1='8' x2='16' y2='16' stroke='%23a855f7' stroke-width='1.8'/%3E%3Cline x1='25' y1='24' x2='16' y2='16' stroke='%23f59e0b' stroke-width='1.8'/%3E%3Cline x1='7' y1='24' x2='16' y2='16' stroke='%2338bdf8' stroke-width='1.8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-orb orb-teal" aria-hidden="true"></div>
+  <div class="ambient-orb orb-violet" aria-hidden="true"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-area">
+      <div class="brand-badge">CAT 25 · 40 MODULES</div>
+      <div>
+        <h1>Meta &amp; Hybrid AI Operating System</h1>
+        <p class="brand-sub">Interactive 3D Multi-Agent, AutoML, RAG, Safety Router &amp; MLOps Cockpit (0961–1000)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="status-pill"><span class="pulse-dot"></span><span id="topSuiteBadge">Capstone AI OS</span></div>
+      <div class="status-pill mono" id="topProjectBadge">PROJECT_1000</div>
+      <button class="btn btn-glass" id="btnExportAudit">Export JSON Audit</button>
+      <a href="../showcase/index.html" class="btn btn-accent">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="cockpit-grid">
+    <!-- Left Rail: Searchable 40-Project Switcher -->
+    <aside class="glass-card sidebar-rail">
+      <div class="rail-header">
+        <h2>40 Meta Modules</h2>
+        <span class="mono muted" id="projectCounter">40 / 40</span>
+      </div>
+      <input type="search" id="searchProjects" class="search-box" placeholder="Filter 0961–1000 (e.g. RAG, Router, Drift)...">
+      <div class="suite-pills" id="suiteFilterRow"></div>
+      <div class="project-list" id="projectList"></div>
+    </aside>
+
+    <!-- Center & Right Mission Control -->
+    <section class="workspace-main">
+      <!-- Project Hero Header + Stage Pipeline -->
+      <div class="glass-card hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow" id="heroEyebrow">PROJECT_1000 · CAPSTONE OS</div>
+            <h2 id="heroTitle">Capstone AI Operating System</h2>
+            <p id="heroDesc" class="muted"></p>
+          </div>
+          <div class="hero-links">
+            <a id="linkStandalone" href="PROJECT_1000_capstone_ai_operating_system/index.html" class="btn btn-glass">Open Standalone UI</a>
+            <button id="btnRunCycle" class="btn btn-accent">▶ Run Simulation</button>
+            <button id="btnAutoStream" class="btn btn-glass">Auto-Stream: OFF</button>
+          </div>
+        </div>
+        <div class="pipeline-strip" id="pipelineStrip"></div>
+      </div>
+
+      <!-- KPI Telemetry Bar -->
+      <div class="kpi-strip" id="kpiStrip"></div>
+
+      <!-- 3D Topology Canvas + Controls Split -->
+      <div class="dual-deck">
+        <div class="glass-card viewport-card">
+          <div class="card-head">
+            <span><strong>3D Cognitive Mesh</strong> <span class="mono muted" id="renderModeTag">(WebGL Orbit)</span></span>
+            <div class="mini-actions">
+              <button class="btn-mini" id="btnPulsePacket">Inject Signal</button>
+              <button class="btn-mini" id="btnChaosTest">Chaos Stress</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="threeContainer">
+            <canvas id="fallback3dCanvas"></canvas>
+            <div class="canvas-hud">
+              <span class="mono" id="hudPacketStat">Packets: 0 · Drag to orbit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card controls-card">
+          <div class="card-head">
+            <span><strong>Live Hyper-Parameters</strong></span>
+            <select id="presetSelect" class="preset-select">
+              <option value="balanced">Preset: Balanced Prod</option>
+              <option value="throughput">Preset: Max Throughput</option>
+              <option value="strict">Preset: Zero-Tolerance Safety</option>
+            </select>
+          </div>
+          <div class="sliders-stack">
+            <label class="slider-item">
+              <div class="slider-top"><span id="lblS1">Complexity / Signal Scale</span><strong class="mono" id="valS1">0.70</strong></div>
+              <input type="range" id="rangeS1" min="0.10" max="1.00" step="0.02" value="0.70">
+            </label>
+            <label class="slider-item">
+              <div class="slider-top"><span id="lblS2">Confidence / Alpha Gate</span><strong class="mono" id="valS2">0.75</strong></div>
+              <input type="range" id="rangeS2" min="0.10" max="0.98" step="0.02" value="0.75">
+            </label>
+            <label class="slider-item">
+              <div class="slider-top"><span id="lblS3">Budget / Guardrail Rigor</span><strong class="mono" id="valS3">0.80</strong></div>
+              <input type="range" id="rangeS3" min="0.10" max="1.00" step="0.02" value="0.80">
+            </label>
+          </div>
+
+          <div class="probe-box">
+            <div class="slider-top"><span><strong>Live Inference &amp; Policy Probe</strong></span><span class="mono muted" id="probeVerdict">READY</span></div>
+            <div class="probe-row">
+              <input type="text" id="probeInput" class="search-box" value="Evaluate multi-agent RAG dispatch under strict latency SLA">
+              <button class="btn btn-accent" id="btnRunProbe">Execute</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts + Execution Trace Terminal -->
+      <div class="analytics-deck">
+        <div class="glass-card chart-card">
+          <div class="card-head"><strong id="chart1Title">Performance &amp; Pareto Frontier</strong><span class="mono muted" id="chart1Sub">Real-time curves</span></div>
+          <canvas id="curveCanvas" height="220"></canvas>
+        </div>
+        <div class="glass-card chart-card">
+          <div class="card-head"><strong id="chart2Title">Subsystem Latency &amp; Confidence</strong><span class="mono muted">5-stage breakdown</span></div>
+          <canvas id="barCanvas" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card console-card">
+        <div class="card-head">
+          <span><strong>Execution Trace &amp; Governance Ledger</strong></span>
+          <span class="mono muted">streamlit run app.py · python main.py</span>
+        </div>
+        <pre id="traceConsole" class="trace-log"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
