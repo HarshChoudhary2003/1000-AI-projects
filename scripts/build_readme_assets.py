@@ -819,6 +819,51 @@ def build_footer_wave():
     return panel(W, H, "", "".join(body), "Crafted by Harsh Choudhary, 1,000 AI Projects MIT Open Source", ACCENT)
 
 
+def build_showcase_banner(meta):
+    W, H = 1200, 154
+    body = [
+        blob(950, 75, 160, CYAN, -40, 20, 10),
+        f'<circle cx="48" cy="42" r="6" fill="{EMERALD}"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/></circle>',
+        f'<text x="64" y="47" {MONO} font-size="14.5" fill="{EMERALD}">PRODUCTION VERCEL SHOWCASE · ONLINE</text>',
+        '<text x="34" y="88" class="sg" font-size="31" fill="#ffffff">Explore All 1,000 Projects in Zero Latency</text>',
+        f'<text x="34" y="118" class="in" font-size="16" fill="#aeb5d6">Instant search, {meta["total_categories"]}-domain filter matrix, and 1-click Colab, Streamlit &amp; Three.js launchers.</text>',
+        f'<rect x="896" y="49" width="268" height="56" rx="28" fill="{CYAN}"/>',
+        '<text x="1030" y="83" text-anchor="middle" class="sg" font-size="18" fill="#060a16">Launch Live Showcase -&gt;</text>',
+        f'<rect y="{H - 3}" width="320" height="3" fill="{CYAN}" opacity=".85"><animate attributeName="x" values="-320;{W}" dur="4.2s" repeatCount="indefinite"/></rect>',
+    ]
+    return panel(W, H, "", "".join(body), "Launch 1000 AI Projects Live Showcase on Vercel", CYAN)
+
+
+def build_repo_comparison():
+    W, H = 1200, 195
+    cards = [
+        ("01 // EXECUTION READY", "Zero Fragmentation", "Every folder ships isolated main.py, requirements.txt & synthetic or public data fallback.", ACCENT),
+        ("02 // LIVE TELEMETRY", "Web & 3D Studios", "26 Streamlit dashboards and 12 standalone Three.js / WebGL interfaces for parameter intuition.", CYAN),
+        ("03 // PRODUCTION PATH", "4 Upgrade Tiers", "Every README defines baseline benchmarks, metrics, and 4 architectural production upgrades.", VIOLET),
+    ]
+    parts = [
+        blob(600, 95, 170, VIOLET, 40, -25, 12),
+        f'<text x="{W - 34}" y="42" class="in" font-size="14.5" fill="#9aa0c4" text-anchor="end">structured engineering standards</text>',
+    ]
+    xs = [34, 420, 806]
+    cw, ch, cy = 360, 114, 58
+    for idx, (tag, title, desc, col) in enumerate(cards):
+        x = xs[idx]
+        lines = textwrap.wrap(desc, 41)[:2]
+        desc_svg = "".join(
+            f'<text x="{x + 18}" y="{cy + 74 + li * 20}" class="in" font-size="13.5" fill="#aeb4d2">{esc(t)}</text>'
+            for li, t in enumerate(lines)
+        )
+        parts.append(
+            f'<rect x="{x}" y="{cy}" width="{cw}" height="{ch}" rx="14" fill="#ffffff" fill-opacity=".05" stroke="{col}" stroke-opacity=".42"/>'
+            f'<rect x="{x}" y="{cy}" width="{cw}" height="3.5" rx="2" fill="{col}" fill-opacity=".85"/>'
+            f'<text x="{x + 18}" y="{cy + 26}" {MONO} font-size="12" fill="{col}">{esc(tag)}</text>'
+            f'<text x="{x + 18}" y="{cy + 52}" class="sg" font-size="18.5" fill="#ffffff">{esc(title)}</text>'
+            f"{desc_svg}"
+        )
+    return panel(W, H, "~/engineering-standards", "".join(parts), "Engineering standards: execution ready, live telemetry, production paths", VIOLET)
+
+
 def main():
     if not PROJECTS_JSON.exists():
         raise SystemExit(f"Missing {PROJECTS_JSON}")
@@ -833,11 +878,16 @@ def main():
         "link-studios.svg": build_link_button("studios", "Interactive Labs", f"{meta['total_streamlit_apps']} Live Studios", ACCENT),
         "link-curriculum.svg": build_link_button("curriculum", "Full Catalog", f"{meta['total_categories']} AI Domains", VIOLET),
         "link-quickstart.svg": build_link_button("quickstart", "Run Locally", "Clone & Setup", ORANGE),
+        "header-atlas.svg": build_header("~/ecosystem-atlas", "interactive 3D domain skyline, 1,000-tile reef & runtime stack", "VISUAL ATLAS", CYAN),
+        "showcase-banner.svg": build_showcase_banner(meta),
         "domain-city-3d.svg": build_domain_city_3d(data),
         "ai-aquarium.svg": build_ai_aquarium(data),
         "tech-stack.svg": build_tech_stack(),
-        "header-architecture.svg": build_header("~/why-this-repo", "production-minded modular architecture across 1,000 standalone folders", "5 CORE FILES", CYAN),
+        "header-architecture.svg": build_header("~/engineering-architecture", "production-minded modular design across 1,000 standalone folders", "5 CORE FILES", VIOLET),
         "architecture-blueprint.svg": build_architecture_blueprint(),
+        "repo-comparison.svg": build_repo_comparison(),
+        "header-curriculum.svg": build_header("~/curriculum-matrix", "25 symmetric domains partitioned into 4 structured mastery tracks", "25 DOMAINS", ORANGE),
+        "header-quickstart.svg": build_header("~/quickstart", "clone repository, isolate python venv & run scripts or studios", "60S SETUP", EMERALD),
         "header-studios.svg": build_header("~/flagship-studios", "hardware-accelerated Three.js WebGL & Streamlit telemetry labs", f"{meta['total_streamlit_apps']} LIVE LABS", ACCENT),
         "studio-1.svg": build_studio_card(
             "0015 // 3D Cross-Validation",
