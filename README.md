@@ -292,6 +292,11 @@ Selected projects include interactive **Streamlit web applications (`app.py`)** 
   * Interactive extreme-outlier toggle showing MinMax collapse vs. RobustScaler stability, plus Wine ML accuracy benchmarks
   * *Run with:* `streamlit run 01_Machine_Learning_Basic_Projects/PROJECT_0023_data_normalization_techniques/app.py`
 
+* 🖼️ **[Project 0041: Scikit-Learn Image Classifier Studio](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/app.py)** • **[Digit Canvas Web UI](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/index.html)**  
+  * Interactive HTML5 drawing canvas with live `8×8` downsampling, `8×8` pixel Gini saliency maps, and 10-class confusion matrices
+  * Misclassified image gallery, PNG/JPG digit uploader, Gaussian noise robustness lab, and multi-model vision benchmarks
+  * *Run with:* `streamlit run 02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/app.py`
+
 * 🕸️ **[Project 0401: Node Classification GNN Studio](11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py)** • **[Category 11 GNN WebGL Studio](11_Graph_Neural_Networks_Projects/index.html)**  
   * Interactive graph topology and node classification workbench across network benchmarks
   * *Run with:* `streamlit run 11_Graph_Neural_Networks_Projects/PROJECT_0401_node_classification_implementation/app.py`
@@ -355,7 +360,7 @@ Selected projects include interactive **Streamlit web applications (`app.py`)** 
 
 | # | Project Title | Difficulty | Executable Assets |
 |---|---|:---:|:---|
-| 0041 | [Image classifier using scikit-learn](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/README.md) | `Intermediate` | [🐍 Script](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/main.py) • [📓 Notebook](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/notebook.ipynb) |
+| 0041 | [Image classifier using scikit-learn](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/README.md) | `Intermediate` | [🐍 Script](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/main.py) • [📓 Notebook](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/notebook.ipynb) • [🌐 Web App](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/app.py) • [🖥️ Web UI](02_Machine_Learning_Intermediate_Projects/PROJECT_0041_image_classifier_using_scikit_learn/index.html) |
 | 0042 | [Sentiment analysis for movie reviews](02_Machine_Learning_Intermediate_Projects/PROJECT_0042_sentiment_analysis_for_movie_reviews/README.md) | `Intermediate` | [🐍 Script](02_Machine_Learning_Intermediate_Projects/PROJECT_0042_sentiment_analysis_for_movie_reviews/main.py) • [📓 Notebook](02_Machine_Learning_Intermediate_Projects/PROJECT_0042_sentiment_analysis_for_movie_reviews/notebook.ipynb) |
 | 0043 | [Customer churn prediction model](02_Machine_Learning_Intermediate_Projects/PROJECT_0043_customer_churn_prediction_model/README.md) | `Intermediate` | [🐍 Script](02_Machine_Learning_Intermediate_Projects/PROJECT_0043_customer_churn_prediction_model/main.py) • [📓 Notebook](02_Machine_Learning_Intermediate_Projects/PROJECT_0043_customer_churn_prediction_model/notebook.ipynb) |
 | 0044 | [Stock price predictor](02_Machine_Learning_Intermediate_Projects/PROJECT_0044_stock_price_predictor/README.md) | `Intermediate` | [🐍 Script](02_Machine_Learning_Intermediate_Projects/PROJECT_0044_stock_price_predictor/main.py) • [📓 Notebook](02_Machine_Learning_Intermediate_Projects/PROJECT_0044_stock_price_predictor/notebook.ipynb) |

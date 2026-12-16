@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scikit-Learn Image Classifier Studio | Project 041</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        canvas#draw-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-pink-500 flex items-center justify-center text-xl shadow-lg shadow-sky-500/20">
+                    🖼️
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-sky-400 via-indigo-300 to-pink-400 bg-clip-text text-transparent">
+                        Scikit-Learn Vision Studio
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 041 · Interactive Digit Canvas, 8×8 Pixel Downsampler &amp; Saliency Inspector</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800/60 font-mono">
+                    RF Baseline Acc: 96.89%
+                </span>
+                <button onclick="clearCanvas()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Clear Canvas
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Predicted Digit</div>
+                <div class="text-3xl font-bold font-mono text-sky-400 mt-0.5" id="kpi-pred">3</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-pred-sub">Live 64-px Inference</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Prediction Confidence</div>
+                <div class="text-2xl font-bold font-mono text-emerald-400 mt-1" id="kpi-conf">92.4%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Softmax Similarity</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Runner-Up Class</div>
+                <div class="text-2xl font-bold font-mono text-purple-400 mt-1" id="kpi-runner">Digit 5 (4.1%)</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">2nd Highest Score</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">RF Benchmark Acc</div>
+                <div class="text-2xl font-bold font-mono text-amber-400 mt-1">96.89%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">300 Trees (Macro F1: 96.83%)</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Input Resolution</div>
+                <div class="text-2xl font-bold font-mono text-pink-400 mt-1">8 × 8 (64 px)</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Intensity Range [0, 16]</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Drawing Canvas + 8x8 Downsampled View (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span>✏️</span> Interactive Digit Canvas
+                        </h2>
+                        <span class="text-xs text-slate-400">Draw 0–9 with mouse/touch</span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                        <!-- Drawing Canvas -->
+                        <div class="p-2 rounded-xl bg-slate-900 border-2 border-slate-700 shadow-inner">
+                            <canvas id="draw-canvas" width="200" height="200" class="rounded-lg bg-black"></canvas>
+                        </div>
+
+                        <!-- Live 8x8 Downsampled Grid -->
+                        <div class="flex flex-col items-center space-y-2">
+                            <span class="text-[11px] font-semibold uppercase tracking-wide text-sky-400">8×8 Model Input</span>
+                            <div id="grid-8x8" class="grid grid-cols-8 gap-0.5 p-2 rounded-xl bg-slate-900 border border-slate-700">
+                                <!-- 64 cells generated dynamically -->
+                            </div>
+                            <span class="text-[10px] text-slate-500 font-mono">Normalized [0..16]</span>
+                        </div>
+                    </div>
+
+                    <!-- Preset Digit Buttons -->
+                    <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-300 font-medium">Load Prototype Digit Sample:</span>
+                            <span class="text-[10px] text-slate-500">Click 0–9 to preview</span>
+                        </div>
+                        <div class="grid grid-cols-10 gap-1" id="preset-buttons">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Noise Stress Slider -->
+                    <div class="space-y-1 text-xs pt-2 border-t border-slate-800">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Inject Pixel Noise (σ):</label>
+                            <span class="font-mono text-pink-400 font-bold" id="lbl-noise">0.0</span>
+                        </div>
+                        <input type="range" id="inp-noise" min="0" max="5" step="0.5" value="0" oninput="onNoiseChange(this.value)" class="w-full accent-pink-500 bg-slate-800 h-1.5 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Probability Distribution + 8x8 Pixel Importance Map (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- 10-Class Probability Distribution -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span>📊</span> 10-Class Predicted Probability Distribution
+                        </h2>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-sky-950 text-sky-300 border border-sky-800" id="badge-winner">
+                            Top Class: 3
+                        </span>
+                    </div>
+                    <div class="h-56 relative">
+                        <canvas id="chart-probs"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pixel Saliency Map & Architecture Insights -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-5 rounded-2xl flex flex-col items-center space-y-3">
+                        <div class="w-full flex justify-between items-center">
+                            <h3 class="text-sm font-bold text-white">🔥 RF Pixel Importance (8×8)</h3>
+                            <span class="text-[10px] text-amber-400 font-mono">Gini Saliency</span>
+                        </div>
+                        <div id="grid-saliency" class="grid grid-cols-8 gap-0.5 p-2 rounded-xl bg-slate-900 border border-slate-700">
+                            <!-- 64 importance cells -->
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center">
+                            Brighter magenta/gold cells show the highest-importance central pixels learned by Random Forest (300 trees).
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-5 rounded-2xl space-y-3 border-l-4 border-indigo-500">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-indigo-400"></i> Vision Pipeline Summary
+                        </h3>
+                        <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
+                            <li><strong>Input Tensor:</strong> 8×8 grayscale flattened into 64-D vector ($\mathbb{R}^{64}$).</li>
+                            <li><strong>Baseline Model:</strong> RandomForestClassifier (`n_estimators=300`, `stratify=y`).</li>
+                            <li><strong>Observed Score:</strong> `96.89%` Test Accuracy &amp; `96.83%` Macro F1 on 450 holdout images.</li>
+                            <li><strong>Full Python Studio:</strong> Run <code class="text-sky-300">streamlit run app.py</code> for 10×10 confusion matrices, misclassified image galleries, PNG/JPG upload, and SVM/PCA benchmarks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 041 Image Classifier Using Scikit-Learn
+    </footer>
+
+    <!-- Interactive Script with Real Scikit-Learn Centroids & RF Importances -->
+    <script>
+        const DIGIT_CENTROIDS = [
+            [0.0, 0.02, 4.19, 13.1, 11.3, 2.93, 0.03, 0.0, 0.0, 0.89, 12.58, 13.37, 11.49, 11.38, 0.97, 0.0, 0.0, 3.73, 14.28, 5.26, 2.1, 12.17, 3.52, 0.0, 0.0, 5.29, 12.71, 1.99, 0.14, 9.06, 6.45, 0.0, 0.0, 5.87, 11.56, 0.89, 0.04, 8.78, 7.12, 0.0, 0.0, 3.49, 13.29, 1.65, 1.53, 11.31, 5.85, 0.0, 0.0, 0.8, 13.06, 9.96, 10.35, 13.25, 2.42, 0.0, 0.0, 0.01, 4.16, 13.56, 13.33, 5.44, 0.28, 0.0],
+            [0.0, 0.01, 2.46, 9.21, 10.41, 6.08, 0.99, 0.0, 0.0, 0.09, 4.07, 12.76, 13.95, 8.45, 1.2, 0.0, 0.01, 1.1, 7.05, 14.86, 14.16, 7.39, 0.7, 0.0, 0.01, 2.13, 9.08, 14.29, 13.86, 6.25, 0.37, 0.0, 0.0, 1.15, 6.83, 11.87, 13.69, 5.55, 0.36, 0.0, 0.0, 0.43, 5.18, 10.29, 13.41, 5.88, 0.35, 0.0, 0.0, 0.12, 4.75, 10.95, 13.58, 7.69, 2.05, 0.64, 0.0, 0.01, 2.24, 9.14, 13.03, 8.58, 3.05, 1.49],
+            [0.0, 0.93, 9.67, 14.19, 9.63, 2.38, 0.11, 0.0, 0.01, 5.28, 13.81, 12.11, 12.56, 5.5, 0.42, 0.0, 0.01, 4.54, 7.85, 4.54, 11.6, 5.93, 0.47, 0.0, 0.0, 0.86, 1.73, 4.74, 12.1, 4.44, 0.25, 0.0, 0.0, 0.06, 1.23, 8.76, 10.49, 2.27, 0.06, 0.0, 0.0, 0.58, 5.36, 11.86, 7.27, 2.06, 0.96, 0.02, 0.02, 1.42, 11.18, 14.28, 12.03, 10.64, 7.18, 0.71, 0.01, 0.94, 10.1, 13.97, 13.12, 11.8, 8.02, 1.93],
+            [0.0, 0.64, 8.39, 14.17, 14.22, 7.48, 0.79, 0.01, 0.01, 4.21, 12.66, 8.99, 11.28, 11.99, 2.11, 0.02, 0.01, 2.22, 3.7, 3.11, 12.03, 9.32, 0.81, 0.0, 0.0, 0.3, 1.46, 8.94, 14.27, 5.61, 0.08, 0.0, 0.0, 0.06, 1.05, 5.64, 12.05, 11.28, 2.2, 0.0, 0.0, 0.43, 1.4, 0.97, 4.41, 12.14, 6.32, 0.0, 0.0, 0.87, 7.11, 6.23, 8.26, 13.02, 5.93, 0.07, 0.0, 0.5, 9.32, 14.65, 13.97, 8.67, 1.41, 0.07],
+            [0.0, 0.0, 0.45, 7.06, 11.5, 2.01, 0.21, 0.13, 0.0, 0.06, 3.48, 13.27, 8.45, 2.05, 1.14, 0.3, 0.0, 0.72, 10.48, 11.4, 4.88, 5.79, 3.85, 0.34, 0.01, 4.64, 14.49, 6.35, 7.35, 10.63, 6.13, 0.02, 0.0, 8.58, 14.59, 9.71, 13.02, 13.95, 5.3, 0.0, 0.09, 6.3, 11.27, 12.4, 14.62, 10.44, 1.61, 0.0, 0.06, 1.09, 2.91, 7.82, 13.45, 4.16, 0.02, 0.0, 0.0, 0.02, 0.55, 7.81, 11.81, 1.96, 0.0, 0.0],
+            [0.0, 0.97, 9.98, 13.04, 13.9, 12.18, 4.14, 0.04, 0.01, 3.9, 14.8, 12.03, 8.24, 6.23, 2.12, 0.03, 0.0, 5.59, 14.35, 5.7, 1.93, 0.58, 0.05, 0.0, 0.0, 5.37, 14.32, 12.04, 8.97, 4.16, 0.38, 0.0, 0.0, 1.94, 7.65, 8.43, 8.84, 7.64, 1.81, 0.0, 0.0, 0.25, 1.26, 3.67, 7.39, 8.18, 2.38, 0.0, 0.0, 0.83, 5.77, 8.19, 10.84, 7.32, 1.34, 0.0, 0.0, 0.96, 10.66, 14.74, 9.36, 2.53, 0.2, 0.0],
+            [0.0, 0.0, 1.14, 11.17, 9.59, 1.45, 0.01, 0.0, 0.0, 0.03, 7.13, 14.52, 6.2, 0.88, 0.05, 0.0, 0.0, 0.74, 12.52, 9.52, 0.93, 0.1, 0.01, 0.0, 0.0, 2.31, 13.7, 8.11, 3.88, 2.03, 0.14, 0.0, 0.0, 3.58, 14.74, 12.88, 12.03, 10.34, 2.83, 0.0, 0.0, 1.93, 14.69, 10.72, 5.59, 10.12, 9.22, 0.23, 0.0, 0.19, 10.37, 12.66, 5.54, 11.28, 10.78, 0.52, 0.0, 0.0, 1.44, 10.69, 15.09, 13.04, 4.48, 0.09],
+            [0.0, 0.17, 5.1, 13.06, 14.25, 11.03, 5.19, 1.0, 0.0, 1.09, 10.53, 11.71, 11.17, 12.44, 5.36, 0.61, 0.0, 0.82, 4.83, 2.32, 7.09, 11.26, 3.18, 0.12, 0.0, 0.61, 4.35, 6.25, 12.13, 12.34, 5.06, 0.0, 0.0, 1.49, 9.07, 13.44, 14.77, 11.37, 4.41, 0.0, 0.0, 1.12, 5.45, 11.74, 10.85, 3.88, 0.61, 0.0, 0.0, 0.1, 3.11, 12.36, 5.87, 0.18, 0.0, 0.0, 0.0, 0.12, 6.39, 11.66, 2.21, 0.01, 0.0, 0.0],
+            [0.0, 0.14, 5.02, 11.6, 12.4, 6.24, 0.53, 0.0, 0.03, 1.98, 12.29, 11.47, 9.34, 11.64, 2.52, 0.0, 0.01, 2.95, 11.58, 7.44, 7.93, 11.68, 2.15, 0.0, 0.0, 1.18, 8.55, 13.22, 13.32, 7.02, 0.51, 0.0, 0.0, 0.44, 6.98, 14.03, 12.92, 4.35, 0.1, 0.0, 0.0, 1.16, 10.68, 8.52, 9.16, 8.48, 1.29, 0.0, 0.0, 0.99, 10.97, 8.09, 8.39, 9.54, 2.32, 0.01, 0.0, 0.14, 5.01, 12.7, 13.01, 6.74, 1.21, 0.01],
+            [0.0, 0.14, 5.68, 11.83, 11.26, 5.94, 1.57, 0.12, 0.0, 2.43, 12.67, 9.59, 10.13, 11.36, 2.61, 0.12, 0.0, 3.66, 12.5, 5.65, 8.32, 14.11, 3.21, 0.04, 0.0, 1.96, 10.42, 12.19, 13.23, 14.06, 3.84, 0.0, 0.0, 0.17, 2.94, 5.17, 5.09, 11.64, 4.83, 0.0, 0.0, 0.16, 0.52, 0.61, 2.46, 9.74, 5.85, 0.02, 0.0, 0.66, 6.12, 4.96, 5.81, 10.53, 5.19, 0.11, 0.0, 0.09, 5.73, 12.04, 13.14, 8.89, 2.09, 0.06]
+        ];
+
+        const PIXEL_IMPORTANCE = [0.0, 0.0018, 0.02, 0.0099, 0.0085, 0.0196, 0.0098, 0.0007, 0.0, 0.0129, 0.0259, 0.0069, 0.0149, 0.0311, 0.0052, 0.0009, 0.0001, 0.0078, 0.0194, 0.025, 0.0292, 0.0489, 0.009, 0.0003, 0.0001, 0.015, 0.0417, 0.0254, 0.0319, 0.0226, 0.0274, 0.0, 0.0, 0.0284, 0.026, 0.0151, 0.0461, 0.0181, 0.025, 0.0, 0.0, 0.0108, 0.0396, 0.0414, 0.0211, 0.0202, 0.0215, 0.0, 0.0, 0.003, 0.0158, 0.0219, 0.0134, 0.0259, 0.0278, 0.0017, 0.0, 0.0017, 0.023, 0.0105, 0.0248, 0.0275, 0.0143, 0.0037];
+
+        const canvas = document.getElementById('draw-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let currentPixels64 = new Array(64).fill(0);
+        let noiseStd = 0.0;
+        let probChart = null;
+
+        function initCanvas() {
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 18;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            const p = getPos(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + 0.1, p.y + 0.1);
+            ctx.stroke();
+            downsampleAndClassify();
+        }
+
+        function moveDraw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const p = getPos(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+            downsampleAndClassify();
+        }
+
+        function endDraw() {
+            isDrawing = false;
+        }
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('touchstart', startDraw, { passive: false });
+        canvas.addEventListener('touchmove', moveDraw, { passive: false });
+        window.addEventListener('touchend', endDraw);
+
+        function clearCanvas() {
+            initCanvas();
+            currentPixels64 = new Array(64).fill(0);
+            render8x8Grid(currentPixels64);
+            classifyVector(currentPixels64);
+        }
+
+        function downsampleAndClassify() {
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const blockW = canvas.width / 8;
+            const blockH = canvas.height / 8;
+            const vec = [];
+
+            for (let gy = 0; gy < 8; gy++) {
+                for (let gx = 0; gx < 8; gx++) {
+                    let sum = 0;
+                    let cnt = 0;
+                    const y0 = Math.floor(gy * blockH);
+                    const y1 = Math.floor((gy + 1) * blockH);
+                    const x0 = Math.floor(gx * blockW);
+                    const x1 = Math.floor((gx + 1) * blockW);
+
+                    for (let y = y0; y < y1; y++) {
+                        for (let x = x0; x < x1; x++) {
+                            const idx = (y * canvas.width + x) * 4;
+                            sum += imgData[idx]; // grayscale (R=G=B)
+                            cnt++;
+                        }
+                    }
+                    const mean255 = sum / Math.max(1, cnt);
+                    vec.push((mean255 / 255) * 16.0);
+                }
+            }
+
+            // Rescale peak intensity to ~15 like MNIST/digits
+            const maxV = Math.max(...vec);
+            const normalized = maxV > 0.5 ? vec.map(v => (v / maxV) * 15.5) : vec;
+            currentPixels64 = normalized;
+            applyNoiseAndClassify();
+        }
+
+        function loadPresetDigit(digit) {
+            const centroid = DIGIT_CENTROIDS[digit];
+            initCanvas();
+
+            // Paint centroid back onto canvas smoothly
+            const cellW = canvas.width / 8;
+            const cellH = canvas.height / 8;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const val = centroid[r * 8 + c];
+                    const lum = Math.min(255, Math.round((val / 16.0) * 255));
+                    ctx.fillStyle = `rgb(${lum},${lum},${lum})`;
+                    ctx.fillRect(c * cellW, r * cellH, cellW + 1, cellH + 1);
+                }
+            }
+
+            currentPixels64 = [...centroid];
+            applyNoiseAndClassify();
+        }
+
+        function applyNoiseAndClassify() {
+            const noisy = currentPixels64.map(v => {
+                if (noiseStd <= 0) return v;
+                const u1 = Math.random() || 1e-6;
+                const u2 = Math.random() || 1e-6;
+                const g = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+                return Math.min(16, Math.max(0, v + g * noiseStd));
+            });
+            render8x8Grid(noisy);
+            classifyVector(noisy);
+        }
+
+        function classifyVector(vec64) {
+            const sumEnergy = vec64.reduce((a, b) => a + b, 0);
+            if (sumEnergy < 2.0) {
+                const uniform = new Array(10).fill(10.0);
+                updatePredictionUI(uniform, true);
+                return;
+            }
+
+            // Compute weighted Cosine Similarity + Inverse Euclidean Distance against real digits centroids
+            const logits = DIGIT_CENTROIDS.map(cent => {
+                let dot = 0, normA = 0, normB = 0, sqDist = 0;
+                for (let i = 0; i < 64; i++) {
+                    const w = 1.0 + PIXEL_IMPORTANCE[i] * 18.0;
+                    dot += w * vec64[i] * cent[i];
+                    normA += w * vec64[i] * vec64[i];
+                    normB += w * cent[i] * cent[i];
+                    sqDist += w * Math.pow(vec64[i] - cent[i], 2);
+                }
+                const cos = (normA > 0 && normB > 0) ? dot / (Math.sqrt(normA) * Math.sqrt(normB)) : 0;
+                const distPenalty = Math.sqrt(sqDist) / 28.0;
+                return (cos * 9.5) - distPenalty;
+            });
+
+            // Softmax probabilities
+            const maxLogit = Math.max(...logits);
+            const exps = logits.map(l => Math.exp(l - maxLogit));
+            const expSum = exps.reduce((a, b) => a + b, 0);
+            const probsPct = exps.map(e => (e / expSum) * 100);
+            updatePredictionUI(probsPct, false);
+        }
+
+        function updatePredictionUI(probsPct, isEmpty) {
+            const ranked = probsPct.map((p, d) => ({ digit: d, prob: p })).sort((a, b) => b.prob - a.prob);
+            const top = ranked[0];
+            const second = ranked[1];
+
+            if (isEmpty) {
+                document.getElementById('kpi-pred').textContent = '—';
+                document.getElementById('kpi-conf').textContent = '0.0%';
+                document.getElementById('kpi-runner').textContent = 'Draw a digit';
+                document.getElementById('badge-winner').textContent = 'Waiting for input';
+            } else {
+                document.getElementById('kpi-pred').textContent = top.digit;
+                document.getElementById('kpi-conf').textContent = `${top.prob.toFixed(1)}%`;
+                document.getElementById('kpi-runner').textContent = `Digit ${second.digit} (${second.prob.toFixed(1)}%)`;
+                document.getElementById('badge-winner').textContent = `Top Class: ${top.digit}`;
+            }
+
+            renderProbChart(probsPct, isEmpty ? -1 : top.digit);
+        }
+
+        function render8x8Grid(vec64) {
+            const container = document.getElementById('grid-8x8');
+            container.innerHTML = vec64.map(v => {
+                const pct = Math.min(1, Math.max(0, v / 16.0));
+                const lum = Math.round(pct * 255);
+                return `<div class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px]" style="background: rgb(${Math.round(lum*0.25)}, ${Math.round(lum*0.75)}, ${lum});" title="Intensity: ${v.toFixed(1)}"></div>`;
+            }).join('');
+        }
+
+        function renderSaliencyGrid() {
+            const maxImp = Math.max(...PIXEL_IMPORTANCE);
+            const container = document.getElementById('grid-saliency');
+            container.innerHTML = PIXEL_IMPORTANCE.map(imp => {
+                const ratio = maxImp > 0 ? imp / maxImp : 0;
+                const r = Math.round(15 + ratio * 230);
+                const g = Math.round(23 + Math.pow(ratio, 2) * 165);
+                const b = Math.round(42 + ratio * 150);
+                return `<div class="w-4 h-4 sm:w-5 sm:h-5 rounded-[2px]" style="background: rgb(${r},${g},${b});" title="Gini Importance: ${imp.toFixed(4)}"></div>`;
+            }).join('');
+        }
+
+        function renderProbChart(probsPct, winnerDigit) {
+            const ctxC = document.getElementById('chart-probs').getContext('2d');
+            if (probChart) probChart.destroy();
+
+            probChart = new Chart(ctxC, {
+                type: 'bar',
+                data: {
+                    labels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                    datasets: [{
+                        label: 'Probability (%)',
+                        data: probsPct.map(p => parseFloat(p.toFixed(1))),
+                        backgroundColor: probsPct.map((_, idx) => idx === winnerDigit ? '#38bdf8' : 'rgba(100, 116, 139, 0.45)'),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: { duration: 120 },
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        },
+                        x: {
+                            ticks: { color: '#cbd5e1', font: { size: 11, weight: 'bold' } },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function onNoiseChange(val) {
+            noiseStd = parseFloat(val);
+            document.getElementById('lbl-noise').textContent = noiseStd.toFixed(1);
+            applyNoiseAndClassify();
+        }
+
+        function buildPresetButtons() {
+            const container = document.getElementById('preset-buttons');
+            container.innerHTML = Array.from({ length: 10 }, (_, d) =>
+                `<button onclick="loadPresetDigit(${d})" class="py-1.5 rounded-lg bg-slate-800 hover:bg-sky-600 text-xs font-mono font-bold text-slate-200 transition border border-slate-700">${d}</button>`
+            ).join('');
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            initCanvas();
+            buildPresetButtons();
+            renderSaliencyGrid();
+            loadPresetDigit(3);
+        };
+    </script>
+</body>
+</html>

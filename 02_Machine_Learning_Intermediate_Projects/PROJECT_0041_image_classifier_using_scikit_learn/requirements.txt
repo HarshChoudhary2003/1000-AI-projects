@@ -1,6 +1,9 @@
 lightgbm
 matplotlib
 pandas
+pillow
+plotly
 scikit-learn
 shap
+streamlit
 xgboost
