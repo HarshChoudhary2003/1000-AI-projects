@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review Sentiment NLP Studio | Project 042</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-rose-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-rose-500 via-purple-600 to-sky-500 flex items-center justify-center text-xl shadow-lg shadow-rose-500/20">
+                    🎬
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-rose-400 via-purple-300 to-sky-400 bg-clip-text text-transparent">
+                        Movie Review Sentiment NLP Studio
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 042 · Negation-Aware Token Attribution, Aspect Radar &amp; Batch Analyzer</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <label class="flex items-center gap-2 text-xs bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">
+                    <input type="checkbox" id="chk-negation" checked onchange="analyzeLive()" class="accent-emerald-500">
+                    <span>Negation Scope Engine</span>
+                </label>
+                <button onclick="resetStudio()" title="Reset" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Sentiment Verdict</div>
+                <div class="text-xl font-bold text-emerald-400 mt-1" id="kpi-verdict">FRESH (POSITIVE) 🍿</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-verdict-sub">Above cutoff τ</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Positive Probability</div>
+                <div class="text-2xl font-bold font-mono text-sky-400 mt-1" id="kpi-prob">94.8%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Logistic Sigmoid P(y=1)</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Implied Star Rating</div>
+                <div class="text-xl font-bold font-mono text-amber-400 mt-1" id="kpi-stars">4.8 ★ / 5.0</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Calibrated Scale</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Active Sentiment Tokens</div>
+                <div class="text-2xl font-bold font-mono text-purple-400 mt-1" id="kpi-tokens">6 matched</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-neg-flips">0 negation flips</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Net Log-Odds Score</div>
+                <div class="text-2xl font-bold font-mono text-pink-400 mt-1" id="kpi-logodds">+2.91</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Sum of weighted tokens</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Live Editor + Token Attribution + Batch Queue (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Review Input & Presets -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <span>🔍</span> Live Review Analyzer &amp; Token Attribution
+                        </h2>
+                        <div class="flex flex-wrap gap-1.5 text-[11px]">
+                            <button onclick="loadPreset('rave')" class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-300 border border-emerald-800 hover:bg-emerald-900 transition">Rave Masterpiece</button>
+                            <button onclick="loadPreset('pan')" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-800 hover:bg-rose-900 transition">Box-Office Disaster</button>
+                            <button onclick="loadPreset('negation')" class="px-2.5 py-1 rounded-lg bg-purple-950 text-purple-300 border border-purple-800 hover:bg-purple-900 transition">Negation Trap</button>
+                            <button onclick="loadPreset('mixed')" class="px-2.5 py-1 rounded-lg bg-amber-950 text-amber-300 border border-amber-800 hover:bg-amber-900 transition">Mixed Review</button>
+                        </div>
+                    </div>
+
+                    <textarea id="inp-review" rows="3" oninput="analyzeLive()" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Type any movie review to inspect word-level sentiment attribution..."></textarea>
+
+                    <!-- Inline Token Attribution Box -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-[11px] text-slate-400">
+                            <span class="font-semibold uppercase tracking-wide">Inline XAI Token Attribution Heatmap</span>
+                            <span><span class="text-emerald-400">■ Positive</span> &nbsp; <span class="text-rose-400">■ Negative</span> &nbsp; <span class="text-amber-400">↺ Negated</span></span>
+                        </div>
+                        <div id="token-heatmap" class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 leading-8 text-sm flex flex-wrap gap-1.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Feature Drivers Waterfall -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-bold text-white">📊 Top Token Log-Odds Drivers</h3>
+                        <span class="text-[10px] text-slate-400">Signed contribution to prediction</span>
+                    </div>
+                    <div class="h-52 relative">
+                        <canvas id="chart-drivers"></canvas>
+                    </div>
+                </div>
+
+                <!-- Batch Review Scanner -->
+                <div class="glass-panel p-5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="layers" class="w-4 h-4 text-sky-400"></i> Quick Batch Scanner
+                        </h3>
+                        <button onclick="addCurrentToBatch()" class="text-xs px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold transition">
+                            + Add Current Review
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto text-xs">
+                        <table class="w-full text-left border-collapse" id="batch-table">
+                            <!-- Populated dynamically -->
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Aspect Radar, Confidence Gauge & Threshold (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Sentiment Probability Doughnut & Threshold -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white">🎯 Sentiment Confidence Meter</h3>
+                        <span class="font-mono text-xs text-amber-400 font-bold" id="lbl-thresh">Cutoff τ = 0.50</span>
+                    </div>
+                    <div class="h-44 relative flex items-center justify-center">
+                        <canvas id="chart-gauge"></canvas>
+                    </div>
+                    <div class="space-y-1 text-xs pt-2 border-t border-slate-800">
+                        <div class="flex justify-between text-slate-300">
+                            <span>Decision Threshold (τ):</span>
+                            <span class="font-mono text-amber-400 font-bold" id="lbl-thresh-val">0.50</span>
+                        </div>
+                        <input type="range" id="inp-thresh" min="0.10" max="0.90" step="0.05" value="0.50" oninput="onThreshChange(this.value)" class="w-full accent-amber-400 bg-slate-800 h-1.5 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Cinematic Aspect Radar Chart -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-bold text-white">🎭 Cinematic Aspect Polarity</h3>
+                        <span class="text-[10px] text-slate-400">Clause-level attribution</span>
+                    </div>
+                    <div class="h-64 relative">
+                        <canvas id="chart-aspect"></canvas>
+                    </div>
+                </div>
+
+                <!-- Negation Engine Explainer -->
+                <div class="glass-panel p-4 rounded-xl border-l-4 border-purple-500 text-xs text-slate-300 space-y-1.5">
+                    <div class="font-bold text-purple-300 uppercase tracking-wide text-[10px] flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Why Bigrams &amp; Negation Scope Matter
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Uncheck <strong>Negation Scope Engine</strong> in the header and load the <em>Negation Trap</em> preset (<em>"Not bad at all! ... not boring"</em>) to see how naive unigram bag-of-words misreads negated negative words!
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 042 Sentiment Analysis for Movie Reviews
+    </footer>
+
+    <!-- Interactive NLP Engine Script -->
+    <script>
+        const PRESETS = {
+            rave: "An absolute masterpiece! Breathtaking cinematography, unforgettable acting, razor-sharp dialogue, and a gripping ending that hits like a thunderbolt.",
+            pan: "A dull, bloated mess with terrible dialogue, cheap CGI, and painfully slow pacing. Complete waste of time and not worth watching.",
+            negation: "Not bad at all! The opening felt slightly slow, yet the acting is not boring and the finale is actually brilliant.",
+            mixed: "The cinematography, soundtrack, and visual effects were breathtaking, but the script was predictable and the pacing dragged endlessly."
+        };
+
+        // Signed TF-IDF style log-odds weights across movie vocabulary
+        const LEXICON = {
+            // Positive
+            "masterpiece": 2.4, "breathtaking": 2.1, "unforgettable": 1.9, "brilliant": 2.2,
+            "phenomenal": 2.1, "triumph": 1.9, "gripping": 1.8, "stunning": 1.9,
+            "superb": 1.8, "extraordinary": 2.0, "hilarious": 1.7, "witty": 1.5,
+            "clever": 1.5, "electric": 1.6, "magic": 1.5, "classic": 1.7,
+            "remarkable": 1.7, "compelling": 1.6, "moving": 1.4, "poetic": 1.5,
+            "riveting": 1.8, "joyous": 1.5, "charming": 1.4, "gem": 1.6,
+            "good": 1.2, "great": 1.6, "best": 1.8, "loved": 1.9, "love": 1.5,
+            "amazing": 1.9, "wonderful": 1.7, "refreshing": 1.4, "satisfying": 1.5,
+            "sharp": 1.2, "confident": 1.1, "heart": 1.2, "worth": 1.1, "entertaining": 1.5,
+            "fast": 0.9, "accurate": 1.0, "useful": 1.0, "balanced": 0.9, "clearly": 0.8,
+            "thunderbolt": 1.1, "brisk": 1.1, "immersive": 1.4, "spectacular": 1.8,
+            // Negative
+            "dull": -1.8, "bloated": -1.7, "mess": -1.9, "wooden": -1.6,
+            "atrocious": -2.3, "boring": -2.1, "terrible": -2.2, "awful": -2.2,
+            "predictable": -1.6, "cheap": -1.5, "disaster": -2.3, "waste": -2.1,
+            "dragged": -1.7, "cliche": -1.6, "cliché": -1.6, "cringeworthy": -1.9,
+            "cringe": -1.8, "worst": -2.4, "hollow": -1.6, "lifeless": -1.8,
+            "tedious": -1.8, "forgettable": -1.7, "absurd": -1.4, "lazy": -1.5,
+            "uninspired": -1.7, "bad": -1.7, "slow": -1.3, "flat": -1.4,
+            "mediocre": -1.4, "disappointing": -1.8, "unwatchable": -2.4, "trash": -2.3,
+            "slog": -1.8, "contrived": -1.6, "amateurish": -1.8, "weak": -1.5,
+            "clumsy": -1.4, "confusing": -1.4, "joyless": -1.7, "corny": -1.4,
+            "missing": -1.1, "suspicious": -1.3, "bomb": -1.6, "fake": -1.4, "ruin": -1.7
+        };
+
+        const NEGATORS = new Set(["not", "never", "no", "hardly", "barely", "neither", "without", "isnt", "wasnt", "dont", "didnt"]);
+        const INTENSIFIERS = { "very": 1.35, "extremely": 1.5, "utterly": 1.45, "painfully": 1.4, "completely": 1.4, "absolute": 1.35, "truly": 1.3, "actually": 1.2 };
+        const CONTRAST_BREAKS = new Set(["but", "however", "yet", "though", "although"]);
+
+        const ASPECTS = {
+            "Plot & Script": ["plot", "story", "script", "screenplay", "writing", "ending", "finale", "twist", "twists", "premise"],
+            "Acting & Cast": ["acting", "cast", "performance", "performances", "chemistry", "leads", "character", "characters"],
+            "Visuals & CGI": ["cinematography", "visuals", "visual", "cgi", "effects", "lighting", "animation"],
+            "Pacing & Edit": ["pacing", "paced", "slow", "dragged", "brisk", "editing", "runtime", "momentum", "opening"],
+            "Audio & Score": ["music", "soundtrack", "score", "dialogue", "sound", "melodies"]
+        };
+
+        let threshold = 0.50;
+        let batchQueue = [
+            { text: PRESETS.rave },
+            { text: PRESETS.pan },
+            { text: PRESETS.negation },
+            { text: PRESETS.mixed }
+        ];
+
+        let driversChart = null;
+        let gaugeChart = null;
+        let aspectChart = null;
+
+        function scoreText(text, useNegation) {
+            // Split clauses on punctuation & contrast breaks for scoped negation
+            const rawTokens = text.trim().split(/\s+/).filter(Boolean);
+            let totalLogOdds = 0;
+            let negWindow = 0;
+            let boost = 1.0;
+            let negFlips = 0;
+            const tokenMeta = [];
+            const driverMap = {};
+
+            rawTokens.forEach((raw, idx) => {
+                const clean = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+                let score = 0;
+                let negated = false;
+
+                if (CONTRAST_BREAKS.has(clean) || /[.!?;,]/.test(raw)) {
+                    // reset negation window at clause boundary if punctuation at start or contrast word
+                    if (CONTRAST_BREAKS.has(clean)) negWindow = 0;
+                }
+
+                if (useNegation && NEGATORS.has(clean)) {
+                    negWindow = 3;
+                } else if (INTENSIFIERS[clean]) {
+                    boost = INTENSIFIERS[clean];
+                } else if (LEXICON[clean] !== undefined) {
+                    score = LEXICON[clean] * boost;
+                    boost = 1.0;
+                    if (useNegation && negWindow > 0) {
+                        score = -0.85 * score;
+                        negated = true;
+                        negFlips++;
+                        negWindow = 0;
+                    }
+                    totalLogOdds += score;
+                    const label = negated ? `[not] ${clean}` : clean;
+                    driverMap[label] = (driverMap[label] || 0) + score;
+                } else {
+                    boost = 1.0;
+                }
+
+                if (negWindow > 0 && !NEGATORS.has(clean)) negWindow--;
+                if (/[.!?;]/.test(raw)) negWindow = 0;
+
+                tokenMeta.push({ raw, clean, score, negated, isNegator: NEGATORS.has(clean) });
+            });
+
+            const prob = 1.0 / (1.0 + Math.exp(-totalLogOdds));
+            return { prob, totalLogOdds, tokenMeta, driverMap, negFlips };
+        }
+
+        function scoreAspects(text, useNegation) {
+            const clauses = text.split(/[.!?;]+|\b(?:but|yet|however|although)\b/i).map(s => s.trim()).filter(Boolean);
+            const result = {};
+            Object.entries(ASPECTS).forEach(([aspect, kws]) => {
+                const matched = clauses.filter(cl => {
+                    const words = cl.toLowerCase().split(/\W+/);
+                    return words.some(w => kws.includes(w));
+                });
+                if (matched.length > 0) {
+                    const avgP = matched.reduce((acc, cl) => acc + scoreText(cl, useNegation).prob, 0) / matched.length;
+                    result[aspect] = avgP * 100;
+                } else {
+                    result[aspect] = 50; // neutral baseline if unmentioned
+                }
+            });
+            return result;
+        }
+
+        function analyzeLive() {
+            const text = document.getElementById('inp-review').value;
+            const useNeg = document.getElementById('chk-negation').checked;
+            const res = scoreText(text, useNeg);
+            const probPct = res.prob * 100;
+            const isPos = res.prob >= threshold;
+            const stars = 1.0 + 4.0 * res.prob;
+
+            const kVerdict = document.getElementById('kpi-verdict');
+            kVerdict.textContent = isPos ? 'FRESH (POSITIVE) 🍿' : 'ROTTEN (NEGATIVE) 🍅';
+            kVerdict.className = `text-xl font-bold mt-1 ${isPos ? 'text-emerald-400' : 'text-rose-400'}`;
+
+            document.getElementById('kpi-prob').textContent = `${probPct.toFixed(1)}%`;
+            document.getElementById('kpi-stars').textContent = `${stars.toFixed(1)} ★ / 5.0`;
+            document.getElementById('kpi-tokens').textContent = `${Object.keys(res.driverMap).length} matched`;
+            document.getElementById('kpi-neg-flips').textContent = `${res.negFlips} negation flip${res.negFlips === 1 ? '' : 's'}`;
+            document.getElementById('kpi-logodds').textContent = `${res.totalLogOdds >= 0 ? '+' : ''}${res.totalLogOdds.toFixed(2)}`;
+
+            renderTokenHeatmap(res.tokenMeta);
+            renderDriversChart(res.driverMap);
+            renderGaugeChart(probPct, isPos);
+            renderAspectChart(scoreAspects(text, useNeg));
+            renderBatchTable();
+        }
+
+        function renderTokenHeatmap(tokens) {
+            const container = document.getElementById('token-heatmap');
+            if (!tokens.length) {
+                container.innerHTML = `<span class="text-slate-500 text-xs">Type a movie review above to inspect token-level weights...</span>`;
+                return;
+            }
+
+            container.innerHTML = tokens.map(t => {
+                if (t.isNegator) {
+                    return `<span class="px-2 py-0.5 rounded bg-amber-950/70 border border-amber-600/60 text-amber-300 font-semibold">${escapeHtml(t.raw)}</span>`;
+                }
+                if (Math.abs(t.score) > 0.05) {
+                    const isPos = t.score > 0;
+                    const bg = isPos ? 'bg-emerald-950/70 border-emerald-500/70 text-emerald-200' : 'bg-rose-950/70 border-rose-500/70 text-rose-200';
+                    const tag = `${t.negated ? '↺ ' : ''}${t.score >= 0 ? '+' : ''}${t.score.toFixed(2)}`;
+                    return `<span class="px-2 py-0.5 rounded border ${bg}" title="Contribution: ${tag}">${escapeHtml(t.raw)} <span class="text-[10px] opacity-75 font-mono">${tag}</span></span>`;
+                }
+                return `<span class="px-1 py-0.5 text-slate-300">${escapeHtml(t.raw)}</span>`;
+            }).join('');
+        }
+
+        function renderDriversChart(driverMap) {
+            const entries = Object.entries(driverMap).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 8).reverse();
+            const ctx = document.getElementById('chart-drivers').getContext('2d');
+            if (driversChart) driversChart.destroy();
+
+            driversChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: entries.map(e => e[0]),
+                    datasets: [{
+                        label: 'Log-Odds Contribution',
+                        data: entries.map(e => parseFloat(e[1].toFixed(2))),
+                        backgroundColor: entries.map(e => e[1] >= 0 ? '#10b981' : '#f43f5e'),
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderGaugeChart(probPct, isPos) {
+            const ctx = document.getElementById('chart-gauge').getContext('2d');
+            if (gaugeChart) gaugeChart.destroy();
+
+            gaugeChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Positive', 'Negative'],
+                    datasets: [{
+                        data: [probPct, 100 - probPct],
+                        backgroundColor: [isPos ? '#10b981' : '#f43f5e', 'rgba(30, 41, 59, 0.8)'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '72%',
+                    rotation: -90,
+                    circumference: 180,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderAspectChart(aspects) {
+            const ctx = document.getElementById('chart-aspect').getContext('2d');
+            if (aspectChart) aspectChart.destroy();
+
+            aspectChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: Object.keys(aspects),
+                    datasets: [{
+                        label: 'Aspect Positivity (%)',
+                        data: Object.values(aspects),
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.18)',
+                        pointBackgroundColor: '#38bdf8',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { color: 'rgba(255,255,255,0.08)' },
+                            angleLines: { color: 'rgba(255,255,255,0.08)' },
+                            pointLabels: { color: '#cbd5e1', font: { size: 10 } }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderBatchTable() {
+            const useNeg = document.getElementById('chk-negation').checked;
+            const table = document.getElementById('batch-table');
+            let html = `<thead><tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 px-2">Review Snippet</th>
+                <th class="py-2 px-2">Verdict</th>
+                <th class="py-2 px-2">Prob</th>
+                <th class="py-2 px-2 text-right">Action</th>
+            </tr></thead><tbody>`;
+
+            batchQueue.forEach((item, idx) => {
+                const r = scoreText(item.text, useNeg);
+                const isPos = r.prob >= threshold;
+                const badge = isPos
+                    ? `<span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold">Fresh 🍿</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800 font-semibold">Rotten 🍅</span>`;
+                html += `<tr class="border-b border-slate-800/50 hover:bg-slate-900/50 cursor-pointer" onclick="loadCustomReview(${idx})">
+                    <td class="py-2 px-2 text-slate-300 truncate max-w-[240px]">${escapeHtml(item.text)}</td>
+                    <td class="py-2 px-2">${badge}</td>
+                    <td class="py-2 px-2 font-mono text-sky-300">${(r.prob * 100).toFixed(1)}%</td>
+                    <td class="py-2 px-2 text-right"><button onclick="event.stopPropagation(); removeBatch(${idx})" class="text-slate-500 hover:text-rose-400">✕</button></td>
+                </tr>`;
+            });
+            html += `</tbody>`;
+            table.innerHTML = html;
+        }
+
+        function loadPreset(key) {
+            document.getElementById('inp-review').value = PRESETS[key];
+            analyzeLive();
+        }
+
+        function loadCustomReview(idx) {
+            document.getElementById('inp-review').value = batchQueue[idx].text;
+            analyzeLive();
+        }
+
+        function addCurrentToBatch() {
+            const txt = document.getElementById('inp-review').value.trim();
+            if (txt) {
+                batchQueue.unshift({ text: txt });
+                renderBatchTable();
+            }
+        }
+
+        function removeBatch(idx) {
+            batchQueue.splice(idx, 1);
+            renderBatchTable();
+        }
+
+        function onThreshChange(val) {
+            threshold = parseFloat(val);
+            document.getElementById('lbl-thresh').textContent = `Cutoff τ = ${threshold.toFixed(2)}`;
+            document.getElementById('lbl-thresh-val').textContent = threshold.toFixed(2);
+            analyzeLive();
+        }
+
+        function resetStudio() {
+            threshold = 0.50;
+            document.getElementById('inp-thresh').value = 0.50;
+            document.getElementById('lbl-thresh').textContent = 'Cutoff τ = 0.50';
+            document.getElementById('lbl-thresh-val').textContent = '0.50';
+            document.getElementById('chk-negation').checked = true;
+            loadPreset('rave');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            loadPreset('rave');
+        };
+    </script>
+</body>
+</html>

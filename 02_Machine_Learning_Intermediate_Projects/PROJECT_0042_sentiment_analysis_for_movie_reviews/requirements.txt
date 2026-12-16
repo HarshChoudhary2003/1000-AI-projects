@@ -1,5 +1,7 @@
 lightgbm
 pandas
+plotly
 scikit-learn
 shap
+streamlit
 xgboost
