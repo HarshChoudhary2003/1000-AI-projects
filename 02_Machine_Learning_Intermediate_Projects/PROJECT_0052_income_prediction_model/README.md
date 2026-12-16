@@ -85,4 +85,21 @@ python main.py
 - Add monitoring for drift, missing inputs, latency, and degraded model quality.
 
 ---
+---
+
+## 🌐 Interactive Web & 3D Studio
+
+This project includes both a standalone **3D WebGL Browser Workbench (`index.html`)** and an interactive **Streamlit Analytics App (`app.py`)** powered by `ml_intermediate_core.py`:
+
+```bash
+# Option 1: Launch Streamlit Analytics Studio
+streamlit run app.py
+
+# Option 2: Double-click Windows launcher
+run_ui.bat
+
+# Option 3: Open index.html directly in any browser (or ../index.html for all 40 modules)
+```
+
+---
 *Part of the 1,000 AI Projects Implementation Library.*

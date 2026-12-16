@@ -3,3 +3,5 @@ pandas
 scikit-learn
 shap
 xgboost
+streamlit>=1.32.0
+plotly>=5.18.0

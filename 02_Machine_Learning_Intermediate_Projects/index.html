@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applied ML Intermediate Studio (0041–0080) | 1,000 AI Projects</title>
+  <meta name="description" content="Interactive 3D WebGL & Applied Machine Learning Studio unifying all 40 Intermediate Projects (0041-0080): Churn, Fraud, XGBoost/LightGBM, Forecasting, Elasticity Pricing, Clustering/VAE, and Applied NLP.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040714'/%3E%3Ccircle cx='16' cy='7' r='3.5' fill='%23f59e0b'/%3E%3Ccircle cx='8' cy='23' r='3.5' fill='%2306b6d4'/%3E%3Ccircle cx='24' cy='23' r='3.5' fill='%2310b981'/%3E%3Cpath d='M16 10.5 L8 19.5 M16 10.5 L24 19.5' stroke='%23f59e0b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="orb orb-amber" aria-hidden="true"></div>
+  <div class="orb orb-cyan" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="cat-badge">CAT 02 · 40 MODULES</div>
+      <div>
+        <h1>Applied Machine Learning Studio</h1>
+        <p class="sub">Interactive 3D Manifold Workbench · Risk, Ensembles, Forecasting, Clustering &amp; NLP (0041–0080)</p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="pill"><span class="pulse"></span><span id="topSuite">Risk &amp; Tabular</span></div>
+      <div class="pill mono" id="topProj">PROJECT_0043</div>
+      <button class="btn btn-glass" id="btnExport">Export Audit JSON</button>
+      <a href="../showcase/index.html" class="btn btn-accent">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="glass rail">
+      <div class="rail-head">
+        <h2>40 ML Modules</h2>
+        <span class="mono muted" id="projCount">40 / 40</span>
+      </div>
+      <input type="search" id="searchBox" class="input" placeholder="Filter 0041–0080 (Churn, XGBoost, VAE)...">
+      <div class="filters" id="filterRow"></div>
+      <div class="plist" id="projectList"></div>
+    </aside>
+
+    <section class="main-col">
+      <div class="glass hero">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow" id="heroEyebrow">PROJECT_0043 · RISK &amp; TABULAR</div>
+            <h2 id="heroTitle">Customer Churn Prediction Model</h2>
+            <p class="muted" id="heroDesc"></p>
+          </div>
+          <div class="hero-btns">
+            <a id="btnStandalone" href="PROJECT_0043_customer_churn_prediction_model/index.html" class="btn btn-glass">Open Standalone UI</a>
+            <button id="btnTrain" class="btn btn-accent">▶ Train &amp; Evaluate</button>
+            <button id="btnStream" class="btn btn-glass">Auto-Stream: OFF</button>
+          </div>
+        </div>
+        <div class="stages" id="stagesStrip"></div>
+      </div>
+
+      <div class="kpis" id="kpiGrid"></div>
+
+      <div class="deck">
+        <div class="glass">
+          <div class="chead">
+            <span><strong>3D Feature Manifold &amp; Decision Surface</strong> <span class="mono muted" id="modeTag">(WebGL)</span></span>
+            <div class="mini-btns">
+              <button class="btn-mini" id="btnPerturb">Resample Cloud</button>
+              <button class="btn-mini" id="btnStress">Outlier Stress</button>
+            </div>
+          </div>
+          <div class="vp" id="vp3d">
+            <canvas id="fbCanvas"></canvas>
+            <div class="hud mono" id="hud3d">Drag to orbit · Samples: 60 · Nominal</div>
+          </div>
+        </div>
+
+        <div class="glass">
+          <div class="chead">
+            <span><strong>Model &amp; Threshold Controls</strong></span>
+            <select id="presetSel" class="select">
+              <option value="balanced">Preset: Balanced F1</option>
+              <option value="recall">Preset: High Recall</option>
+              <option value="precision">Preset: Strict Precision</option>
+            </select>
+          </div>
+          <div class="sliders">
+            <div><div class="stop"><span id="l1">Signal Separability</span><strong class="mono" id="v1">0.72</strong></div><input type="range" id="r1" min="0.10" max="1.00" step="0.02" value="0.72"></div>
+            <div><div class="stop"><span id="l2">Decision Threshold / K</span><strong class="mono" id="v2">0.50</strong></div><input type="range" id="r2" min="0.10" max="0.95" step="0.02" value="0.50"></div>
+            <div><div class="stop"><span id="l3">L2 Shrinkage / Horizon</span><strong class="mono" id="v3">0.65</strong></div><input type="range" id="r3" min="0.10" max="1.00" step="0.02" value="0.65"></div>
+          </div>
+          <div class="probe">
+            <div class="stop"><span><strong>Live Inference &amp; Query Scorer</strong></span><span class="mono muted" id="probeTag">READY</span></div>
+            <div class="probe-row">
+              <input type="text" id="probeIn" class="input" value="high usage enterprise cohort tenure=24m support_tickets=1">
+              <button class="btn btn-accent" id="btnProbe">Score</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="glass"><div class="chead"><strong id="c1Title">ROC / Forecast Convergence</strong><span class="mono muted" id="c1Sub">Model vs Baseline</span></div><canvas class="chart" id="curveCanvas"></canvas></div>
+        <div class="glass"><div class="chead"><strong id="c2Title">Feature Attribution &amp; Stage Drivers</strong><span class="mono muted">Normalized gain</span></div><canvas class="chart" id="barCanvas"></canvas></div>
+      </div>
+
+      <div class="glass">
+        <div class="chead"><span><strong>Training &amp; Evaluation Log</strong></span><span class="mono muted">python main.py · streamlit run app.py</span></div>
+        <pre id="traceLog" class="log"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
