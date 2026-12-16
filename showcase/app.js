@@ -78,7 +78,8 @@ const STATE = {
   sortBy: 'id_asc',
   viewMode: 'grid', // 'grid' | 'table'
   currentPage: 1,
-  pageSize: 24
+  pageSize: 24,
+  activeModalId: null
 };
 
 // DOM References
@@ -106,13 +107,18 @@ const DOM = {
   toastNotice: document.getElementById('toastNotice'),
   toastMsg: document.getElementById('toastMsg'),
   viewGridBtn: document.getElementById('viewGridBtn'),
-  viewListBtn: document.getElementById('viewListBtn')
+  viewListBtn: document.getElementById('viewListBtn'),
+  quickChips: document.getElementById('quickChips'),
+  spotlightTrack: document.getElementById('spotlightTrack'),
+  spotlightSection: document.getElementById('spotlightSection'),
+  scrollProgress: document.getElementById('scrollProgress'),
+  backToTopBtn: document.getElementById('backToTopBtn')
 };
 
 // Initialize Application
 async function init() {
   try {
-    const res = await fetch('projects.json?v=2.4');
+    const res = await fetch('projects.json?v=3.0');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     
@@ -122,6 +128,7 @@ async function init() {
     STATE.filteredProjects = [...STATE.allProjects];
     
     updateStatsHeader();
+    renderSpotlight();
     renderDomainCarousel();
     populateCategoryDropdown();
     attachEventListeners();
@@ -156,6 +163,52 @@ function getWebUIUrl(p) {
     return `../${p.path}/index.html`;
   }
   return `https://htmlpreview.github.io/?https://github.com/HarshChoudhary2003/1000-AI-projects/blob/main/${p.path}/index.html`;
+}
+
+function getDiffClass(diff) {
+  const d = (diff || '').toLowerCase();
+  if (d.includes('advanced')) return 'diff-advanced';
+  if (d.includes('intermediate') || d.includes('applied')) return 'diff-intermediate';
+  return 'diff-beginner';
+}
+
+// Render Flagship Interactive & 3D Studios Spotlight
+function renderSpotlight() {
+  if (!DOM.spotlightTrack) return;
+  const featuredNums = [42, 41, 15, 17, 23, 20, 21, 22, 18, 19, 16, 12];
+  const featured = featuredNums
+    .map(n => STATE.allProjects.find(p => p.num === n))
+    .filter(Boolean);
+
+  if (!featured.length) {
+    if (DOM.spotlightSection) DOM.spotlightSection.style.display = 'none';
+    return;
+  }
+
+  DOM.spotlightTrack.innerHTML = featured.map(p => {
+    const numStr = `#${p.num.toString().padStart(4, '0')}`;
+    return `
+      <div class="spotlight-card" onclick="openProjectModal('${p.id}')">
+        <div class="spotlight-card-top">
+          <span class="card-num-badge">${numStr}</span>
+          <span class="diff-pill ${getDiffClass(p.diff)}">${escapeHTML(p.diff)}</span>
+        </div>
+        <div class="spotlight-title">${escapeHTML(p.title)}</div>
+        <div class="spotlight-desc">${escapeHTML(p.desc)}</div>
+        <div class="spotlight-actions">
+          <div style="display:flex; gap:5px;">
+            ${p.has_app ? `<span class="badge-asset has-studio" style="padding:2px 6px;"><span class="pulse-green"></span> Studio</span>` : ''}
+            ${p.has_web_ui ? `<span class="badge-asset has-webui" style="padding:2px 6px;"><span class="pulse-cyan"></span> Web UI</span>` : ''}
+          </div>
+          ${p.has_web_ui ? `
+            <a href="${getWebUIUrl(p)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn-open-modal btn-modal-webui" style="padding:4px 10px; font-size:0.72rem; text-decoration:none;">
+              Launch ↗
+            </a>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 // Render Domain Carousel with Vector Icons
@@ -342,9 +395,12 @@ function renderTableView(items) {
 function createCardHTML(p) {
   const numStr = `#${p.num.toString().padStart(4, '0')}`;
   return `
-    <div class="project-card" data-project-id="${p.id}">
+    <div class="project-card" data-project-id="${p.id}" style="--card-accent: ${p.cat_color};">
       <div class="card-top">
-        <span class="card-num-badge">${numStr}</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="card-num-badge">${numStr}</span>
+          <span class="diff-pill ${getDiffClass(p.diff)}">${escapeHTML(p.diff)}</span>
+        </div>
         <span class="card-cat-badge" style="color:${p.cat_color}; background:${p.cat_color}18; border: 1px solid ${p.cat_color}33;">
           ${getCategoryIcon(p.cat_id)} ${p.cat_name}
         </span>
@@ -442,29 +498,37 @@ function goToPage(page) {
 function openProjectModal(projectId) {
   const p = STATE.allProjects.find(item => item.id === projectId);
   if (!p) return;
+  STATE.activeModalId = projectId;
   
   DOM.modalTitleBar.textContent = `harsh@1000-ai-projects: ~/${p.path}`;
   
   const cloneCmd = `git clone https://github.com/HarshChoudhary2003/1000-AI-projects.git\ncd "1000-AI-projects/${p.path}"\npip install -r requirements.txt\npython main.py`;
   const streamCmd = p.has_app ? `cd "1000-AI-projects/${p.path}"\nstreamlit run app.py` : '';
   const webUICmd = p.has_web_ui ? `start "${p.path}/index.html"` : '';
+  const tagsHTML = (p.tags || []).map(t => `<span class="modal-tag-pill">#${escapeHTML(t)}</span>`).join('');
+
+  const curIdx = STATE.filteredProjects.findIndex(item => item.id === projectId);
+  const hasPrev = curIdx > 0;
+  const hasNext = curIdx >= 0 && curIdx < STATE.filteredProjects.length - 1;
   
   DOM.modalBody.innerHTML = `
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
       <span class="card-num-badge">#${p.num.toString().padStart(4, '0')}</span>
       <span class="card-cat-badge" style="color:${p.cat_color}; background:${p.cat_color}18; border: 1px solid ${p.cat_color}33;">
         ${getCategoryIcon(p.cat_id)} ${p.cat_name}
       </span>
-      <span class="badge-asset" style="margin-left: auto;">${p.diff}</span>
+      <span class="diff-pill ${getDiffClass(p.diff)}" style="margin-left: auto;">${escapeHTML(p.diff)}</span>
     </div>
     
-    <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 12px; line-height: 1.25;">
+    <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; margin-bottom: 10px; line-height: 1.25;">
       ${escapeHTML(p.title)}
     </h2>
     
-    <p style="font-size: 0.94rem; color: #CBD5E1; line-height: 1.6; margin-bottom: 22px;">
+    <p style="font-size: 0.94rem; color: #CBD5E1; line-height: 1.6; margin-bottom: 14px;">
       ${escapeHTML(p.desc)}
     </p>
+
+    ${tagsHTML ? `<div class="modal-tags-row">${tagsHTML}</div>` : ''}
     
     <!-- Quickstart Execution Command -->
     <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em;">
@@ -522,13 +586,36 @@ function openProjectModal(projectId) {
         ${SVG_ICONS.doc} Read Architecture Blueprint
       </a>
     </div>
+
+    ${curIdx >= 0 ? `
+      <div class="modal-nav-row">
+        <button class="btn-page" ${!hasPrev ? 'disabled' : ''} onclick="stepModalProject(-1)">
+          ${SVG_ICONS.chevronLeft} <span>Previous</span>
+        </button>
+        <span style="font-size:0.76rem; color:#64748B; font-family:'JetBrains Mono', monospace;">
+          ${curIdx + 1} / ${STATE.filteredProjects.length} (Use ← / → keys)
+        </span>
+        <button class="btn-page" ${!hasNext ? 'disabled' : ''} onclick="stepModalProject(1)">
+          <span>Next</span> ${SVG_ICONS.chevronRight}
+        </button>
+      </div>
+    ` : ''}
   `;
   
   DOM.modalOverlay.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
+function stepModalProject(delta) {
+  if (!STATE.activeModalId) return;
+  const idx = STATE.filteredProjects.findIndex(item => item.id === STATE.activeModalId);
+  if (idx < 0) return;
+  const next = STATE.filteredProjects[idx + delta];
+  if (next) openProjectModal(next.id);
+}
+
 function closeModal() {
+  STATE.activeModalId = null;
   DOM.modalOverlay.classList.remove('open');
   document.body.style.overflow = '';
 }
@@ -576,6 +663,7 @@ function resetFilters() {
   document.querySelectorAll('.domain-pill').forEach(btn => btn.classList.remove('active'));
   const allBtn = document.querySelector('.domain-pill[data-cat="all"]');
   if (allBtn) allBtn.classList.add('active');
+  document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
   
   applyFilters();
 }
@@ -668,9 +756,99 @@ function attachEventListeners() {
   DOM.modalOverlay.addEventListener('click', (e) => {
     if (e.target === DOM.modalOverlay) closeModal();
   });
+
+  // Quick Filter & Surprise Me Chips
+  if (DOM.quickChips) {
+    DOM.quickChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.quick-chip');
+      if (!chip) return;
+      const key = chip.getAttribute('data-chip');
+
+      if (key === 'surprise') {
+        const pool = STATE.filteredProjects.length ? STATE.filteredProjects : STATE.allProjects;
+        if (pool.length) {
+          const randProj = pool[Math.floor(Math.random() * pool.length)];
+          openProjectModal(randProj.id);
+        }
+        return;
+      }
+
+      const wasActive = chip.classList.contains('active');
+      document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+
+      if (wasActive) {
+        resetFilters();
+        return;
+      }
+
+      chip.classList.add('active');
+      if (key === 'studios') {
+        STATE.onlyInteractive = true;
+        STATE.onlyWebUI = false;
+        STATE.selectedCategory = 'all';
+        if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = true;
+        if (DOM.onlyWebUIToggle) DOM.onlyWebUIToggle.checked = false;
+        if (DOM.categorySelect) DOM.categorySelect.value = 'all';
+      } else if (key === 'webui') {
+        STATE.onlyWebUI = true;
+        STATE.onlyInteractive = false;
+        STATE.selectedCategory = 'all';
+        if (DOM.onlyWebUIToggle) DOM.onlyWebUIToggle.checked = true;
+        if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = false;
+        if (DOM.categorySelect) DOM.categorySelect.value = 'all';
+      } else {
+        const catMap = { nlp: '5', vision: '6', rl: '7' };
+        const catId = catMap[key] || 'all';
+        STATE.selectedCategory = catId;
+        STATE.onlyInteractive = false;
+        STATE.onlyWebUI = false;
+        if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = false;
+        if (DOM.onlyWebUIToggle) DOM.onlyWebUIToggle.checked = false;
+        if (DOM.categorySelect) DOM.categorySelect.value = catId;
+        document.querySelectorAll('.domain-pill').forEach(b => b.classList.remove('active'));
+        const pill = document.querySelector(`.domain-pill[data-cat="${catId}"]`);
+        if (pill) pill.classList.add('active');
+      }
+      applyFilters();
+    });
+  }
+
+  // Cursor spotlight glow tracking on project cards
+  if (DOM.projectsContainer) {
+    DOM.projectsContainer.addEventListener('mousemove', (e) => {
+      const card = e.target.closest('.project-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  }
+
+  // Scroll Progress Bar & Back-to-Top button
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (DOM.scrollProgress && docHeight > 0) {
+      DOM.scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+    if (DOM.backToTopBtn) {
+      if (scrollTop > 420) DOM.backToTopBtn.classList.add('visible');
+      else DOM.backToTopBtn.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  if (DOM.backToTopBtn) {
+    DOM.backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
   
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeModal();
+    if (STATE.activeModalId) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepModalProject(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepModalProject(1); }
+    }
     if (e.key === '/' && document.activeElement !== DOM.searchInput) {
       e.preventDefault();
       DOM.searchInput.focus();
