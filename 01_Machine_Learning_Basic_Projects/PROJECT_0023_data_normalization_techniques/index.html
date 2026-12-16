@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Normalization &amp; Scaling Studio | Project 023</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans selection:bg-emerald-500 selection:text-white">
+
+    <!-- Top Navigation HUD -->
+    <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 via-sky-500 to-purple-600 flex items-center justify-center text-xl shadow-lg shadow-emerald-500/20">
+                    ⚖️
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold bg-gradient-to-r from-emerald-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">
+                        Data Normalization &amp; Scaling Studio
+                    </h1>
+                    <p class="text-xs text-slate-400">Project 023 · StandardScaler, MinMaxScaler &amp; RobustScaler Under Outliers</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleOutlier()" id="btn-outlier" class="text-xs px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-rose-600/20">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> <span id="outlier-btn-text">Outlier: ON (50,000)</span>
+                </button>
+                <button onclick="resetData()" title="Reset" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Top Stat KPI Cards -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Raw F2 Range</div>
+                <div class="text-2xl font-bold font-mono text-rose-400 mt-1" id="kpi-raw-range">49,020</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-raw-minmax">980 → 50,000</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Normal Points Spread (MinMax)</div>
+                <div class="text-2xl font-bold font-mono text-amber-400 mt-1" id="kpi-minmax-spread">0.24%</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Crushed by outlier!</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Normal Points Spread (Robust)</div>
+                <div class="text-2xl font-bold font-mono text-emerald-400 mt-1" id="kpi-robust-spread">1.20 IQR</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Resolution preserved</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Feature 2 Mean vs Median</div>
+                <div class="text-xl font-bold font-mono text-sky-400 mt-1.5" id="kpi-mean-med">10.8k / 1.05k</div>
+                <div class="text-[10px] text-slate-500 mt-0.5">Mean skewed by outlier</div>
+            </div>
+            <div class="glass-panel p-4 rounded-xl border border-slate-800">
+                <div class="text-[10px] text-slate-400 uppercase tracking-wide">Recommended Scaler</div>
+                <div class="text-xl font-bold text-emerald-400 mt-1.5" id="kpi-rec">RobustScaler</div>
+                <div class="text-[10px] text-slate-500 mt-0.5" id="kpi-rec-sub">Immune to extremes</div>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+            <!-- Left Column: Charts (7 cols) -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <!-- Normal Points Resolution Chart (Rows 0-3) -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">📊</span>
+                            <h2 class="text-base font-bold text-white">Scaler Comparison on Normal Samples (Rows 0–3, Feature 2)</h2>
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded font-mono font-bold bg-emerald-950 text-emerald-300 border border-emerald-800" id="badge-active-scaler">
+                            All 3 Scalers
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Inspect how <strong>MinMaxScaler</strong> squishes normal values near 0.00 when the outlier is active, whereas <strong>RobustScaler</strong> preserves spread around 0.0.
+                    </p>
+                    <div class="h-72 relative">
+                        <canvas id="chart-normal"></canvas>
+                    </div>
+                </div>
+
+                <!-- 2D Scatter Alignment -->
+                <div class="glass-panel p-5 rounded-2xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg">🪐</span>
+                            <h2 class="text-base font-bold text-white">2D Feature Space (Feature 1 vs. Feature 2 After Scaling)</h2>
+                        </div>
+                        <select id="sel-scatter-scaler" onchange="updateAll()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                            <option value="robust">RobustScaler (Median &amp; IQR)</option>
+                            <option value="standard">StandardScaler (Z-Score)</option>
+                            <option value="minmax">MinMaxScaler [0, 1]</option>
+                            <option value="log1p">Log1p + StandardScaler</option>
+                        </select>
+                    </div>
+                    <div class="h-60 relative">
+                        <canvas id="chart-scatter"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Controls & Matrix Table (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Outlier Magnitude Control -->
+                <div class="glass-panel p-5 rounded-2xl space-y-4">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2 pb-2 border-b border-slate-800">
+                        <i data-lucide="sliders" class="w-4 h-4 text-emerald-400"></i> Outlier &amp; Scale Controls
+                    </h3>
+
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Row 4 Outlier Value (Feature 2):</label>
+                            <span class="font-mono text-rose-400 font-bold" id="lbl-outlier-val">50,000</span>
+                        </div>
+                        <input type="range" id="inp-outlier" min="1100" max="100000" step="500" value="50000" oninput="onOutlierSlider(this.value)" class="w-full accent-rose-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>1,100 (No Outlier)</span>
+                            <span>50,000 (Baseline)</span>
+                            <span>100,000 (Extreme)</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <label class="text-slate-300 font-medium">Row 4 Outlier Value (Feature 1):</label>
+                            <span class="font-mono text-sky-400 font-bold" id="lbl-outlier-f1">95.0</span>
+                        </div>
+                        <input type="range" id="inp-outlier-f1" min="12" max="200" step="1" value="95" oninput="onOutlierF1Slider(this.value)" class="w-full accent-sky-500 bg-slate-800 h-2 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Live Scaled Matrix Comparison Table -->
+                <div class="glass-panel p-5 rounded-2xl space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="table" class="w-4 h-4 text-sky-400"></i> Live Transformed Values (Feature 2)
+                        </h3>
+                        <span class="text-[10px] font-mono text-slate-400">Project 023 Matrix</span>
+                    </div>
+                    <div class="overflow-x-auto text-xs">
+                        <table class="w-full text-left border-collapse" id="matrix-table">
+                            <!-- Populated dynamically -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Formula & Insight Card -->
+                <div class="glass-panel p-4 rounded-xl border-l-4 border-emerald-500 text-xs text-slate-300 space-y-1.5">
+                    <div class="font-bold text-emerald-300 uppercase tracking-wide text-[10px] flex items-center gap-1">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Why RobustScaler Wins Here
+                    </div>
+                    <div class="font-mono text-[11px] bg-slate-900/90 p-2 rounded-lg text-sky-300">
+                        z_robust = (x − median) / IQR<br>
+                        z_minmax = (x − min) / (max − min)<br>
+                        z_std&nbsp;&nbsp;&nbsp; = (x − mean) / std
+                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        Because median and IQR ignore the top/bottom 25% tails, normal rows `[1000, 1100, 1050, 980]` remain clearly distinguishable even when row 4 spikes to `100,000`.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        1,000 AI Projects · Project 023 Data Normalization Techniques
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        const BASE_ROWS = [
+            [10.0, 1000.0],
+            [12.0, 1100.0],
+            [15.0, 1050.0],
+            [11.0, 980.0],
+            [95.0, 50000.0]
+        ];
+
+        let outlierEnabled = true;
+        let outlierF1 = 95.0;
+        let outlierF2 = 50000.0;
+
+        let normalChart = null;
+        let scatterChart = null;
+
+        function getActiveMatrix() {
+            const rows = BASE_ROWS.slice(0, 4).map(r => [...r]);
+            if (outlierEnabled) {
+                rows.push([outlierF1, outlierF2]);
+            }
+            return rows;
+        }
+
+        function quantile(sortedArr, q) {
+            const pos = (sortedArr.length - 1) * q;
+            const base = Math.floor(pos);
+            const rest = pos - base;
+            if (sortedArr[base + 1] !== undefined) {
+                return sortedArr[base] + rest * (sortedArr[base + 1] - sortedArr[base]);
+            }
+            return sortedArr[base];
+        }
+
+        function computeColumnStats(arr) {
+            const n = arr.length;
+            const mean = arr.reduce((a, b) => a + b, 0) / n;
+            const variance = arr.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / n;
+            const std = Math.sqrt(variance) || 1;
+            const sorted = [...arr].sort((a, b) => a - b);
+            const min = sorted[0];
+            const max = sorted[n - 1];
+            const median = quantile(sorted, 0.5);
+            const q25 = quantile(sorted, 0.25);
+            const q75 = quantile(sorted, 0.75);
+            const iqr = (q75 - q25) || 1;
+            return { mean, std, min, max, median, iqr };
+        }
+
+        function scaleColumn(arr, mode) {
+            if (mode === 'log1p') {
+                const logged = arr.map(v => Math.log1p(Math.max(0, v)));
+                const st = computeColumnStats(logged);
+                return logged.map(v => (v - st.mean) / st.std);
+            }
+            const st = computeColumnStats(arr);
+            if (mode === 'standard') return arr.map(v => (v - st.mean) / st.std);
+            if (mode === 'minmax') {
+                const denom = (st.max - st.min) || 1;
+                return arr.map(v => (v - st.min) / denom);
+            }
+            if (mode === 'robust') return arr.map(v => (v - st.median) / st.iqr);
+            return arr;
+        }
+
+        function updateAll() {
+            const mat = getActiveMatrix();
+            const f1 = mat.map(r => r[0]);
+            const f2 = mat.map(r => r[1]);
+
+            const stF2 = computeColumnStats(f2);
+            const f2Std = scaleColumn(f2, 'standard');
+            const f2MinMax = scaleColumn(f2, 'minmax');
+            const f2Robust = scaleColumn(f2, 'robust');
+
+            // Update KPIs
+            const rangeF2 = stF2.max - stF2.min;
+            document.getElementById('kpi-raw-range').textContent = Math.round(rangeF2).toLocaleString();
+            document.getElementById('kpi-raw-minmax').textContent = `${Math.round(stF2.min).toLocaleString()} → ${Math.round(stF2.max).toLocaleString()}`;
+
+            const normalMM = f2MinMax.slice(0, 4);
+            const mmSpread = (Math.max(...normalMM) - Math.min(...normalMM)) * 100;
+            document.getElementById('kpi-minmax-spread').textContent = `${mmSpread.toFixed(2)}%`;
+
+            const normalRob = f2Robust.slice(0, 4);
+            const robSpread = Math.max(...normalRob) - Math.min(...normalRob);
+            document.getElementById('kpi-robust-spread').textContent = `${robSpread.toFixed(2)} IQR`;
+
+            const fmtK = v => v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v.toFixed(0);
+            document.getElementById('kpi-mean-med').textContent = `${fmtK(stF2.mean)} / ${fmtK(stF2.median)}`;
+
+            if (outlierEnabled && outlierF2 > 5000) {
+                document.getElementById('kpi-rec').textContent = 'RobustScaler';
+                document.getElementById('kpi-rec').className = 'text-xl font-bold text-emerald-400 mt-1.5';
+                document.getElementById('kpi-rec-sub').textContent = 'Immune to extreme outlier';
+            } else {
+                document.getElementById('kpi-rec').textContent = 'Standard / MinMax';
+                document.getElementById('kpi-rec').className = 'text-xl font-bold text-sky-400 mt-1.5';
+                document.getElementById('kpi-rec-sub').textContent = 'No extreme skew detected';
+            }
+
+            renderNormalChart(f2Std, f2MinMax, f2Robust);
+            renderScatterChart(f1, f2);
+            renderMatrixTable(f1, f2, f2Std, f2MinMax, f2Robust);
+        }
+
+        function renderNormalChart(stdArr, mmArr, robArr) {
+            const labels = ['Row 0 (1000)', 'Row 1 (1100)', 'Row 2 (1050)', 'Row 3 (980)'];
+            const ctx = document.getElementById('chart-normal').getContext('2d');
+            if (normalChart) normalChart.destroy();
+
+            normalChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'StandardScaler',
+                            data: stdArr.slice(0, 4).map(v => parseFloat(v.toFixed(3))),
+                            backgroundColor: '#38bdf8',
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'MinMaxScaler',
+                            data: mmArr.slice(0, 4).map(v => parseFloat(v.toFixed(4))),
+                            backgroundColor: '#f43f5e',
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'RobustScaler',
+                            data: robArr.slice(0, 4).map(v => parseFloat(v.toFixed(3))),
+                            backgroundColor: '#10b981',
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: '#64748b', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+
+        function renderScatterChart(f1, f2) {
+            const mode = document.getElementById('sel-scatter-scaler').value;
+            const s1 = scaleColumn(f1, mode);
+            const s2 = scaleColumn(f2, mode);
+
+            const normalPts = s1.slice(0, 4).map((x, i) => ({ x, y: s2[i] }));
+            const outlierPts = outlierEnabled ? [{ x: s1[4], y: s2[4] }] : [];
+
+            const ctx = document.getElementById('chart-scatter').getContext('2d');
+            if (scatterChart) scatterChart.destroy();
+
+            scatterChart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [
+                        {
+                            label: 'Normal Rows (0–3)',
+                            data: normalPts,
+                            backgroundColor: '#10b981',
+                            borderColor: '#ffffff',
+                            borderWidth: 1.5,
+                            pointRadius: 7
+                        },
+                        ...(outlierPts.length ? [{
+                            label: 'Outlier (Row 4)',
+                            data: outlierPts,
+                            backgroundColor: '#f43f5e',
+                            borderColor: '#ffffff',
+                            borderWidth: 2,
+                            pointRadius: 9,
+                            pointStyle: 'triangle'
+                        }] : [])
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 10 } } }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Scaled Feature 1', color: '#94a3b8', font: { size: 10 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Scaled Feature 2', color: '#94a3b8', font: { size: 10 } },
+                            ticks: { color: '#64748b', font: { size: 10 } },
+                            grid: { color: 'rgba(255,255,255,0.04)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderMatrixTable(f1, f2, stdArr, mmArr, robArr) {
+            const table = document.getElementById('matrix-table');
+            let html = `<thead><tr class="border-b border-slate-800 text-slate-400">
+                <th class="py-2 px-2">Row</th>
+                <th class="py-2 px-2">Raw F2</th>
+                <th class="py-2 px-2 text-sky-400">Std</th>
+                <th class="py-2 px-2 text-rose-400">MinMax</th>
+                <th class="py-2 px-2 text-emerald-400">Robust</th>
+            </tr></thead><tbody>`;
+
+            f2.forEach((val, idx) => {
+                const isOut = (idx === 4);
+                html += `<tr class="border-b border-slate-800/60 ${isOut ? 'bg-rose-950/30 font-semibold' : ''}">
+                    <td class="py-2 px-2 font-mono text-slate-300">#${idx}${isOut ? ' ⚠️' : ''}</td>
+                    <td class="py-2 px-2 font-mono text-slate-200">${val.toLocaleString()}</td>
+                    <td class="py-2 px-2 font-mono text-sky-300">${stdArr[idx].toFixed(2)}</td>
+                    <td class="py-2 px-2 font-mono text-rose-300">${mmArr[idx].toFixed(3)}</td>
+                    <td class="py-2 px-2 font-mono text-emerald-300">${robArr[idx].toFixed(2)}</td>
+                </tr>`;
+            });
+            html += `</tbody>`;
+            table.innerHTML = html;
+        }
+
+        function onOutlierSlider(val) {
+            outlierF2 = parseFloat(val);
+            document.getElementById('lbl-outlier-val').textContent = Math.round(outlierF2).toLocaleString();
+            if (outlierEnabled) {
+                document.getElementById('outlier-btn-text').textContent = `Outlier: ON (${Math.round(outlierF2).toLocaleString()})`;
+            }
+            updateAll();
+        }
+
+        function onOutlierF1Slider(val) {
+            outlierF1 = parseFloat(val);
+            document.getElementById('lbl-outlier-f1').textContent = outlierF1.toFixed(1);
+            updateAll();
+        }
+
+        function toggleOutlier() {
+            outlierEnabled = !outlierEnabled;
+            const btn = document.getElementById('btn-outlier');
+            const lbl = document.getElementById('outlier-btn-text');
+            if (outlierEnabled) {
+                btn.className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-rose-600/20';
+                lbl.textContent = `Outlier: ON (${Math.round(outlierF2).toLocaleString()})`;
+            } else {
+                btn.className = 'text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition flex items-center gap-1.5 border border-slate-700';
+                lbl.textContent = 'Outlier: OFF';
+            }
+            updateAll();
+        }
+
+        function resetData() {
+            outlierEnabled = true;
+            outlierF1 = 95.0;
+            outlierF2 = 50000.0;
+            document.getElementById('inp-outlier').value = 50000;
+            document.getElementById('lbl-outlier-val').textContent = '50,000';
+            document.getElementById('inp-outlier-f1').value = 95;
+            document.getElementById('lbl-outlier-f1').textContent = '95.0';
+            document.getElementById('sel-scatter-scaler').value = 'robust';
+            document.getElementById('btn-outlier').className = 'text-xs px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition flex items-center gap-1.5 shadow-md shadow-rose-600/20';
+            document.getElementById('outlier-btn-text').textContent = 'Outlier: ON (50,000)';
+            updateAll();
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            updateAll();
+        };
+    </script>
+</body>
+</html>
