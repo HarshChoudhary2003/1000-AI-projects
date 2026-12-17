@@ -8,36 +8,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#04100d; --card:#0a1c17; --border:rgba(16,185,129,0.22); --fg:#ecfdf5; --muted:#86efac; --accent:#10b981; --accent2:#22d3ee; --inv:#04100d; --cbg:#050914; }
+    :root { --bg:#04100d; --card:rgba(10,28,23,0.88); --border:rgba(16,185,129,0.24); --fg:#ecfdf5; --muted:#86efac; --accent:#10b981; --accent2:#22d3ee; --inv:#04100d; --cbg:#040814; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    body {
+      min-height:100vh; background-color:var(--bg); color:var(--fg);
+      background-image: linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:48px;
+    }
     .mono { font-family:'JetBrains Mono',monospace; }
-    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
-    .btn:hover { border-color:var(--accent); }
-    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
-    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
-    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
-    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
-    .sub { color:var(--muted); font-size:.92rem; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 28px; background:var(--card); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:25; }
+    .pill { padding:4px 11px; border-radius:999px; font-size:.73rem; font-weight:700; background:rgba(255,255,255,0.05); border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--cbg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .btn-accent { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--inv); border:none; font-weight:700; }
+    .wrap { max-width:1320px; margin:22px auto 0; padding:0 22px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .hero { border-top:3px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.85rem; margin:6px 0 4px; letter-spacing:-0.025em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .sub { color:var(--muted); font-size:.93rem; }
     .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
-    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
     canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
     input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
-    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text], textarea, select { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
     input[type=text]:focus, textarea:focus { border-color:var(--accent); }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
-    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; font-size:.82rem; }
     .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
-    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
-    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease; }
+    .tag-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); }
+    .preset-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .mini-btn { padding:5px 10px; border-radius:7px; font-size:.75rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); color:var(--fg); cursor:pointer; }
+    .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+    @media(max-width:960px){ .grid-2,.grid-3,.kpis{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -45,7 +54,7 @@
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span class="pill">PROJECT_0083</span>
       <strong style="font-family:'Space Grotesk',sans-serif;">RNN for Sequence Prediction</strong>
-      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Emerald Bio · Neural Oscilloscope Lab</span>
+      <span class="mono" style="font-size:.74rem;color:var(--muted);">· Emerald Bio · Recurrent Signal & IMU Scope</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="../index.html">Cat-03 Gallery</a>
@@ -56,49 +65,48 @@
   <main class="wrap">
     <section class="card hero">
       <div style="flex:1;min-width:260px;">
-        <span class="pill">Neural Oscilloscope Lab</span>
+        <span class="pill">Recurrent Signal & IMU Scope</span>
         <h1>RNN for Sequence Prediction</h1>
         <p class="sub">Recurrent step-by-step sequence unrolling exploring vanishing gradients and horizon decay.</p>
       </div>
-      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);">
         CLI: python main.py<br>Lab: streamlit run app.py
       </div>
     </section>
 
     
     <section class="kpis">
-      <div class="kpi"><div class="kv" id="kErr">0.38</div><div class="kl">Step RMSE</div></div>
-      <div class="kpi"><div class="kv" id="kWin">12</div><div class="kl">Context Window</div></div>
-      <div class="kpi"><div class="kv" id="kHor">20</div><div class="kl">Forecast Horizon</div></div>
-      <div class="kpi"><div class="kv" id="kState">Walking</div><div class="kl">Decoded Regime</div></div>
+      <div class="kpi"><div class="kv" id="kW">12</div><div class="kl">Lookback Window</div></div>
+      <div class="kpi"><div class="kv" id="kH">20</div><div class="kl">Horizon / Freq</div></div>
+      <div class="kpi"><div class="kv" id="kGate">84%</div><div class="kl">Forget Gate Retention</div></div>
+      <div class="kpi"><div class="kv" id="kSt">Nominal Wave</div><div class="kl">Decoded Regime</div></div>
     </section>
     <section class="card">
-      <div class="row"><h2>Real-Time Recurrent Oscilloscope &amp; Horizon</h2><button class="btn btn-accent" id="btnToggle">Pause Stream</button></div>
-      <canvas id="scopeCv" width="960" height="240" style="width:100%;"></canvas>
+      <div class="row"><h2>Multi-Channel Sequence &amp; Gate Oscilloscope</h2><button class="btn btn-accent" id="btnRun">Pause Stream</button></div>
+      <canvas id="sc" width="960" height="250" style="width:100%;"></canvas>
       <div class="grid-2" style="margin-top:14px;">
-        <div><div class="row"><span>Lookback Window</span><strong class="mono" id="wVal">12</strong></div><input type="range" id="wRng" min="4" max="24" value="12"></div>
-        <div><div class="row"><span>Sensor Frequency / Horizon</span><strong class="mono" id="hVal">20</strong></div><input type="range" id="hRng" min="8" max="40" value="20"></div>
+        <div><div class="row"><span>Context Window</span><strong class="mono" id="wV">12</strong></div><input type="range" id="wR" min="4" max="24" value="12"></div>
+        <div><div class="row"><span>Frequency / Horizon Steps</span><strong class="mono" id="hV">20</strong></div><input type="range" id="hR" min="8" max="40" value="20"></div>
       </div>
     </section>
   </main>
 
   <script>
     
-    const cv = document.getElementById('scopeCv'), cx = cv.getContext('2d');
-    let t = 0, run = true, win = 12, hor = 20;
+    const cv=document.getElementById('sc'), cx=cv.getContext('2d');
+    let t=0, go=true, w=12, h=20;
     function loop() {
-      requestAnimationFrame(loop);
-      if(run) t += 0.04;
+      requestAnimationFrame(loop); if(go) t+=0.04;
       const W=cv.width, H=cv.height; cx.clearRect(0,0,W,H);
-      [['#10b981', 1.0, 0], ['#22d3ee', 0.65, 2.0]].forEach(([col,amp,off])=>{
-        cx.strokeStyle = col; cx.lineWidth = 2.4; cx.beginPath();
-        for(let x=0;x<W;x++) { const y = H/2 + Math.sin(x*0.015*(hor/18) + t + off)*65*amp + Math.cos(x*0.04 - t)*16; x?cx.lineTo(x,y):cx.moveTo(x,y); }
+      [['#10b981',1,0],['#22d3ee',0.65,2.1],['#f59e0b',0.38,4.0]].forEach(([c,a,o])=>{
+        cx.strokeStyle=c; cx.lineWidth=2.3; cx.beginPath();
+        for(let x=0;x<W;x++){ const y=H/2+Math.sin(x*0.015*(h/18)+t+o)*62*a+Math.cos(x*0.04-t)*15; x?cx.lineTo(x,y):cx.moveTo(x,y); }
         cx.stroke();
       });
     }
-    document.getElementById('wRng').addEventListener('input', e=>{ win=Number(e.target.value); document.getElementById('wVal').textContent=win; document.getElementById('kWin').textContent=win; });
-    document.getElementById('hRng').addEventListener('input', e=>{ hor=Number(e.target.value); document.getElementById('hVal').textContent=hor; document.getElementById('kHor').textContent=hor; document.getElementById('kState').textContent=hor>26?'Running / High Freq':'Nominal Wave'; });
-    document.getElementById('btnToggle').addEventListener('click', ()=>{ run=!run; document.getElementById('btnToggle').textContent=run?'Pause Stream':'Resume Stream'; });
+    document.getElementById('wR').addEventListener('input', e=>{ w=Number(e.target.value); document.getElementById('wV').textContent=w; document.getElementById('kW').textContent=w; document.getElementById('kGate').textContent=Math.min(98, 60+w*1.6).toFixed(0)+'%'; });
+    document.getElementById('hR').addEventListener('input', e=>{ h=Number(e.target.value); document.getElementById('hV').textContent=h; document.getElementById('kH').textContent=h; document.getElementById('kSt').textContent=h>26?'High Activity / Sprint':'Nominal Wave'; });
+    document.getElementById('btnRun').addEventListener('click', ()=>{ go=!go; document.getElementById('btnRun').textContent=go?'Pause Stream':'Resume Stream'; });
     loop();
   </script>
 </body>

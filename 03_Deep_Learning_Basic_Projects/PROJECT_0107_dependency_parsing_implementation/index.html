@@ -8,36 +8,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#09061a; --card:#140e30; --border:rgba(168,85,247,0.24); --fg:#f3e8ff; --muted:#c4b5fd; --accent:#a855f7; --accent2:#ec4899; --inv:#ffffff; --cbg:#050914; }
+    :root { --bg:#080518; --card:rgba(20,14,48,0.86); --border:rgba(168,85,247,0.25); --fg:#f3e8ff; --muted:#c4b5fd; --accent:#a855f7; --accent2:#ec4899; --inv:#ffffff; --cbg:#040814; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    body {
+      min-height:100vh; background-color:var(--bg); color:var(--fg);
+      background-image: linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:48px;
+    }
     .mono { font-family:'JetBrains Mono',monospace; }
-    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
-    .btn:hover { border-color:var(--accent); }
-    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
-    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
-    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
-    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
-    .sub { color:var(--muted); font-size:.92rem; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 28px; background:var(--card); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:25; }
+    .pill { padding:4px 11px; border-radius:999px; font-size:.73rem; font-weight:700; background:rgba(255,255,255,0.05); border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--cbg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .btn-accent { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--inv); border:none; font-weight:700; }
+    .wrap { max-width:1320px; margin:22px auto 0; padding:0 22px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .hero { border-top:3px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.85rem; margin:6px 0 4px; letter-spacing:-0.025em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .sub { color:var(--muted); font-size:.93rem; }
     .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
-    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
     canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
     input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
-    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text], textarea, select { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
     input[type=text]:focus, textarea:focus { border-color:var(--accent); }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
-    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; font-size:.82rem; }
     .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
-    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
-    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease; }
+    .tag-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); }
+    .preset-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .mini-btn { padding:5px 10px; border-radius:7px; font-size:.75rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); color:var(--fg); cursor:pointer; }
+    .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+    @media(max-width:960px){ .grid-2,.grid-3,.kpis{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -45,7 +54,7 @@
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span class="pill">PROJECT_0107</span>
       <strong style="font-family:'Space Grotesk',sans-serif;">Dependency Parsing Studio</strong>
-      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Indigo Glass · Dependency Arc Visualizer</span>
+      <span class="mono" style="font-size:.74rem;color:var(--muted);">· Indigo Glass · Syntactic Parse Arc Visualizer</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="../index.html">Cat-03 Gallery</a>
@@ -56,46 +65,42 @@
   <main class="wrap">
     <section class="card hero">
       <div style="flex:1;min-width:260px;">
-        <span class="pill">Dependency Arc Visualizer</span>
+        <span class="pill">Syntactic Parse Arc Visualizer</span>
         <h1>Dependency Parsing Studio</h1>
         <p class="sub">Syntactic head-dependent arc diagram visualizer mapping clause relationships.</p>
       </div>
-      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);">
         CLI: python main.py<br>Lab: streamlit run app.py
       </div>
     </section>
 
     
         <section class="card">
-          <h2>Interactive Dependency Parse Arc Visualizer</h2>
-          <div style="display:flex;gap:8px;margin-bottom:14px;"><input type="text" id="depTxt" value="Neural networks learn rich representations rapidly"><button class="btn btn-accent" id="btnParse">Parse Tree</button></div>
+          <h2>Interactive Dependency Parse Tree Visualizer</h2>
+          <div style="display:flex;gap:8px;margin-bottom:14px;"><input type="text" id="depIn" value="Neural models learn hierarchical features quickly"><button class="btn btn-accent" id="btnParse">Parse Syntax</button></div>
           <svg id="depSvg" viewBox="0 0 920 220" width="100%" style="background:var(--cbg);border:1px solid var(--border);border-radius:12px;"></svg>
         </section>
   </main>
 
   <script>
     
-        function drawTree() {
-          const words = document.getElementById('depTxt').value.trim().split(/\s+/).slice(0,8);
-          const svg = document.getElementById('depSvg');
-          const gap = 860 / Math.max(words.length, 1);
-          let out = '';
-          const arcs = words.length >= 3 ? [[2,0,'nsubj'],[2,1,'aux'],[2,3,'amod'],[2,4,'dobj'],[4,5,'advmod']] : [[1,0,'dep']];
-          arcs.forEach(([h,d,lbl]) => {
-            if(h >= words.length || d >= words.length) return;
-            const x1 = 50 + h*gap + 35, x2 = 50 + d*gap + 35, mid = (x1+x2)/2, ht = 150 - Math.abs(h-d)*28;
-            out += `<path d="M ${x1} 165 Q ${mid} ${ht} ${x2} 165" fill="none" stroke="#a855f7" stroke-width="2.2"/>`;
-            out += `<text x="${mid}" y="${(ht+165)/2 - 12}" text-anchor="middle" fill="#ec4899" font-family="JetBrains Mono" font-size="12">${lbl}</text>`;
+        function parse() {
+          const ws=document.getElementById('depIn').value.trim().split(/\s+/).slice(0,8);
+          const svg=document.getElementById('depSvg'), gap=850/Math.max(ws.length,1);
+          const arcs=[[2,0,'nsubj'],[2,1,'amod'],[2,4,'dobj'],[4,3,'amod'],[2,5,'advmod']];
+          let s='';
+          arcs.forEach(([h,d,l])=>{ if(h>=ws.length||d>=ws.length)return;
+            const x1=50+h*gap+38, x2=50+d*gap+38, m=(x1+x2)/2, ht=145-Math.abs(h-d)*28;
+            s+=`<path d="M ${x1} 165 Q ${m} ${ht} ${x2} 165" fill="none" stroke="#a855f7" stroke-width="2.2"/>`;
+            s+=`<text x="${m}" y="${(ht+165)/2-12}" text-anchor="middle" fill="#ec4899" font-family="JetBrains Mono" font-size="12">${l}</text>`;
           });
-          words.forEach((w,i) => {
-            const x = 50 + i*gap;
-            out += `<rect x="${x}" y="168" width="76" height="32" rx="8" fill="#140e30" stroke="rgba(168,85,247,0.24)"/>`;
-            out += `<text x="${x+38}" y="188" text-anchor="middle" fill="#f3e8ff" font-family="Inter" font-size="13" font-weight="600">${w.slice(0,9)}</text>`;
+          ws.forEach((w,i)=>{ const x=50+i*gap;
+            s+=`<rect x="${x}" y="168" width="76" height="32" rx="8" fill="rgba(20,14,48,0.86)" stroke="rgba(168,85,247,0.25)"/>`;
+            s+=`<text x="${x+38}" y="188" text-anchor="middle" fill="#f3e8ff" font-family="Inter" font-size="13" font-weight="600">${w.slice(0,9)}</text>`;
           });
-          svg.innerHTML = out;
+          svg.innerHTML=s;
         }
-        document.getElementById('btnParse').addEventListener('click', drawTree);
-        drawTree();
+        document.getElementById('btnParse').addEventListener('click', parse); parse();
   </script>
 </body>
 </html>

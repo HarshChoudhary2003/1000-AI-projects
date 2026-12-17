@@ -8,36 +8,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --fg:#0f172a; --muted:#475569; --accent:#2563eb; --accent2:#0ea5e9; --inv:#ffffff; --cbg:#f1f5f9; }
+    :root { --bg:#f4f7fb; --card:#ffffff; --border:#cbd5e1; --fg:#0f172a; --muted:#475569; --accent:#2563eb; --accent2:#0ea5e9; --inv:#ffffff; --cbg:#edf2f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    body {
+      min-height:100vh; background-color:var(--bg); color:var(--fg);
+      background-image: linear-gradient(rgba(15,23,42,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:48px;
+    }
     .mono { font-family:'JetBrains Mono',monospace; }
-    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
-    .btn:hover { border-color:var(--accent); }
-    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
-    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
-    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
-    h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
-    h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; margin-bottom:10px; }
-    .sub { color:var(--muted); font-size:.92rem; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 28px; background:var(--card); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:25; }
+    .pill { padding:4px 11px; border-radius:999px; font-size:.73rem; font-weight:700; background:rgba(255,255,255,0.05); border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--cbg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .btn-accent { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--inv); border:none; font-weight:700; }
+    .wrap { max-width:1320px; margin:22px auto 0; padding:0 22px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 10px 28px rgba(15,23,42,0.07); }
+    .hero { border-top:3px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.85rem; margin:6px 0 4px; letter-spacing:-0.025em; }
+    h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .sub { color:var(--muted); font-size:.93rem; }
     .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
-    .kv { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
-    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 10px 28px rgba(15,23,42,0.07); }
+    .kv { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.55rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
     canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
     input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
-    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text], textarea, select { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
     input[type=text]:focus, textarea:focus { border-color:var(--accent); }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
-    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; font-size:.82rem; }
     .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
-    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
-    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease; }
+    .tag-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); }
+    .preset-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .mini-btn { padding:5px 10px; border-radius:7px; font-size:.75rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); color:var(--fg); cursor:pointer; }
+    .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+    @media(max-width:960px){ .grid-2,.grid-3,.kpis{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -45,7 +54,7 @@
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span class="pill">PROJECT_0094</span>
       <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Simple Chatbot with RNNs</strong>
-      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Nordic Light · Conversational RNN Studio</span>
+      <span class="mono" style="font-size:.74rem;color:var(--muted);">· Nordic Light · Conversational Seq2Seq Studio</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="../index.html">Cat-03 Gallery</a>
@@ -56,11 +65,11 @@
   <main class="wrap">
     <section class="card hero">
       <div style="flex:1;min-width:260px;">
-        <span class="pill">Conversational RNN Studio</span>
+        <span class="pill">Conversational Seq2Seq Studio</span>
         <h1>Simple Chatbot with RNNs</h1>
         <p class="sub">Intent-aware sequence-to-sequence conversational assistant with live intent confidence.</p>
       </div>
-      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);">
         CLI: python main.py<br>Lab: streamlit run app.py
       </div>
     </section>
@@ -68,36 +77,37 @@
     
         <section class="grid-2">
           <div class="card">
-            <h2>Interactive RNN Dialogue Console</h2>
-            <div id="chatWin" style="height:260px;overflow-y:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);margin-bottom:10px;display:flex;flex-direction:column;gap:8px;">
-              <div class="tag-chip" style="align-self:flex-start;">🤖 RNN Bot: Ask me about neural architectures, training loss, or datasets!</div>
+            <h2>Interactive RNN Conversational Terminal</h2>
+            <div id="chatWin" style="height:265px;overflow-y:auto;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);margin-bottom:10px;display:flex;flex-direction:column;gap:8px;">
+              <div class="tag-chip" style="align-self:flex-start;">🤖 Seq2Seq Bot: Ask me about LSTM gates, Backprop, CNN filters, or Loss curves!</div>
             </div>
-            <div style="display:flex;gap:8px;"><input type="text" id="chatIn" placeholder="Type a message (e.g. How do LSTMs avoid vanishing gradients?)"><button class="btn btn-accent" id="btnSend">Send</button></div>
+            <div style="display:flex;gap:8px;"><input type="text" id="chatIn" placeholder="Try: 'How do LSTMs stop vanishing gradients?'"><button class="btn btn-accent" id="btnSend">Send</button></div>
           </div>
-          <div class="card"><h2>Sequence Intent Confidence</h2><div id="intentBars"></div></div>
+          <div class="card"><h2>Predicted Sequence Intent Logits</h2><div id="intentBars"></div></div>
         </section>
   </main>
 
   <script>
     
-        function replyFor(q) {
-          const l = q.toLowerCase();
-          if(l.includes('lstm')||l.includes('rnn')) return ['Architecture Query', 'LSTMs use forget and input gates to preserve long-range gradient flow across timesteps!'];
-          if(l.includes('loss')||l.includes('train')) return ['Training Telemetry', 'Monitor cross-entropy loss with learning-rate warmup and gradient clipping.'];
-          return ['General AI Intent', 'Decoded token sequence cleanly via Seq2Seq attention state.'];
+        function respond(q) {
+          const l=q.toLowerCase();
+          if(l.includes('lstm')||l.includes('vanish')||l.includes('gate')) return ['Memory Architecture', 'LSTMs use forget and input gates plus an additive cell state so gradients flow cleanly over long sequences.', [93,5,2]];
+          if(l.includes('cnn')||l.includes('conv')||l.includes('image')) return ['Vision Topology', 'Convolutional layers learn translation-invariant 3x3 edge and texture kernels via weight sharing.', [89,8,3]];
+          if(l.includes('loss')||l.includes('adam')||l.includes('lr')) return ['Optimization', 'Adam combines momentum with adaptive per-parameter RMS scaling for fast stable convergence.', [91,6,3]];
+          return ['General Deep Learning', 'Decoded your prompt via recurrent hidden state -> beam search attention.', [78,15,7]];
         }
         function send() {
-          const inp = document.getElementById('chatIn'), txt = inp.value.trim(); if(!txt) return;
-          const win = document.getElementById('chatWin');
-          win.innerHTML += `<div class="tag-chip" style="align-self:flex-end;border-color:#2563eb;">👤 ${txt}</div>`;
-          const [intent, ans] = replyFor(txt);
-          win.innerHTML += `<div class="tag-chip" style="align-self:flex-start;">🤖 [${intent}] ${ans}</div>`;
-          win.scrollTop = win.scrollHeight; inp.value = '';
-          document.getElementById('intentBars').innerHTML = [[intent, 92], ['Fallback Chitchat', 6], ['Tool Action', 2]].map(([k,v])=>`<div class="bar-row"><span style="width:130px;">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div><span class="mono">${v}%</span></div>`).join('');
+          const inp=document.getElementById('chatIn'), t=inp.value.trim(); if(!t)return;
+          const w=document.getElementById('chatWin');
+          w.innerHTML+=`<div class="tag-chip" style="align-self:flex-end;border-color:#2563eb;">👤 ${t}</div>`;
+          const [it, ans, sc]=respond(t);
+          w.innerHTML+=`<div class="tag-chip" style="align-self:flex-start;">🤖 [${it}] ${ans}</div>`;
+          w.scrollTop=w.scrollHeight; inp.value='';
+          document.getElementById('intentBars').innerHTML=[[it,sc[0]],['Secondary Concept',sc[1]],['General Query',sc[2]]].map(([k,v])=>`<div class="bar-row"><span style="width:145px;">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div><span class="mono">${v}%</span></div>`).join('');
         }
         document.getElementById('btnSend').addEventListener('click', send);
-        document.getElementById('chatIn').addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
-        document.getElementById('intentBars').innerHTML = `<div class="bar-row"><span style="width:130px;">Ready</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="mono">100%</span></div>`;
+        document.getElementById('chatIn').addEventListener('keydown', e=>{ if(e.key==='Enter')send(); });
+        document.getElementById('intentBars').innerHTML=`<div class="bar-row"><span style="width:145px;">Awaiting Prompt</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="mono">READY</span></div>`;
   </script>
 </body>
 </html>

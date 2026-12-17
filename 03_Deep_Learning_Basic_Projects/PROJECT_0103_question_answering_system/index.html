@@ -8,36 +8,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#04100d; --card:#0a1c17; --border:rgba(16,185,129,0.22); --fg:#ecfdf5; --muted:#86efac; --accent:#10b981; --accent2:#22d3ee; --inv:#04100d; --cbg:#050914; }
+    :root { --bg:#04100d; --card:rgba(10,28,23,0.88); --border:rgba(16,185,129,0.24); --fg:#ecfdf5; --muted:#86efac; --accent:#10b981; --accent2:#22d3ee; --inv:#04100d; --cbg:#040814; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    body {
+      min-height:100vh; background-color:var(--bg); color:var(--fg);
+      background-image: linear-gradient(rgba(255,255,255,0.032) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.032) 1px, transparent 1px);
+      background-size: 32px 32px;
+      font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:48px;
+    }
     .mono { font-family:'JetBrains Mono',monospace; }
-    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
-    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
-    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
-    .btn:hover { border-color:var(--accent); }
-    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
-    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
-    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
-    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
-    .sub { color:var(--muted); font-size:.92rem; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 28px; background:var(--card); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:25; }
+    .pill { padding:4px 11px; border-radius:999px; font-size:.73rem; font-weight:700; background:rgba(255,255,255,0.05); border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--cbg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .btn-accent { background:linear-gradient(135deg,var(--accent),var(--accent2)); color:var(--inv); border:none; font-weight:700; }
+    .wrap { max-width:1320px; margin:22px auto 0; padding:0 22px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:18px; padding:20px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .hero { border-top:3px solid var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.85rem; margin:6px 0 4px; letter-spacing:-0.025em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.08rem; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+    .sub { color:var(--muted); font-size:.93rem; }
     .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
-    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
-    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; box-shadow:0 20px 44px rgba(0,0,0,0.48); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.55rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
     canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
     input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
-    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text], textarea, select { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
     input[type=text]:focus, textarea:focus { border-color:var(--accent); }
-    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
-    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
-    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:7px; font-size:.82rem; }
     .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
-    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
-    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s ease; }
+    .tag-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); }
+    .preset-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .mini-btn { padding:5px 10px; border-radius:7px; font-size:.75rem; font-weight:600; border:1px solid var(--border); background:var(--cbg); color:var(--fg); cursor:pointer; }
+    .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+    @media(max-width:960px){ .grid-2,.grid-3,.kpis{ grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -45,7 +54,7 @@
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span class="pill">PROJECT_0103</span>
       <strong style="font-family:'Space Grotesk',sans-serif;">Question Answering System</strong>
-      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Emerald Bio · Linguistic Sequence Lab</span>
+      <span class="mono" style="font-size:.74rem;color:var(--muted);">· Emerald Bio · Extractive Question Answering</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="../index.html">Cat-03 Gallery</a>
@@ -56,63 +65,41 @@
   <main class="wrap">
     <section class="card hero">
       <div style="flex:1;min-width:260px;">
-        <span class="pill">Linguistic Sequence Lab</span>
+        <span class="pill">Extractive Question Answering</span>
         <h1>Question Answering System</h1>
         <p class="sub">Extractive span start/end probability scorer highlighting evidence sentences in context.</p>
       </div>
-      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);">
         CLI: python main.py<br>Lab: streamlit run app.py
       </div>
     </section>
 
     
-    <section class="kpis">
-      <div class="kpi"><div class="kv" id="kTok">0</div><div class="kl">Tokens Analyzed</div></div>
-      <div class="kpi"><div class="kv" id="kEnt">0</div><div class="kl">Key Entities / Spans</div></div>
-      <div class="kpi"><div class="kv" id="kTemp">0.70</div><div class="kl">Temperature</div></div>
-      <div class="kpi"><div class="kv" id="kVerdict">Positive</div><div class="kl">Sequence Prediction</div></div>
-    </section>
-    <section class="grid-2">
-      <div class="card">
-        <h2>Editable Sequence Input</h2>
-        <textarea id="nlpIn" rows="5">Dr. Maya Lin deployed PyTorch Transformers at OpenAI in San Francisco with 98% accuracy today!</textarea>
-        <div style="margin-top:12px;">
-          <div class="row"><span>Sampling / Attention Temperature</span><strong class="mono" id="tVal">0.70</strong></div>
-          <input type="range" id="tRng" min="0.1" max="1.5" step="0.05" value="0.70">
-        </div>
-      </div>
-      <div class="card">
-        <h2>Inline Neural Annotation &amp; Attention Bars</h2>
-        <div id="tokenPills" style="margin-bottom:14px;"></div>
-        <div id="scoreBars"></div>
-      </div>
-    </section>
+        <section class="grid-2">
+          <div class="card">
+            <h2>Reading Comprehension Context</h2>
+            <textarea id="ctxIn" rows="5">Transformers replaced recurrent networks in modern NLP in 2017 by introducing self-attention mechanisms. Vaswani et al. trained the original architecture on 8 P100 GPUs in just 3.5 days, achieving state-of-the-art WMT translation BLEU scores.</textarea>
+            <div style="margin-top:10px;"><div class="row"><span>Question</span></div><input type="text" id="qIn" value="When did Transformers introduce self-attention?"></div>
+          </div>
+          <div class="card">
+            <h2>Highlighted Answer Span &amp; Evidence Score</h2>
+            <div id="qaOut" style="padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--cbg);line-height:1.8;"></div>
+            <div id="qaSpan" style="margin-top:12px;font-weight:700;color:var(--accent);"></div>
+          </div>
+        </section>
   </main>
 
   <script>
     
-    function analyze() {
-      const txt = document.getElementById('nlpIn').value;
-      const T = Number(document.getElementById('tRng').value);
-      document.getElementById('tVal').textContent = T.toFixed(2);
-      document.getElementById('kTemp').textContent = T.toFixed(2);
-      const toks = txt.trim().split(/\s+/).filter(Boolean);
-      let ents = 0;
-      const pills = toks.map(w => {
-        const c = (w === w[0].toUpperCase() && w.length > 2) ? (ents++, '#10b981') : (/\d|%/.test(w) ? '#22d3ee' : '#86efac');
-        const tag = (w === w[0].toUpperCase() && w.length > 2) ? 'ENT' : (/\d|%/.test(w) ? 'NUM' : 'TOK');
-        return `<span class="tag-chip" style="border-color:${c};color:${c};">${w} <small class="mono">${tag}</small></span>`;
-      });
-      document.getElementById('kTok').textContent = toks.length;
-      document.getElementById('kEnt').textContent = ents;
-      document.getElementById('tokenPills').innerHTML = pills.join('');
-      const pos = Math.min(96, 55 + ents*7 + (1.5-T)*12);
-      document.getElementById('kVerdict').textContent = pos > 65 ? 'High Conf' : 'Balanced';
-      document.getElementById('scoreBars').innerHTML = [['Primary Sequence Class', pos], ['Secondary Tag Match', 100-pos]].map(([l,v])=>`<div class="bar-row"><span style="width:155px;">${l}</span><div class="bar-track"><div class="bar-fill" style="width:${v.toFixed(1)}%"></div></div><span class="mono">${v.toFixed(1)}%</span></div>`).join('');
-    }
-    document.getElementById('nlpIn').addEventListener('input', analyze);
-    document.getElementById('tRng').addEventListener('input', analyze);
-    analyze();
+        function qa() {
+          const sents=document.getElementById('ctxIn').value.split(/(?<=[.!?])\s+/);
+          const qw=new Set(document.getElementById('qIn').value.toLowerCase().match(/\w+/g)||[]);
+          let bestIdx=0, bestSc=-1;
+          sents.forEach((s,i)=>{ const sc=(s.toLowerCase().match(/\w+/g)||[]).filter(w=>qw.has(w)).length; if(sc>bestSc){bestSc=sc;bestIdx=i;} });
+          document.getElementById('qaOut').innerHTML = sents.map((s,i)=> i===bestIdx ? `<mark style="background:#10b98133;color:#ecfdf5;padding:2px 6px;border-radius:6px;border:1px solid #10b981;">${s}</mark>` : s).join(' ');
+          document.getElementById('qaSpan').textContent = `Extracted Answer Span (Overlap Score=${bestSc}): "${sents[bestIdx]||''}"`;
+        }
+        document.getElementById('ctxIn').addEventListener('input', qa); document.getElementById('qIn').addEventListener('input', qa); qa();
   </script>
 </body>
 </html>
