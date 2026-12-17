@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT_0120 · Text Extraction from Images | Deep Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#09061a; --card:#140e30; --border:rgba(168,85,247,0.24); --fg:#f3e8ff; --muted:#c4b5fd; --accent:#a855f7; --accent2:#ec4899; --inv:#ffffff; --cbg:#050914; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
+    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:.92rem; }
+    .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
+    input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
+    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="pill">PROJECT_0120</span>
+      <strong style="font-family:'Space Grotesk',sans-serif;">Text Extraction from Images</strong>
+      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Indigo Glass · Spatial Bounding Inspector</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">Cat-03 Gallery</a>
+      <a class="btn btn-accent" href="../../showcase/index.html">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div style="flex:1;min-width:260px;">
+        <span class="pill">Spatial Bounding Inspector</span>
+        <h1>Text Extraction from Images</h1>
+        <p class="sub">Scene text box detector + clean structured Markdown/JSON transcript exporter.</p>
+      </div>
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+        CLI: python main.py<br>Lab: streamlit run app.py
+      </div>
+    </section>
+
+    
+    <section class="kpis">
+      <div class="kpi"><div class="kv" id="kBoxes">3 / 4</div><div class="kl">Retained Regions</div></div>
+      <div class="kpi"><div class="kv" id="kCut">0.55</div><div class="kl">Confidence Cutoff</div></div>
+      <div class="kpi"><div class="kv">0.94</div><div class="kl">Peak Region Score</div></div>
+      <div class="kpi"><div class="kv">IoU 0.50</div><div class="kl">NMS Gate</div></div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <h2>Interactive Detection &amp; OCR Bounding Canvas</h2>
+        <canvas id="boxCv" width="520" height="290" style="width:100%;"></canvas>
+        <div style="margin-top:12px;">
+          <div class="row"><span>Detection Confidence Threshold</span><strong class="mono" id="cVal">0.55</strong></div>
+          <input type="range" id="cRng" min="0.20" max="0.95" step="0.05" value="0.55">
+        </div>
+      </div>
+      <div class="card">
+        <h2>Extracted Regions &amp; Structured Readout</h2>
+        <div id="boxList" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+    const BOXES = [
+      { label:'Primary Header / Subject', x:36, y:34, w:210, h:130, conf:0.94, col:'#a855f7' },
+      { label:'Landmark / Signature Token', x:275, y:52, w:175, h:110, conf:0.86, col:'#ec4899' },
+      { label:'Data Table / OCR Block', x:46, y:185, w:310, h:78, conf:0.71, col:'#10b981' },
+      { label:'Low-Conf Background', x:382, y:198, w:105, h:68, conf:0.38, col:'#ef4444' }
+    ];
+    const cv = document.getElementById('boxCv'), cx = cv.getContext('2d');
+    function draw(cut) {
+      cx.clearRect(0,0,cv.width,cv.height);
+      cx.fillStyle = '#0b1224'; cx.fillRect(20,20,480,250);
+      const kept = BOXES.filter(b => b.conf >= cut);
+      kept.forEach(b => {
+        cx.strokeStyle = b.col; cx.lineWidth = 2.6; cx.strokeRect(b.x,b.y,b.w,b.h);
+        cx.fillStyle = b.col; cx.fillRect(b.x, b.y-20, Math.min(b.w, 195), 20);
+        cx.fillStyle = '#050814'; cx.font = 'bold 11px JetBrains Mono,monospace';
+        cx.fillText(`${b.label.split('/')[0]} (${(b.conf*100).toFixed(0)}%)`, b.x+5, b.y-6);
+      });
+      document.getElementById('kBoxes').textContent = `${kept.length} / ${BOXES.length}`;
+      document.getElementById('boxList').innerHTML = kept.map(b=>`<div style="padding:10px;border:1px solid var(--border);border-left:3px solid ${b.col};border-radius:9px;display:flex;justify-content:space-between;"><span><strong>${b.label}</strong><br><small class="mono" style="color:var(--muted);">[${b.x}, ${b.y}, ${b.w}x${b.h}]</small></span><span class="mono" style="color:${b.col};font-weight:700;">${(b.conf*100).toFixed(0)}%</span></div>`).join('');
+    }
+    document.getElementById('cRng').addEventListener('input', e=>{ const v=Number(e.target.value); document.getElementById('cVal').textContent=v.toFixed(2); document.getElementById('kCut').textContent=v.toFixed(2); draw(v); });
+    draw(0.55);
+  </script>
+</body>
+</html>

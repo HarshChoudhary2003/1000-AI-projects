@@ -84,4 +84,21 @@ python main.py
 - Add monitoring for drift, missing inputs, latency, and degraded model quality.
 
 ---
+---
+
+## 🌐 Interactive Web & Neural Studio
+
+This project includes a custom-designed **Standalone Browser UI (`index.html`)** and an interactive **Neural Network Streamlit Workbench (`app.py`)** backed by `dl_basic_core.py`:
+
+```bash
+# Option 1: Launch Streamlit Neural Workbench
+streamlit run app.py
+
+# Option 2: Double-click Windows launcher
+run_ui.bat
+
+# Option 3: Open index.html directly in any browser (or ../index.html for the 40-project Gallery)
+```
+
+---
 *Part of the 1,000 AI Projects Implementation Library.*

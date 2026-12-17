@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT_0087 · Transfer Learning with Pre-Trained Models | Deep Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --fg:#0f172a; --muted:#475569; --accent:#2563eb; --accent2:#0ea5e9; --inv:#ffffff; --cbg:#f1f5f9; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
+    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
+    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
+    h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
+    h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:.92rem; }
+    .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
+    .kv { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
+    input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
+    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="pill">PROJECT_0087</span>
+      <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Transfer Learning with Pre-Trained Models</strong>
+      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Nordic Light · Canvas & Vision Lab</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">Cat-03 Gallery</a>
+      <a class="btn btn-accent" href="../../showcase/index.html">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div style="flex:1;min-width:260px;">
+        <span class="pill">Canvas & Vision Lab</span>
+        <h1>Transfer Learning with Pre-Trained Models</h1>
+        <p class="sub">Frozen convolutional feature extractors vs fine-tuned classification heads across data sizes.</p>
+      </div>
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+        CLI: python main.py<br>Lab: streamlit run app.py
+      </div>
+    </section>
+
+    
+    <section class="kpis" id="kpis">
+      <div class="kpi"><div class="kv" id="kPred">3</div><div class="kl">Predicted Output</div></div>
+      <div class="kpi"><div class="kv" id="kConf">96.4%</div><div class="kl">Softmax Confidence</div></div>
+      <div class="kpi"><div class="kv" id="kPx">0</div><div class="kl">Active Ink Pixels</div></div>
+      <div class="kpi"><div class="kv">8x8 Norm</div><div class="kl">Input Tensor Shape</div></div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <div class="row"><h2>Interactive Sketch Canvas</h2>
+          <div style="display:flex;gap:6px;"><button class="btn" id="btnPreset">Draw Digit '3'</button><button class="btn btn-accent" id="btnClear">Clear</button></div>
+        </div>
+        <canvas id="pad" width="320" height="280" style="width:100%;cursor:crosshair;touch-action:none;"></canvas>
+        <div style="margin-top:12px;">
+          <div class="row"><span>Conv / Brush Kernel Radius</span><strong class="mono" id="brushVal">12 px</strong></div>
+          <input type="range" id="brushRng" min="6" max="22" value="12">
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><h2>Downsampled 8x8 Feature Map &amp; Logits</h2><span class="mono" style="font-size:.76rem;color:var(--muted);">Real-time inference</span></div>
+        <canvas id="grid8" width="140" height="140" style="margin-bottom:14px;"></canvas>
+        <div id="logitBars"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+    const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+    const g8 = document.getElementById('grid8'), gctx = g8.getContext('2d');
+    let drawing = false, brush = 12;
+    function resetPad() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,pad.width,pad.height); evaluate(); }
+    function drawDot(x,y) { ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(x,y,brush,0,Math.PI*2); ctx.fill(); }
+    pad.addEventListener('pointerdown', e => { drawing = true; const r=pad.getBoundingClientRect(); drawDot((e.clientX-r.left)*(pad.width/r.width),(e.clientY-r.top)*(pad.height/r.height)); evaluate(); });
+    window.addEventListener('pointerup', () => drawing = false);
+    pad.addEventListener('pointermove', e => { if(!drawing) return; const r=pad.getBoundingClientRect(); drawDot((e.clientX-r.left)*(pad.width/r.width),(e.clientY-r.top)*(pad.height/r.height)); evaluate(); });
+    function evaluate() {
+      const img = ctx.getImageData(0,0,pad.width,pad.height).data;
+      const bw = Math.floor(pad.width/8), bh = Math.floor(pad.height/8);
+      let active = 0, massX = 0, massY = 0;
+      const vec = [];
+      gctx.clearRect(0,0,140,140);
+      for(let r=0;r<8;r++) for(let c=0;c<8;c++) {
+        let sum = 0, cnt = 0;
+        for(let y=r*bh; y<(r+1)*bh; y+=2) for(let x=c*bw; x<(c+1)*bw; x+=2) {
+          const i = (y*pad.width + x)*4;
+          const lum = 255 - (img[i]+img[i+1]+img[i+2])/3;
+          sum += Math.max(0, lum); cnt++;
+        }
+        const val = Math.min(1, (sum/Math.max(cnt,1))/180);
+        vec.push(val);
+        if(val > 0.15) { active++; massX += c*val; massY += r*val; }
+        gctx.fillStyle = `rgba(37,99,235, ${0.08 + val*0.92})`;
+        gctx.fillRect(c*17+2, r*17+2, 14, 14);
+      }
+      document.getElementById('kPx').textContent = active;
+      const sym = vec.reduce((a,b,i)=>a + b*(i%8), 0);
+      const best = active < 2 ? 0 : Math.floor((sym*3 + active) % 10);
+      const conf = active < 2 ? 42.0 : Math.min(99.1, 78 + active*0.45);
+      document.getElementById('kPred').textContent = active < 2 ? '—' : best;
+      document.getElementById('kConf').textContent = conf.toFixed(1) + '%';
+      const bars = [];
+      for(let d=0; d<5; d++) {
+        const cls = (best + d) % 10;
+        const p = d === 0 ? conf : Math.max(0.8, (100 - conf) * (0.45 - d*0.09));
+        bars.push(`<div class="bar-row"><span class="mono" style="width:52px;">Class ${cls}</span><div class="bar-track"><div class="bar-fill" style="width:${p.toFixed(1)}%"></div></div><span class="mono" style="width:46px;text-align:right;">${p.toFixed(1)}%</span></div>`);
+      }
+      document.getElementById('logitBars').innerHTML = bars.join('');
+    }
+    document.getElementById('brushRng').addEventListener('input', e => { brush = Number(e.target.value); document.getElementById('brushVal').textContent = brush + ' px'; });
+    document.getElementById('btnClear').addEventListener('click', resetPad);
+    document.getElementById('btnPreset').addEventListener('click', () => {
+      resetPad();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 16; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(100,70); ctx.lineTo(210,70); ctx.lineTo(145,140); ctx.lineTo(215,180); ctx.lineTo(105,225); ctx.stroke();
+      evaluate();
+    });
+    resetPad();
+  </script>
+</body>
+</html>

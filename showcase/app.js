@@ -128,6 +128,7 @@ async function init() {
     STATE.filteredProjects = [...STATE.allProjects];
     
     updateStatsHeader();
+    renderCategoryStudios();
     renderSpotlight();
     renderDomainCarousel();
     populateCategoryDropdown();
@@ -172,10 +173,62 @@ function getDiffClass(diff) {
   return 'diff-beginner';
 }
 
+function getCategoryStudioUrl(folder) {
+  if (window.location.protocol === 'file:') {
+    return `../${folder}/index.html`;
+  }
+  return `https://htmlpreview.github.io/?https://github.com/HarshChoudhary2003/1000-AI-projects/blob/main/${folder}/index.html`;
+}
+
+function renderCategoryStudios() {
+  const dock = document.getElementById('categoryStudiosDock');
+  if (!dock) return;
+  const hubs = [
+    {
+      badge: 'CAT 02 · 40 LABS',
+      color: '#F59E0B',
+      title: 'Applied ML Intermediate Studio',
+      desc: '3D Feature Manifold + ROC tournaments, XGB/LGBM ensembles, forecasting & NLP (0041–0080).',
+      folder: '02_Machine_Learning_Intermediate_Projects'
+    },
+    {
+      badge: 'CAT 03 · 40 BESPOKE UIS',
+      color: '#3B82F6',
+      title: 'Deep Learning Basic Gallery',
+      desc: '40 individually styled UIs across canvas drawing, split-curtains, DAW spectrograms & syntax trees (0081–0120).',
+      folder: '03_Deep_Learning_Basic_Projects'
+    },
+    {
+      badge: 'CAT 11 · GNN WORKBENCH',
+      color: '#06B6D4',
+      title: 'Graph Neural Networks Studio',
+      desc: 'Force-directed graph topology intelligence and GCN/GAT/GraphSAGE propagation (0401–0440).',
+      folder: '11_Graph_Neural_Networks_Projects'
+    },
+    {
+      badge: 'CAT 25 · 40 STUDIOS',
+      color: '#10B981',
+      title: 'Meta & Hybrid AI Operating System',
+      desc: '3D multi-agent neural mesh, AutoML, RAG RRF fusion, safety router & Capstone OS (0961–1000).',
+      folder: '25_Meta_and_Hybrid_AI_Projects'
+    }
+  ];
+  dock.innerHTML = hubs.map(h => `
+    <a class="cat-hub-card" href="${getCategoryStudioUrl(h.folder)}" target="_blank" rel="noopener noreferrer" style="--hub-c:${h.color};">
+      <div class="cat-hub-top">
+        <span class="cat-hub-badge" style="color:${h.color}; background:${h.color}18; border-color:${h.color}44;">${h.badge}</span>
+        <span style="color:${h.color}; font-size:0.78rem; font-weight:700;">Launch ↗</span>
+      </div>
+      <div class="cat-hub-title">${h.title}</div>
+      <div class="cat-hub-desc">${h.desc}</div>
+    </a>
+  `).join('');
+}
+
 // Render Flagship Interactive & 3D Studios Spotlight
 function renderSpotlight() {
   if (!DOM.spotlightTrack) return;
-  const featuredNums = [42, 41, 15, 17, 23, 20, 21, 22, 18, 19, 16, 12];
+  const featuredNums = [1000, 81, 107, 109, 100, 73, 60, 43, 42, 41, 15, 17];
   const featured = featuredNums
     .map(n => STATE.allProjects.find(p => p.num === n))
     .filter(Boolean);
@@ -797,7 +850,7 @@ function attachEventListeners() {
         if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = false;
         if (DOM.categorySelect) DOM.categorySelect.value = 'all';
       } else {
-        const catMap = { nlp: '5', vision: '6', rl: '7' };
+        const catMap = { cat02: '2', cat03: '3', nlp: '5', vision: '6', rl: '7', cat25: '25' };
         const catId = catMap[key] || 'all';
         STATE.selectedCategory = catId;
         STATE.onlyInteractive = false;

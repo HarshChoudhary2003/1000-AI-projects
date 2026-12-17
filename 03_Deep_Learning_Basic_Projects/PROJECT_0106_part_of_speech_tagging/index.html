@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT_0106 · Part-of-Speech (POS) Tagging | Deep Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --fg:#0f172a; --muted:#475569; --accent:#2563eb; --accent2:#0ea5e9; --inv:#ffffff; --cbg:#f1f5f9; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
+    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
+    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
+    h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
+    h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.05rem; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:.92rem; }
+    .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 6px 22px rgba(15,23,42,0.08); }
+    .kv { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
+    input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
+    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="pill">PROJECT_0106</span>
+      <strong style="font-family:'Plus Jakarta Sans',sans-serif;">Part-of-Speech (POS) Tagging</strong>
+      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Nordic Light · Linguistic Sequence Lab</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">Cat-03 Gallery</a>
+      <a class="btn btn-accent" href="../../showcase/index.html">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div style="flex:1;min-width:260px;">
+        <span class="pill">Linguistic Sequence Lab</span>
+        <h1>Part-of-Speech (POS) Tagging</h1>
+        <p class="sub">Bi-directional syntactic sequence tagger inspecting NOUN, VERB, ADJ &amp; PREP tokens.</p>
+      </div>
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+        CLI: python main.py<br>Lab: streamlit run app.py
+      </div>
+    </section>
+
+    
+    <section class="kpis">
+      <div class="kpi"><div class="kv" id="kTok">0</div><div class="kl">Tokens Analyzed</div></div>
+      <div class="kpi"><div class="kv" id="kEnt">0</div><div class="kl">Key Entities / Spans</div></div>
+      <div class="kpi"><div class="kv" id="kTemp">0.70</div><div class="kl">Temperature</div></div>
+      <div class="kpi"><div class="kv" id="kVerdict">Positive</div><div class="kl">Sequence Prediction</div></div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <h2>Editable Sequence Input</h2>
+        <textarea id="nlpIn" rows="5">Dr. Maya Lin deployed PyTorch Transformers at OpenAI in San Francisco with 98% accuracy today!</textarea>
+        <div style="margin-top:12px;">
+          <div class="row"><span>Sampling / Attention Temperature</span><strong class="mono" id="tVal">0.70</strong></div>
+          <input type="range" id="tRng" min="0.1" max="1.5" step="0.05" value="0.70">
+        </div>
+      </div>
+      <div class="card">
+        <h2>Inline Neural Annotation &amp; Attention Bars</h2>
+        <div id="tokenPills" style="margin-bottom:14px;"></div>
+        <div id="scoreBars"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+    function analyze() {
+      const txt = document.getElementById('nlpIn').value;
+      const T = Number(document.getElementById('tRng').value);
+      document.getElementById('tVal').textContent = T.toFixed(2);
+      document.getElementById('kTemp').textContent = T.toFixed(2);
+      const toks = txt.trim().split(/\s+/).filter(Boolean);
+      let ents = 0;
+      const pills = toks.map(w => {
+        const c = (w === w[0].toUpperCase() && w.length > 2) ? (ents++, '#2563eb') : (/\d|%/.test(w) ? '#0ea5e9' : '#475569');
+        const tag = (w === w[0].toUpperCase() && w.length > 2) ? 'ENT' : (/\d|%/.test(w) ? 'NUM' : 'TOK');
+        return `<span class="tag-chip" style="border-color:${c};color:${c};">${w} <small class="mono">${tag}</small></span>`;
+      });
+      document.getElementById('kTok').textContent = toks.length;
+      document.getElementById('kEnt').textContent = ents;
+      document.getElementById('tokenPills').innerHTML = pills.join('');
+      const pos = Math.min(96, 55 + ents*7 + (1.5-T)*12);
+      document.getElementById('kVerdict').textContent = pos > 65 ? 'High Conf' : 'Balanced';
+      document.getElementById('scoreBars').innerHTML = [['Primary Sequence Class', pos], ['Secondary Tag Match', 100-pos]].map(([l,v])=>`<div class="bar-row"><span style="width:155px;">${l}</span><div class="bar-track"><div class="bar-fill" style="width:${v.toFixed(1)}%"></div></div><span class="mono">${v.toFixed(1)}%</span></div>`).join('');
+    }
+    document.getElementById('nlpIn').addEventListener('input', analyze);
+    document.getElementById('tRng').addEventListener('input', analyze);
+    analyze();
+  </script>
+</body>
+</html>

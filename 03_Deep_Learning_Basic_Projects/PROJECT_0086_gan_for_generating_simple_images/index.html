@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT_0086 · GAN for Image Generation | Deep Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:rgba(148,163,184,0.22); --fg:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent2:#10b981; --inv:#0f172a; --cbg:#050914; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
+    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:.92rem; }
+    .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
+    input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
+    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="pill">PROJECT_0086</span>
+      <strong style="font-family:'Space Grotesk',sans-serif;">GAN for Image Generation</strong>
+      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Slate Swiss · Generative Split-Curtain Lab</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">Cat-03 Gallery</a>
+      <a class="btn btn-accent" href="../../showcase/index.html">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div style="flex:1;min-width:260px;">
+        <span class="pill">Generative Split-Curtain Lab</span>
+        <h1>GAN for Image Generation</h1>
+        <p class="sub">Generator-Discriminator adversarial training dynamics and interactive latent vector interpolation.</p>
+      </div>
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+        CLI: python main.py<br>Lab: streamlit run app.py
+      </div>
+    </section>
+
+    
+    <section class="kpis">
+      <div class="kpi"><div class="kv" id="kPsnr">31.4 dB</div><div class="kl">Output PSNR</div></div>
+      <div class="kpi"><div class="kv" id="kSsim">0.942</div><div class="kl">Structural SSIM</div></div>
+      <div class="kpi"><div class="kv" id="kSplit">50%</div><div class="kl">Split Curtain Pos</div></div>
+      <div class="kpi"><div class="kv">Z = 16D</div><div class="kl">Latent Bottleneck</div></div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <div class="row"><h2>Interactive Before / After Reconstruction Curtain</h2><span class="mono" style="font-size:.76rem;color:var(--muted);">Left: Input · Right: Neural Out</span></div>
+        <canvas id="splitCv" width="540" height="290" style="width:100%;"></canvas>
+        <div style="margin-top:12px;">
+          <div class="row"><span>Drag Curtain Position</span><strong class="mono" id="sVal">50%</strong></div>
+          <input type="range" id="sRng" min="5" max="95" value="50">
+        </div>
+      </div>
+      <div class="card">
+        <h2>Latent &amp; Synthesis Parameters</h2>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-top:10px;">
+          <div><div class="row"><span>Gaussian Noise / Degradation</span><strong class="mono" id="nVal">0.35</strong></div><input type="range" id="nRng" min="0" max="1" step="0.05" value="0.35"></div>
+          <div><div class="row"><span>Style / Chroma Intensity</span><strong class="mono" id="cVal">0.80</strong></div><input type="range" id="cRng" min="0.1" max="1" step="0.05" value="0.80"></div>
+          <div><div class="row"><span>Latent Interpolation Seed (Z)</span><strong class="mono" id="zVal">0.60</strong></div><input type="range" id="zRng" min="0" max="1" step="0.05" value="0.60"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+    const cv = document.getElementById('splitCv'), cx = cv.getContext('2d');
+    let sp = 0.50, noise = 0.35, blend = 0.80, zz = 0.60;
+    function drawScene(isOut) {
+      const W=cv.width, H=cv.height;
+      cx.fillStyle = isOut ? '#1e1b4b' : '#1e293b'; cx.fillRect(0,0,W,H);
+      for(let i=0;i<6;i++) {
+        const x = 60 + i*82, y = 145 + Math.sin(i + zz*5)*45, r = 38 + blend*14;
+        cx.fillStyle = isOut ? (i%2 ? '#38bdf8' : '#10b981') : '#94a3b8';
+        cx.beginPath(); cx.arc(x,y,r,0,Math.PI*2); cx.fill();
+      }
+      if(!isOut && noise > 0.05) {
+        cx.fillStyle = 'rgba(255,255,255,0.22)';
+        for(let k=0;k<Math.round(noise*260);k++) cx.fillRect((k*73)%W, (k*47)%H, 3, 3);
+      }
+    }
+    function render() {
+      const W=cv.width, H=cv.height, cut = Math.round(W*sp);
+      cx.save(); cx.beginPath(); cx.rect(0,0,cut,H); cx.clip(); drawScene(false); cx.restore();
+      cx.save(); cx.beginPath(); cx.rect(cut,0,W-cut,H); cx.clip(); drawScene(true); cx.restore();
+      cx.strokeStyle = '#38bdf8'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(cut,0); cx.lineTo(cut,H); cx.stroke();
+      cx.fillStyle = '#38bdf8'; cx.beginPath(); cx.arc(cut, H/2, 11, 0, Math.PI*2); cx.fill();
+      document.getElementById('kPsnr').textContent = (26 + blend*9 - noise*4).toFixed(1) + ' dB';
+      document.getElementById('kSsim').textContent = Math.min(0.99, 0.82 + blend*0.16 - noise*0.09).toFixed(3);
+      document.getElementById('kSplit').textContent = Math.round(sp*100) + '%';
+    }
+    document.getElementById('sRng').addEventListener('input', e=>{ sp=e.target.value/100; document.getElementById('sVal').textContent=e.target.value+'%'; render(); });
+    document.getElementById('nRng').addEventListener('input', e=>{ noise=Number(e.target.value); document.getElementById('nVal').textContent=noise.toFixed(2); render(); });
+    document.getElementById('cRng').addEventListener('input', e=>{ blend=Number(e.target.value); document.getElementById('cVal').textContent=blend.toFixed(2); render(); });
+    document.getElementById('zRng').addEventListener('input', e=>{ zz=Number(e.target.value); document.getElementById('zVal').textContent=zz.toFixed(2); render(); });
+    render();
+  </script>
+</body>
+</html>

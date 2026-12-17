@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT_0099 · Speech-to-Text Converter | Deep Learning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#04100d; --card:#0a1c17; --border:rgba(16,185,129,0.22); --fg:#ecfdf5; --muted:#86efac; --accent:#10b981; --accent2:#22d3ee; --inv:#04100d; --cbg:#050914; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; background:var(--bg); color:var(--fg); font-family:'Inter',sans-serif; line-height:1.55; padding-bottom:42px; }
+    .mono { font-family:'JetBrains Mono',monospace; }
+    .nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 26px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:20; }
+    .pill { padding:4px 10px; border-radius:999px; font-size:.73rem; font-weight:700; border:1px solid var(--accent); color:var(--accent); font-family:'JetBrains Mono',monospace; }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:9px; font-size:.82rem; font-weight:600; cursor:pointer; text-decoration:none; border:1px solid var(--border); background:var(--bg); color:var(--fg); transition:.15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn-accent { background:var(--accent); color:var(--inv); border-color:var(--accent); font-weight:700; }
+    .wrap { max-width:1260px; margin:22px auto 0; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .hero { border-left:4px solid var(--accent); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; }
+    h1 { font-family:'Space Grotesk',sans-serif; font-size:1.75rem; margin:6px 0 4px; letter-spacing:-0.02em; }
+    h2 { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:.92rem; }
+    .grid-2 { display:grid; grid-template-columns:1.05fr 0.95fr; gap:18px; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; box-shadow:0 18px 40px rgba(0,0,0,0.42); }
+    .kv { font-family:'Space Grotesk',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .kl { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    canvas { border-radius:12px; border:1px solid var(--border); background:var(--cbg); display:block; max-width:100%; }
+    input[type=range] { width:100%; accent-color:var(--accent); cursor:pointer; }
+    input[type=text], textarea { width:100%; background:var(--cbg); color:var(--fg); border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-family:inherit; font-size:.9rem; outline:none; }
+    input[type=text]:focus, textarea:focus { border-color:var(--accent); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+    .tag-chip { display:inline-block; padding:4px 10px; margin:3px; border-radius:8px; font-size:.82rem; font-weight:600; border:1px solid var(--border); }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:.82rem; }
+    .bar-track { flex:1; height:10px; background:var(--cbg); border-radius:999px; overflow:hidden; border:1px solid var(--border); }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); transition:width .25s; }
+    @media(max-width:920px){ .grid-2,.kpis{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span class="pill">PROJECT_0099</span>
+      <strong style="font-family:'Space Grotesk',sans-serif;">Speech-to-Text Converter</strong>
+      <span class="mono" style="font-size:.75rem;color:var(--muted);">· Emerald Bio · Audio & Speech Console</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="../index.html">Cat-03 Gallery</a>
+      <a class="btn btn-accent" href="../../showcase/index.html">All 1,000 Projects</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <div style="flex:1;min-width:260px;">
+        <span class="pill">Audio & Speech Console</span>
+        <h1>Speech-to-Text Converter</h1>
+        <p class="sub">Acoustic phoneme spectrogram alignment decoded cleanly into live transcript tokens.</p>
+      </div>
+      <div class="mono" style="font-size:.76rem;color:var(--muted);padding:8px 12px;border:1px solid var(--border);border-radius:10px;">
+        CLI: python main.py<br>Lab: streamlit run app.py
+      </div>
+    </section>
+
+    
+    <section class="kpis">
+      <div class="kpi"><div class="kv" id="kFreq">240 Hz</div><div class="kl">Fundamental Pitch</div></div>
+      <div class="kpi"><div class="kv" id="kCent">1.4 kHz</div><div class="kl">Spectral Centroid</div></div>
+      <div class="kpi"><div class="kv">24 kHz</div><div class="kl">Sample Rate</div></div>
+      <div class="kpi"><div class="kv" id="kClass">Harmonic</div><div class="kl">Acoustic Class</div></div>
+    </section>
+    <section class="grid-2">
+      <div class="card">
+        <h2>Live Spectrogram &amp; Waveform Rack</h2>
+        <canvas id="waveCv" width="540" height="240" style="width:100%;"></canvas>
+      </div>
+      <div class="card">
+        <h2>Acoustic DSP Controls</h2>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div><div class="row"><span>Pitch / Rate (Hz)</span><strong class="mono" id="fVal">240</strong></div><input type="range" id="fRng" min="110" max="660" value="240"></div>
+          <div><div class="row"><span>Harmonic Overtones</span><strong class="mono" id="hVal">4</strong></div><input type="range" id="hRng" min="1" max="8" value="4"></div>
+        </div>
+        <div style="margin-top:12px;"><strong style="font-size:.84rem;">Decoded Phoneme / Genre Softmax</strong><div id="specBars" style="margin-top:8px;"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    
+    const cv = document.getElementById('waveCv'), cx = cv.getContext('2d');
+    let f0 = 240, harm = 4, ph = 0;
+    function anim() {
+      requestAnimationFrame(anim); ph += 0.05;
+      const W=cv.width, H=cv.height; cx.clearRect(0,0,W,H);
+      // Spectrum bars
+      for(let i=0;i<32;i++) {
+        const mag = Math.max(12, Math.abs(Math.sin(ph + i*0.35*(f0/220))) * (130 - i*3) * (harm/5));
+        cx.fillStyle = '#10b98133'; cx.fillRect(10+i*16.5, H-mag, 12, mag);
+      }
+      // Live PCM waveform
+      cx.strokeStyle = '#10b981'; cx.lineWidth = 2.6; cx.beginPath();
+      for(let x=0;x<W;x++) {
+        let y = 0; for(let h=1;h<=harm;h++) y += (1/h)*Math.sin(x*0.03*h*(f0/220) + ph*h);
+        const py = H/2 + y*36; x ? cx.lineTo(x,py) : cx.moveTo(x,py);
+      }
+      cx.stroke();
+    }
+    function refreshMeta() {
+      document.getElementById('kFreq').textContent = f0 + ' Hz';
+      document.getElementById('kCent').textContent = ((f0*harm)/1000).toFixed(2) + ' kHz';
+      document.getElementById('kClass').textContent = f0 > 400 ? 'Electronic' : (harm > 5 ? 'Orchestral' : 'Speech / Vocal');
+      const box = document.getElementById('specBars');
+      if(box) {
+        const items = [['Vocal / Speech', Math.max(15, 92 - Math.abs(f0-220)/4)], ['Electronic Synth', Math.min(95, f0/6)], ['Jazz / Classical', Math.min(90, harm*11)]];
+        box.innerHTML = items.map(([l,v])=>`<div class="bar-row"><span style="width:120px;">${l}</span><div class="bar-track"><div class="bar-fill" style="width:${v.toFixed(0)}%"></div></div><span class="mono">${v.toFixed(0)}%</span></div>`).join('');
+      }
+    }
+    document.getElementById('fRng').addEventListener('input', e=>{ f0=Number(e.target.value); document.getElementById('fVal').textContent=f0; refreshMeta(); });
+    document.getElementById('hRng').addEventListener('input', e=>{ harm=Number(e.target.value); document.getElementById('hVal').textContent=harm; refreshMeta(); });
+    const spBtn = document.getElementById('btnSpeak');
+    if(spBtn) spBtn.addEventListener('click', ()=>{ if('speechSynthesis' in window) { const u=new SpeechSynthesisUtterance(document.getElementById('ttsTxt').value); u.pitch = Math.max(0.5, Math.min(2, f0/240)); speechSynthesis.speak(u); } });
+    refreshMeta(); anim();
+  </script>
+</body>
+</html>
