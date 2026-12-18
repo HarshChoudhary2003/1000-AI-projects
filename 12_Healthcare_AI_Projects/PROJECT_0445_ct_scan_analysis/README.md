@@ -85,4 +85,16 @@ python main.py
 - Add monitoring for drift, missing inputs, latency, and degraded model quality.
 
 ---
+
+## 🌐 Interactive Clinical & Web Studio
+
+> **Educational Simulation Notice:** Models and physiological signals are for educational and research benchmarking only — not certified for clinical diagnosis.
+
+- **Responsive Web Studio:** Open [`index.html`](index.html) directly in any browser (mobile, tablet, or desktop).
+- **Interactive Streamlit Lab:**
+  ```bash
+  streamlit run app.py
+  ```
+- **Category Portal:** Explore all 40 healthcare AI workbenches in [`../index.html`](../index.html).
+
 *Part of the 1,000 AI Projects Implementation Library.*

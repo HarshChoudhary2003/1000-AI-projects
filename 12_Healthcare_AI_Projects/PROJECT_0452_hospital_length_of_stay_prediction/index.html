@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0452 · Hospital Length-of-Stay Predictor | Healthcare AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f4f7fb; --surface: #ffffff; --surface2: #eef3f9;
+  --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+  --accent: #0284c7; --accent2: #0f766e;
+  --disc-bg: #fef3c7; --disc-text: #92400e; --disc-border: #f59e0b;
+  --btn-text: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.5rem;
+}
+.brand { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-btn {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+}
+.nav-btn:hover { border-color: var(--accent); }
+.hero { padding: 1.5rem 0 1rem; }
+.disclaimer {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem;
+  border-radius: 999px; background: var(--disc-bg); color: var(--disc-text);
+  border: 1px solid var(--disc-border); font-size: 0.76rem; font-weight: 600; margin-bottom: 0.75rem;
+}
+.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero-sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.suite-pill {
+  padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  background: var(--surface2); border: 1px solid var(--accent); color: var(--accent);
+}
+.workspace {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr);
+  gap: 1.15rem; margin: 1rem 0 1.5rem;
+}
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem;
+}
+.panel-title {
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+}
+.control-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.control-label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.val-badge { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, textarea, input[type=text] {
+  width: 100%; padding: 0.58rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-family: inherit; font-size: 0.88rem;
+}
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.55rem 0.95rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-weight: 600; font-size: 0.84rem; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--btn-text); border-color: transparent; }
+.btn:hover { filter: brightness(1.06); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.7rem; }
+.kpi {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem;
+}
+.kpi-lbl { font-size: 0.74rem; color: var(--muted); display: block; }
+.kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.canvas-box {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.65rem; overflow: hidden;
+}
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+.ner-box {
+  padding: 0.9rem; border-radius: 12px; background: var(--surface2);
+  border: 1px solid var(--border); line-height: 1.9; font-size: 0.92rem;
+}
+.ent {
+  display: inline-block; padding: 0.08rem 0.45rem; border-radius: 6px; font-weight: 600; margin: 0 2px;
+}
+.ent small { font-size: 0.66rem; opacity: 0.85; margin-left: 4px; text-transform: uppercase; }
+.ent-PROBLEM { background: rgba(244,63,94,0.22); border: 1px solid #f43f5e; }
+.ent-MEDICATION { background: rgba(16,185,129,0.22); border: 1px solid #10b981; }
+.ent-TEST { background: rgba(56,189,248,0.22); border: 1px solid #38bdf8; }
+.ent-DOSAGE { background: rgba(245,158,11,0.24); border: 1px solid #f59e0b; }
+.chat-log {
+  max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 0.75rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);
+}
+.msg { padding: 0.55rem 0.78rem; border-radius: 10px; font-size: 0.87rem; max-width: 90%; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--btn-text); font-weight: 600; }
+.msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+.footer {
+  border-top: 1px solid var(--border); padding: 1.15rem 0 1.75rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+  font-size: 0.82rem; color: var(--muted);
+}
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100%, 100% - 1.1rem); }
+  .panel { padding: 0.9rem; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PROJECT_0452</span>
+        <span>·</span>
+        <span>Hospital Length-of-Stay Predictor</span>
+      </div>
+      <nav class="nav-links" aria-label="Project Navigation">
+        <a class="nav-btn" href="../index.html">Category 12 Portal</a>
+        <a class="nav-btn" href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a class="nav-btn" href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="disclaimer">Educational / Research Simulation Only — Not Certified for Clinical Diagnosis</div>
+      <div class="hero-row">
+        <div>
+          <h1>Hospital Length-of-Stay Predictor</h1>
+          <p class="hero-sub">Bed-capacity acuity forecasting estimating expected inpatient days with confidence intervals.</p>
+        </div>
+        <span class="suite-pill">Clinical Triage & Risk Calibration</span>
+      </div>
+    </section>
+
+    
+        <section class="workspace">
+          <div class="panel">
+            <div class="panel-title">
+              <span>Biomarker &amp; Clinical Inputs</span>
+              <button class="btn" id="reset-btn" type="button">Reset Baseline</button>
+            </div>
+            
+            <div class="control-group">
+              <div class="control-label">
+                <span>Admission Acuity</span>
+                <span class="val-badge" id="val-0">4.0</span>
+              </div>
+              <input type="range" id="feat-0" min="0" max="6" step="0.1" value="4.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Charlson Index</span>
+                <span class="val-badge" id="val-1">3.0</span>
+              </div>
+              <input type="range" id="feat-1" min="0" max="6" step="0.1" value="3.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Ventilator / O2 Need</span>
+                <span class="val-badge" id="val-2">1.0</span>
+              </div>
+              <input type="range" id="feat-2" min="0" max="6" step="0.1" value="1.0" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Age Factor (norm)</span>
+                <span class="val-badge" id="val-3">2.2</span>
+              </div>
+              <input type="range" id="feat-3" min="0" max="6" step="0.1" value="2.2" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Abnormal Lab Count</span>
+                <span class="val-badge" id="val-4">4.0</span>
+              </div>
+              <input type="range" id="feat-4" min="0" max="6" step="0.1" value="4.0" />
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>Decision Cutoff Threshold</span>
+                <span class="val-badge" id="val-thresh">0.50</span>
+              </div>
+              <input type="range" id="thresh-slider" min="0.05" max="0.95" step="0.01" value="0.50" />
+            </div>
+            <p style="font-size:0.8rem;color:var(--muted);">
+              Weights fitted with scikit-learn LogisticRegression (Hold-out Accuracy:
+              <strong>93.8%</strong>, ROC-AUC: <strong>0.987</strong>).
+            </p>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Extended Length of Stay (>7 Days) Probability</span>
+              <span class="suite-pill" id="risk-tier">MODERATE</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi"><span class="kpi-lbl">Predicted Risk</span><span class="kpi-val" id="kpi-prob">0.0%</span></div>
+              <div class="kpi"><span class="kpi-lbl">Sensitivity (TPR)</span><span class="kpi-val" id="kpi-tpr">0.0%</span></div>
+              <div class="kpi"><span class="kpi-lbl">Specificity (1-FPR)</span><span class="kpi-val" id="kpi-spec">0.0%</span></div>
+              <div class="kpi"><span class="kpi-lbl">Youden J Index</span><span class="kpi-val" id="kpi-youden">0.00</span></div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="roc-canvas" width="640" height="310" aria-label="ROC Curve & Feature Contributions"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Clinical Factor</th><th>Input</th><th>Fitted Weight</th><th>Log-Odds Contrib</th></tr></thead>
+                <tbody id="contrib-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0452 · PROJECT_0452_hospital_length_of_stay_prediction</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const MODEL = {"features": ["Admission Acuity", "Charlson Index", "Ventilator / O2 Need", "Age Factor (norm)", "Abnormal Lab Count"], "defaults": [4.0, 3.0, 1.0, 2.2, 4.0], "target_label": "Extended Length of Stay (>7 Days) Probability", "coef": [2.74535, 2.11874, 3.0614, 1.43721, 2.37629], "intercept": -25.66, "accuracy": 0.9378, "roc_auc": 0.9871, "roc_pts": [{"fpr": 0.0, "tpr": 0.0, "t": 0.99}, {"fpr": 0.0, "tpr": 0.0086, "t": 0.99}, {"fpr": 0.0, "tpr": 0.8103, "t": 0.872}, {"fpr": 0.0092, "tpr": 0.8103, "t": 0.87}, {"fpr": 0.0092, "tpr": 0.8362, "t": 0.857}, {"fpr": 0.0183, "tpr": 0.8362, "t": 0.851}, {"fpr": 0.0183, "tpr": 0.8621, "t": 0.832}, {"fpr": 0.0275, "tpr": 0.8621, "t": 0.827}, {"fpr": 0.0275, "tpr": 0.9138, "t": 0.693}, {"fpr": 0.0367, "tpr": 0.9138, "t": 0.681}, {"fpr": 0.0367, "tpr": 0.931, "t": 0.646}, {"fpr": 0.0459, "tpr": 0.931, "t": 0.595}, {"fpr": 0.0459, "tpr": 0.9397, "t": 0.564}, {"fpr": 0.055, "tpr": 0.9397, "t": 0.559}, {"fpr": 0.055, "tpr": 0.9483, "t": 0.554}, {"fpr": 0.0734, "tpr": 0.9483, "t": 0.528}, {"fpr": 0.0734, "tpr": 0.9655, "t": 0.474}, {"fpr": 0.1101, "tpr": 0.9655, "t": 0.456}, {"fpr": 0.1101, "tpr": 0.9741, "t": 0.448}, {"fpr": 0.1651, "tpr": 0.9741, "t": 0.334}, {"fpr": 0.1651, "tpr": 0.9828, "t": 0.33}, {"fpr": 0.2569, "tpr": 0.9828, "t": 0.169}, {"fpr": 0.2569, "tpr": 0.9914, "t": 0.158}, {"fpr": 0.3945, "tpr": 0.9914, "t": 0.07}, {"fpr": 0.3945, "tpr": 1.0, "t": 0.063}, {"fpr": 1.0, "tpr": 1.0, "t": 0.01}]};
+        const sliders = MODEL.features.map((_, i) => document.getElementById(`feat-${i}`));
+        const threshSlider = document.getElementById("thresh-slider");
+        const canvas = document.getElementById("roc-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function sigmoid(z) { return 1 / (1 + Math.exp(-z)); }
+
+        function update() {
+          const vals = sliders.map((s, i) => {
+            const v = parseFloat(s.value);
+            document.getElementById(`val-${i}`).textContent = v.toFixed(1);
+            return v;
+          });
+          const t = parseFloat(threshSlider.value);
+          document.getElementById("val-thresh").textContent = t.toFixed(2);
+
+          let z = MODEL.intercept;
+          const contribs = vals.map((v, i) => {
+            const c = v * MODEL.coef[i];
+            z += c;
+            return c;
+          });
+          const prob = sigmoid(z);
+          document.getElementById("kpi-prob").textContent = (prob * 100).toFixed(1) + "%";
+
+          const tierEl = document.getElementById("risk-tier");
+          if (prob >= Math.max(t, 0.7)) { tierEl.textContent = "HIGH ALERT"; tierEl.style.borderColor = "#e11d48"; tierEl.style.color = "#e11d48"; }
+          else if (prob >= t) { tierEl.textContent = "ELEVATED"; tierEl.style.borderColor = "#d97706"; tierEl.style.color = "#d97706"; }
+          else { tierEl.textContent = "LOW RISK"; tierEl.style.borderColor = "#0f766e"; tierEl.style.color = "#0f766e"; }
+
+          // Nearest operating point on empirical ROC curve
+          let best = MODEL.roc_pts[0];
+          let minD = 999;
+          for (const pt of MODEL.roc_pts) {
+            const d = Math.abs(pt.t - t);
+            if (d < minD) { minD = d; best = pt; }
+          }
+          const spec = 1 - best.fpr;
+          const youden = best.tpr + spec - 1;
+          document.getElementById("kpi-tpr").textContent = (best.tpr * 100).toFixed(1) + "%";
+          document.getElementById("kpi-spec").textContent = (spec * 100).toFixed(1) + "%";
+          document.getElementById("kpi-youden").textContent = youden.toFixed(2);
+
+          document.getElementById("contrib-body").innerHTML = MODEL.features.map((f, i) => `
+            <tr>
+              <td>${f}</td>
+              <td>${vals[i].toFixed(1)}</td>
+              <td>${MODEL.coef[i].toFixed(3)}</td>
+              <td style="font-weight:600;color:${contribs[i] >= 0 ? '#0284c7' : '#0f766e'}">${contribs[i] >= 0 ? '+' : ''}${contribs[i].toFixed(3)}</td>
+            </tr>`).join("");
+
+          drawROC(best);
+        }
+
+        function drawROC(opPt) {
+          const W = canvas.width, H = canvas.height;
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, W, H);
+          const pad = 42;
+          const pw = W - pad * 2, ph = H - pad * 2;
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(pad, pad, pw, ph);
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(pad, H - pad);
+          ctx.lineTo(W - pad, pad);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = "#0284c7";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          MODEL.roc_pts.forEach((p, idx) => {
+            const x = pad + p.fpr * pw;
+            const y = H - pad - p.tpr * ph;
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+          const ox = pad + opPt.fpr * pw;
+          const oy = H - pad - opPt.tpr * ph;
+          ctx.fillStyle = "#e11d48";
+          ctx.beginPath();
+          ctx.arc(ox, oy, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "600 12px Inter, sans-serif";
+          ctx.fillText(`Empirical ROC Curve (AUC=${MODEL.roc_auc.toFixed(3)})`, pad, 24);
+          ctx.fillText("False Positive Rate (1 - Specificity)", W / 2 - 90, H - 12);
+        }
+
+        sliders.forEach((s) => s.addEventListener("input", update));
+        threshSlider.addEventListener("input", update);
+        document.getElementById("reset-btn").addEventListener("click", () => {
+          sliders.forEach((s, i) => { s.value = MODEL.defaults[i]; });
+          threshSlider.value = 0.50;
+          update();
+        });
+        update();
+  </script>
+</body>
+</html>

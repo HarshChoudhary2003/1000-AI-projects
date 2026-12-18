@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0456 · Genomic Sequence & GC-Motif Lab | Healthcare AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #08091a; --surface: #11132c; --surface2: #1a1d42;
+  --text: #eef2ff; --muted: #a5b4fc; --border: rgba(129,140,248,0.22);
+  --accent: #818cf8; --accent2: #c084fc;
+  --disc-bg: rgba(245,158,11,0.12); --disc-text: #fde68a; --disc-border: rgba(245,158,11,0.4);
+  --btn-text: #0f1029;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.5rem;
+}
+.brand { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-btn {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+}
+.nav-btn:hover { border-color: var(--accent); }
+.hero { padding: 1.5rem 0 1rem; }
+.disclaimer {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem;
+  border-radius: 999px; background: var(--disc-bg); color: var(--disc-text);
+  border: 1px solid var(--disc-border); font-size: 0.76rem; font-weight: 600; margin-bottom: 0.75rem;
+}
+.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero-sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.suite-pill {
+  padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  background: var(--surface2); border: 1px solid var(--accent); color: var(--accent);
+}
+.workspace {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr);
+  gap: 1.15rem; margin: 1rem 0 1.5rem;
+}
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem;
+}
+.panel-title {
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+}
+.control-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.control-label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.val-badge { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, textarea, input[type=text] {
+  width: 100%; padding: 0.58rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-family: inherit; font-size: 0.88rem;
+}
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.55rem 0.95rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-weight: 600; font-size: 0.84rem; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--btn-text); border-color: transparent; }
+.btn:hover { filter: brightness(1.06); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.7rem; }
+.kpi {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem;
+}
+.kpi-lbl { font-size: 0.74rem; color: var(--muted); display: block; }
+.kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.canvas-box {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.65rem; overflow: hidden;
+}
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+.ner-box {
+  padding: 0.9rem; border-radius: 12px; background: var(--surface2);
+  border: 1px solid var(--border); line-height: 1.9; font-size: 0.92rem;
+}
+.ent {
+  display: inline-block; padding: 0.08rem 0.45rem; border-radius: 6px; font-weight: 600; margin: 0 2px;
+}
+.ent small { font-size: 0.66rem; opacity: 0.85; margin-left: 4px; text-transform: uppercase; }
+.ent-PROBLEM { background: rgba(244,63,94,0.22); border: 1px solid #f43f5e; }
+.ent-MEDICATION { background: rgba(16,185,129,0.22); border: 1px solid #10b981; }
+.ent-TEST { background: rgba(56,189,248,0.22); border: 1px solid #38bdf8; }
+.ent-DOSAGE { background: rgba(245,158,11,0.24); border: 1px solid #f59e0b; }
+.chat-log {
+  max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 0.75rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);
+}
+.msg { padding: 0.55rem 0.78rem; border-radius: 10px; font-size: 0.87rem; max-width: 90%; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--btn-text); font-weight: 600; }
+.msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+.footer {
+  border-top: 1px solid var(--border); padding: 1.15rem 0 1.75rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+  font-size: 0.82rem; color: var(--muted);
+}
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100%, 100% - 1.1rem); }
+  .panel { padding: 0.9rem; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PROJECT_0456</span>
+        <span>·</span>
+        <span>Genomic Sequence & GC-Motif Lab</span>
+      </div>
+      <nav class="nav-links" aria-label="Project Navigation">
+        <a class="nav-btn" href="../index.html">Category 12 Portal</a>
+        <a class="nav-btn" href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a class="nav-btn" href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="disclaimer">Educational / Research Simulation Only — Not Certified for Clinical Diagnosis</div>
+      <div class="hero-row">
+        <div>
+          <h1>Genomic Sequence & GC-Motif Lab</h1>
+          <p class="hero-sub">FASTA nucleotide sliding-window GC% content, ORF codon translation, and motif scanner.</p>
+        </div>
+        <span class="suite-pill">Genomics, Proteins & Survival</span>
+      </div>
+    </section>
+
+    
+            <section class="workspace">
+              <div class="panel">
+                <div class="panel-title"><span>Sequence Input Workbench</span></div>
+                <div class="control-group">
+                  <label class="control-label" for="seq-input"><span>Nucleotide / Residue Sequence</span></label>
+                  <textarea id="seq-input" rows="5">ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAGATGGCTAGCGATCGATGCTAGCTAATGA</textarea>
+                </div>
+                <div class="btn-row">
+                  <button class="btn primary" id="sample-brca" type="button">Load BRCA-like Motif</button>
+                  <button class="btn" id="sample-gc" type="button">Load High-GC Island</button>
+                </div>
+                <div class="kpi-grid">
+                  <div class="kpi"><span class="kpi-lbl">Length (bp)</span><span class="kpi-val" id="kpi-len">0</span></div>
+                  <div class="kpi"><span class="kpi-lbl">GC Content %</span><span class="kpi-val" id="kpi-gc">0%</span></div>
+                  <div class="kpi"><span class="kpi-lbl">Melting Tm (°C)</span><span class="kpi-val" id="kpi-tm">0°C</span></div>
+                  <div class="kpi"><span class="kpi-lbl">ORFs (ATG..Stop)</span><span class="kpi-val" id="kpi-orf">0</span></div>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-title"><span>FASTA GC-Content, Tm & ORF Scanner</span><span class="suite-pill">BIOINFORMATICS</span></div>
+                <div class="canvas-box"><canvas id="bio-canvas" width="600" height="240"></canvas></div>
+                <div>
+                  <span class="kpi-lbl" style="margin-bottom:4px;">3'-5' Complementary Strand Preview</span>
+                  <div id="comp-out" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;word-break:break-all;background:var(--surface2);padding:0.75rem;border-radius:10px;border:1px solid var(--border);"></div>
+                </div>
+              </div>
+            </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0456 · PROJECT_0456_genomic_sequence_analysis</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+            const seqEl = document.getElementById("seq-input");
+            const canvas = document.getElementById("bio-canvas");
+            const ctx = canvas.getContext("2d");
+
+            function analyzeSeq() {
+              const raw = seqEl.value.toUpperCase().replace(/[^ATGC]/g, "");
+              const n = raw.length || 1;
+              const counts = { A: 0, T: 0, G: 0, C: 0 };
+              const compMap = { A: "T", T: "A", G: "C", C: "G" };
+              let comp = "";
+              for (const ch of raw) { counts[ch]++; comp += compMap[ch]; }
+              const gc = ((counts.G + counts.C) / n) * 100;
+              const tm = 64.9 + 41 * (counts.G + counts.C - 16.4) / n;
+
+              let orfs = 0;
+              for (let i = 0; i <= raw.length - 6; i++) {
+                if (raw.slice(i, i + 3) === "ATG") {
+                  for (let j = i + 3; j <= raw.length - 3; j += 3) {
+                    const cod = raw.slice(j, j + 3);
+                    if (cod === "TAA" || cod === "TAG" || cod === "TGA") { orfs++; break; }
+                  }
+                }
+              }
+
+              document.getElementById("kpi-len").textContent = raw.length;
+              document.getElementById("kpi-gc").textContent = gc.toFixed(1) + "%";
+              document.getElementById("kpi-tm").textContent = tm.toFixed(1) + "°C";
+              document.getElementById("kpi-orf").textContent = orfs;
+              document.getElementById("comp-out").textContent = comp || "Enter valid A/T/G/C bases.";
+
+              ctx.fillStyle = "#11132c";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              const bars = [["Adenine (A)", counts.A, "#818cf8"], ["Thymine (T)", counts.T, "#c084fc"], ["Guanine (G)", counts.G, "#34d399"], ["Cytosine (C)", counts.C, "#38bdf8"]];
+              const bw = (canvas.width - 60) / 4;
+              const maxV = Math.max(counts.A, counts.T, counts.G, counts.C, 1);
+              bars.forEach(([lbl, val, col], idx) => {
+                const bh = (val / maxV) * (canvas.height - 70);
+                ctx.fillStyle = col;
+                ctx.fillRect(30 + idx * bw + 14, canvas.height - bh - 34, bw - 28, bh);
+                ctx.fillStyle = "#eef2ff";
+                ctx.font = "600 12px Inter, sans-serif";
+                ctx.fillText(lbl, 30 + idx * bw + 14, canvas.height - 14);
+                ctx.fillText(String(val), 30 + idx * bw + 14, canvas.height - bh - 40);
+              });
+            }
+            document.getElementById("sample-brca").addEventListener("click", () => { seqEl.value = "ATGGATTTATCTGCTCTTCGCGTTGAAGAAGTACAAAATGTCATTAATGCTATGCAGAAAATCTTAGAGTGTCCCTGA"; analyzeSeq(); });
+            document.getElementById("sample-gc").addEventListener("click", () => { seqEl.value = "ATGGCGGCGCGCGGCGCGTAGATGGGCCGCCGCGCGCGCTGAAAGGCGCGCGGCGGCGTGA"; analyzeSeq(); });
+            seqEl.addEventListener("input", analyzeSeq);
+            analyzeSeq();
+  </script>
+</body>
+</html>

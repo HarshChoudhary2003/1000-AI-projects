@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category 12 · Healthcare AI Interactive Portal (0441–0480)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../showcase/index.html">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span>1,000 AI Projects</span>
+        <span class="brand-sep">/</span>
+        <strong>Category 12 · Healthcare AI</strong>
+      </a>
+      <nav class="topbar-actions" aria-label="Portal Navigation">
+        <a class="btn-ghost" href="../showcase/index.html">All Categories</a>
+        <a class="btn-ghost" href="README.md">Docs</a>
+        <button id="copy-streamlit-btn" class="btn-primary" type="button">Copy Streamlit Launch</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="disclaimer-pill">
+          <span class="dot"></span>
+          Educational / Research Simulation Only — Not Certified for Clinical Diagnosis
+        </div>
+        <h1>Healthcare AI &amp; Clinical Intelligence Hub</h1>
+        <p class="hero-sub">
+          40 standalone, medically grounded interactive web studios spanning <strong>Clinical Risk Scoring</strong>,
+          <strong>DICOM Radiology Lightboxes</strong>, <strong>Real-Time ICU ECG/EEG Oscilloscopes</strong>,
+          <strong>Genomics &amp; Kaplan-Meier Survival</strong>, <strong>S-I-R Outbreak ODEs</strong>, and
+          <strong>Biomedical Knowledge Graphs</strong>.
+        </p>
+      </div>
+      <div class="hero-stats" aria-label="Module Statistics">
+        <div class="stat-card">
+          <span class="stat-num">40</span>
+          <span class="stat-lbl">Clinical Studios</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">6</span>
+          <span class="stat-lbl">Medical Tracks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num">0441–0480</span>
+          <span class="stat-lbl">Project Span</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter Healthcare Modules">
+      <div class="search-wrap">
+        <label for="search-input" class="sr-only">Search 40 healthcare AI modules</label>
+        <input id="search-input" type="search" placeholder="Search by ID, biomarker, modality, or disease (e.g. ECG, MRI, 0456, sepsis, NER)..." autocomplete="off" />
+      </div>
+      <div id="track-filters" class="filter-pills" role="tablist" aria-label="Clinical Track Filter">
+        <button class="pill active" data-track="all" type="button">All (40)</button>
+        <button class="pill" data-track="clinical_risk" type="button">Clinical Risk (7)</button>
+        <button class="pill" data-track="imaging_dicom" type="button">Radiology DICOM (8)</button>
+        <button class="pill" data-track="biosignal_icu" type="button">ICU Biosignals (9)</button>
+        <button class="pill" data-track="bio_pharma" type="button">Genomics &amp; Pharma (6)</button>
+        <button class="pill" data-track="outbreak_sir" type="button">Epidemiology (2)</button>
+        <button class="pill" data-track="clinical_nlp" type="button">Clinical NLP (8)</button>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <span id="results-count">Showing 40 of 40 studios</span>
+      <span class="mono-hint">CLI: <code>streamlit run app.py</code></span>
+    </div>
+
+    <section id="cards-grid" class="cards-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer container">
+    <p>Category 12 · Healthcare AI Projects (0441–0480) · Part of the 1,000 AI Projects Implementation Library.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

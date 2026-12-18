@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0443 · Medical Image Segmentation (U-Net) | Healthcare AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #080c14; --surface: #101725; --surface2: #172236;
+  --text: #f1f5f9; --muted: #94a3b8; --border: rgba(148,163,184,0.18);
+  --accent: #22d3ee; --accent2: #38bdf8;
+  --disc-bg: rgba(245,158,11,0.12); --disc-text: #fcd34d; --disc-border: rgba(245,158,11,0.4);
+  --btn-text: #04121f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.5rem;
+}
+.brand { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; }
+.brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav-btn {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+}
+.nav-btn:hover { border-color: var(--accent); }
+.hero { padding: 1.5rem 0 1rem; }
+.disclaimer {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem;
+  border-radius: 999px; background: var(--disc-bg); color: var(--disc-text);
+  border: 1px solid var(--disc-border); font-size: 0.76rem; font-weight: 600; margin-bottom: 0.75rem;
+}
+.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero-sub { color: var(--muted); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.suite-pill {
+  padding: 0.38rem 0.8rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+  background: var(--surface2); border: 1px solid var(--accent); color: var(--accent);
+}
+.workspace {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr);
+  gap: 1.15rem; margin: 1rem 0 1.5rem;
+}
+.panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem;
+}
+.panel-title {
+  font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+}
+.control-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.control-label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.val-badge { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select, textarea, input[type=text] {
+  width: 100%; padding: 0.58rem 0.75rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-family: inherit; font-size: 0.88rem;
+}
+.btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.55rem 0.95rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); font-weight: 600; font-size: 0.84rem; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--btn-text); border-color: transparent; }
+.btn:hover { filter: brightness(1.06); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.7rem; }
+.kpi {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 0.75rem;
+}
+.kpi-lbl { font-size: 0.74rem; color: var(--muted); display: block; }
+.kpi-val { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.canvas-box {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0.65rem; overflow: hidden;
+}
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+.ner-box {
+  padding: 0.9rem; border-radius: 12px; background: var(--surface2);
+  border: 1px solid var(--border); line-height: 1.9; font-size: 0.92rem;
+}
+.ent {
+  display: inline-block; padding: 0.08rem 0.45rem; border-radius: 6px; font-weight: 600; margin: 0 2px;
+}
+.ent small { font-size: 0.66rem; opacity: 0.85; margin-left: 4px; text-transform: uppercase; }
+.ent-PROBLEM { background: rgba(244,63,94,0.22); border: 1px solid #f43f5e; }
+.ent-MEDICATION { background: rgba(16,185,129,0.22); border: 1px solid #10b981; }
+.ent-TEST { background: rgba(56,189,248,0.22); border: 1px solid #38bdf8; }
+.ent-DOSAGE { background: rgba(245,158,11,0.24); border: 1px solid #f59e0b; }
+.chat-log {
+  max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem;
+  padding: 0.75rem; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);
+}
+.msg { padding: 0.55rem 0.78rem; border-radius: 10px; font-size: 0.87rem; max-width: 90%; }
+.msg.user { align-self: flex-end; background: var(--accent); color: var(--btn-text); font-weight: 600; }
+.msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+.footer {
+  border-top: 1px solid var(--border); padding: 1.15rem 0 1.75rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem;
+  font-size: 0.82rem; color: var(--muted);
+}
+@media (max-width: 960px) {
+  .workspace { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100%, 100% - 1.1rem); }
+  .panel { padding: 0.9rem; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>PROJECT_0443</span>
+        <span>·</span>
+        <span>Medical Image Segmentation (U-Net)</span>
+      </div>
+      <nav class="nav-links" aria-label="Project Navigation">
+        <a class="nav-btn" href="../index.html">Category 12 Portal</a>
+        <a class="nav-btn" href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a class="nav-btn" href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="disclaimer">Educational / Research Simulation Only — Not Certified for Clinical Diagnosis</div>
+      <div class="hero-row">
+        <div>
+          <h1>Medical Image Segmentation (U-Net)</h1>
+          <p class="hero-sub">Interactive Dice/IoU lesion mask segmentation overlay across anatomical slices.</p>
+        </div>
+        <span class="suite-pill">Radiology & Medical Imaging</span>
+      </div>
+    </section>
+
+    
+        <section class="workspace">
+          <div class="panel">
+            <div class="panel-title"><span>DICOM Windowing &amp; Overlay Controls</span></div>
+            <div class="control-group">
+              <div class="control-label"><span>Scan Modality</span><span class="val-badge">CT</span></div>
+              <select id="modality-sel">
+                <option value="xray" >Thoracic PA Radiograph</option>
+                <option value="ct" selected>CT Parenchyma Slice</option>
+                <option value="mri" >T2-FLAIR Brain MRI</option>
+                <option value="dermoscopy" >Dermoscopy ABCD Lesion</option>
+                <option value="fundus" >Retinal Fundus Photograph</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Window Level (Brightness)</span><span class="val-badge" id="lbl-wl">0</span></div>
+              <input type="range" id="wl-slider" min="-60" max="60" step="1" value="0" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Window Width (Contrast)</span><span class="val-badge" id="lbl-ww">1.10</span></div>
+              <input type="range" id="ww-slider" min="0.5" max="2.0" step="0.05" value="1.10" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Grad-CAM Activation Overlay</span><span class="val-badge" id="lbl-cam">55%</span></div>
+              <input type="range" id="cam-slider" min="0" max="100" step="5" value="55" />
+            </div>
+            <div class="control-group">
+              <div class="control-label"><span>Segmentation Mask Cutoff</span><span class="val-badge" id="lbl-seg">0.62</span></div>
+              <input type="range" id="seg-slider" min="0.2" max="0.95" step="0.02" value="0.62" />
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi"><span class="kpi-lbl">Lesion Area</span><span class="kpi-val" id="kpi-area">0.0%</span></div>
+              <div class="kpi"><span class="kpi-lbl">Peak Activation</span><span class="kpi-val" id="kpi-peak">0.94</span></div>
+              <div class="kpi"><span class="kpi-lbl">Dice Proxy</span><span class="kpi-val" id="kpi-dice">0.89</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">
+              <span>Lesion Contour Segmentation</span>
+              <span class="suite-pill">DICOM LIGHTBOX</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="dicom-canvas" width="560" height="360"></canvas>
+            </div>
+            <div class="canvas-box">
+              <canvas id="hist-canvas" width="560" height="110"></canvas>
+            </div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0443 · PROJECT_0443_medical_image_segmentation</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const modSel = document.getElementById("modality-sel");
+        const wl = document.getElementById("wl-slider");
+        const ww = document.getElementById("ww-slider");
+        const cam = document.getElementById("cam-slider");
+        const seg = document.getElementById("seg-slider");
+        const canvas = document.getElementById("dicom-canvas");
+        const ctx = canvas.getContext("2d");
+        const hCanvas = document.getElementById("hist-canvas");
+        const hCtx = hCanvas.getContext("2d");
+
+        function renderDICOM() {
+          const mode = modSel.value;
+          const level = parseFloat(wl.value);
+          const contrast = parseFloat(ww.value);
+          const camAlpha = parseFloat(cam.value) / 100;
+          const segCut = parseFloat(seg.value);
+
+          document.getElementById("lbl-wl").textContent = level.toFixed(0);
+          document.getElementById("lbl-ww").textContent = contrast.toFixed(2);
+          document.getElementById("lbl-cam").textContent = Math.round(camAlpha * 100) + "%";
+          document.getElementById("lbl-seg").textContent = segCut.toFixed(2);
+
+          const W = canvas.width, H = canvas.height;
+          const img = ctx.createImageData(W, H);
+          const data = img.data;
+          const bins = new Array(32).fill(0);
+          let segCount = 0;
+
+          const lx = mode === "xray" ? 0.66 : mode === "mri" ? 0.36 : 0.56;
+          const ly = mode === "xray" ? 0.44 : mode === "mri" ? 0.42 : 0.52;
+          const rad = mode === "dermoscopy" ? 0.22 : 0.13;
+
+          for (let y = 0; y < H; y++) {
+            const ny = y / H;
+            for (let x = 0; x < W; x++) {
+              const nx = x / W;
+              const dx = nx - 0.5, dy = ny - 0.5;
+              const rCenter = Math.hypot(dx, dy);
+
+              let base = 0.08;
+              if (mode === "xray") {
+                const lungL = Math.hypot((nx - 0.34) * 1.4, (ny - 0.48) * 1.1);
+                const lungR = Math.hypot((nx - 0.66) * 1.4, (ny - 0.48) * 1.1);
+                const spine = Math.exp(-Math.pow((nx - 0.5) / 0.045, 2));
+                const ribs = 0.12 * Math.sin(ny * 42) * Math.exp(-Math.pow(rCenter / 0.42, 2));
+                base = 0.28 * Math.exp(-Math.pow(rCenter / 0.55, 2)) + 0.38 * spine + ribs;
+                if (lungL < 0.24) base -= 0.18 * (1 - lungL / 0.24);
+                if (lungR < 0.24) base -= 0.16 * (1 - lungR / 0.24);
+              } else if (mode === "mri" || mode === "ct") {
+                const skull = Math.exp(-Math.pow((rCenter - 0.34) / 0.025, 2));
+                const brain = rCenter < 0.34 ? 0.42 + 0.12 * Math.sin(nx * 24) * Math.cos(ny * 24) : 0.05;
+                base = brain + 0.5 * skull;
+              } else if (mode === "dermoscopy") {
+                const skin = 0.62 - 0.12 * rCenter;
+                const nevus = Math.exp(-Math.pow(Math.hypot(nx - lx, ny - ly) / rad, 2));
+                base = skin - 0.42 * nevus;
+              } else {
+                const optic = Math.exp(-Math.pow(Math.hypot(nx - 0.3, ny - 0.5) / 0.08, 2));
+                base = rCenter < 0.45 ? 0.36 + 0.55 * optic : 0.04;
+              }
+
+              // Pathology / ROI Gaussian activation
+              const distL = Math.hypot(nx - lx, ny - ly);
+              const act = Math.exp(-Math.pow(distL / rad, 2));
+              if (mode === "xray" || mode === "mri" || mode === "ct") base += 0.38 * act;
+
+              let raw = ((base * 255) - 128) * contrast + 128 + level;
+              raw = Math.max(0, Math.min(255, raw));
+              const bin = Math.min(31, Math.floor((raw / 255) * 32));
+              bins[bin]++;
+
+              let r = raw, g = raw, b = raw;
+              if (mode === "dermoscopy") { r = raw * 1.1; g = raw * 0.88; b = raw * 0.78; }
+              if (mode === "fundus") { r = raw * 1.25; g = raw * 0.52; b = raw * 0.32; }
+
+              if (camAlpha > 0 && act > 0.22) {
+                const a = camAlpha * Math.min(1, (act - 0.22) * 1.4);
+                r = r * (1 - a) + 255 * a;
+                g = g * (1 - a) + (act > 0.65 ? 60 : 210) * a;
+                b = b * (1 - a) + 34 * a;
+              }
+              if (act >= segCut) {
+                segCount++;
+                if (act < segCut + 0.06) { r = 34; g = 211; b = 238; }
+              }
+
+              const idx = (y * W + x) * 4;
+              data[idx] = Math.min(255, r);
+              data[idx + 1] = Math.min(255, g);
+              data[idx + 2] = Math.min(255, b);
+              data[idx + 3] = 255;
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+
+          const areaPct = (segCount / (W * H)) * 100;
+          const peak = Math.min(0.99, 0.78 + 0.18 * (1 - segCut));
+          const dice = Math.max(0.55, 0.94 - Math.abs(segCut - 0.58) * 0.8);
+          document.getElementById("kpi-area").textContent = areaPct.toFixed(1) + "%";
+          document.getElementById("kpi-peak").textContent = peak.toFixed(2);
+          document.getElementById("kpi-dice").textContent = dice.toFixed(2);
+
+          // Draw intensity histogram
+          hCtx.fillStyle = "#101725";
+          hCtx.fillRect(0, 0, hCanvas.width, hCanvas.height);
+          const maxB = Math.max(...bins, 1);
+          const bw = hCanvas.width / 32;
+          bins.forEach((c, i) => {
+            const bh = (c / maxB) * (hCanvas.height - 22);
+            hCtx.fillStyle = "#22d3ee";
+            hCtx.fillRect(i * bw + 2, hCanvas.height - bh - 6, bw - 4, bh);
+          });
+          hCtx.fillStyle = "#94a3b8";
+          hCtx.font = "600 11px Inter, sans-serif";
+          hCtx.fillText("Pixel Intensity Distribution (Windowed DICOM Histogram)", 10, 15);
+        }
+
+        [modSel, wl, ww, cam, seg].forEach((el) => el.addEventListener("input", renderDICOM));
+        renderDICOM();
+  </script>
+</body>
+</html>
