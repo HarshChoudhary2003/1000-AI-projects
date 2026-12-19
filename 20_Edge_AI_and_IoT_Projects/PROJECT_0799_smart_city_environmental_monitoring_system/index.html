@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0799 · Smart City Environmental Monitoring System | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #060f09; --s1: #0c1b11; --s2: #13291b; --tx: #f0fdf4;
+  --mu: #86efac; --bd: rgba(34,197,94,0.25); --ac: #22c55e; --bt: #052e16;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0799</span><span>·</span><span>Smart City Environmental Monitoring System</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Smart City Environmental Monitoring System</h1>
+        <p>Distributed PM2.5 / NO2 / dB urban microclimate & traffic dispatch optimizer</p>
+      </div>
+      <span class="badge">Energy & Battery Control</span>
+    </section>
+    
+        <section class="grid">
+          <div class="panel">
+            <div class="ptitle"><span>MPC &amp; Battery Constraints</span></div>
+            <div class="ctrl">
+              <div class="clbl"><span>AI Inference Duty Cycle</span><span class="vtag" id="lbl-dc">55%</span></div>
+              <input type="range" id="dc-sl" min="15" max="100" step="5" value="55" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Peak Tariff Multiplier</span><span class="vtag" id="lbl-tf">2.4x</span></div>
+              <input type="range" id="tf-sl" min="1.2" max="4.0" step="0.1" value="2.4" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Edge Battery Capacity (Wh)</span><span class="vtag" id="lbl-bat">48 Wh</span></div>
+              <input type="range" id="bat-sl" min="12" max="240" step="6" value="48" />
+            </div>
+            <div class="kpis">
+              <div class="kpi"><span class="klbl">Energy Saved</span><span class="kval" id="k-sav">0%</span></div>
+              <div class="kpi"><span class="klbl">Battery Runtime</span><span class="kval" id="k-run">0 hrs</span></div>
+              <div class="kpi"><span class="klbl">Peak Load Cut</span><span class="kval" id="k-cut">0 kW</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ptitle"><span>24-Hour MPC Dispatch Curve</span><span class="badge">SMART ENERGY MPC</span></div>
+            <div class="cbox"><canvas id="mp-c" width="640" height="300"></canvas></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0799 · PROJECT_0799_smart_city_environmental_monitoring_system</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const dcEl = document.getElementById("dc-sl"), tfEl = document.getElementById("tf-sl"), batEl = document.getElementById("bat-sl");
+        const canvas = document.getElementById("mp-c"), ctx = canvas.getContext("2d");
+
+        function updateMPC() {
+          const dc = parseFloat(dcEl.value) / 100, tf = parseFloat(tfEl.value), bat = parseFloat(batEl.value);
+          document.getElementById("lbl-dc").textContent = Math.round(dc * 100) + "%";
+          document.getElementById("lbl-tf").textContent = tf.toFixed(1) + "x";
+          document.getElementById("lbl-bat").textContent = bat + " Wh";
+
+          const base = [], opt = [];
+          let bSum = 0, oSum = 0;
+          for (let h = 0; h < 24; h++) {
+            const b = 1.4 + 1.5 * Math.pow(Math.sin(((h - 8) * Math.PI) / 14), 2);
+            const o = b * (0.58 + 0.42 * dc);
+            base.push(b); opt.push(o); bSum += b; oSum += o;
+          }
+          const sav = ((bSum - oSum) / bSum) * 100;
+          const avgW = 1.2 + 3.8 * dc;
+          document.getElementById("k-sav").textContent = sav.toFixed(1) + "%";
+          document.getElementById("k-run").textContent = (bat / avgW).toFixed(1) + " hrs";
+          document.getElementById("k-cut").textContent = (Math.max(...base) - Math.max(...opt)).toFixed(2) + " kW";
+
+          const W = canvas.width, H = canvas.height, pad = 40;
+          ctx.fillStyle = "#0c1b11"; ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = "rgba(134,239,172,0.18)"; ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+          function plot(arr, col, dash) {
+            ctx.strokeStyle = col; ctx.lineWidth = 3;
+            ctx.setLineDash(dash ? [6, 5] : []);
+            ctx.beginPath();
+            arr.forEach((v, i) => {
+              const x = pad + (i / 23) * (W - pad * 2), y = H - pad - (v / 3.4) * (H - pad * 2);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke(); ctx.setLineDash([]);
+          }
+          plot(base, "#94a3b8", true);
+          plot(opt, "#22c55e", false);
+          ctx.font = "600 12px Inter, sans-serif";
+          ctx.fillStyle = "#94a3b8"; ctx.fillText("Baseline Demand (kW)", pad + 10, 24);
+          ctx.fillStyle = "#22c55e"; ctx.fillText("AI-Scheduled MPC Load (kW)", pad + 175, 24);
+        }
+        [dcEl, tfEl, batEl].forEach((e) => e.addEventListener("input", updateMPC));
+        updateMPC();
+  </script>
+</body>
+</html>

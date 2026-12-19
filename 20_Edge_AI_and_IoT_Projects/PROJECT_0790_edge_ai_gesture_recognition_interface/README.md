@@ -86,4 +86,14 @@ python main.py
 - Add monitoring for drift, missing inputs, latency, and degraded model quality.
 
 ---
+
+## 🌐 Interactive Edge AI & IoT Studio
+
+- **Responsive Web Studio:** Open [`index.html`](index.html) directly in any browser (desktop or mobile).
+- **Interactive Streamlit Lab:**
+  ```bash
+  streamlit run app.py
+  ```
+- **Category Portal:** Browse all 40 Edge AI & IoT labs in [`../index.html`](../index.html).
+
 *Part of the 1,000 AI Projects Implementation Library.*

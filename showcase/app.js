@@ -213,6 +213,13 @@ function renderCategoryStudios() {
       folder: '12_Healthcare_AI_Projects'
     },
     {
+      badge: 'CAT 20 · 40 EDGE & IOT STUDIOS',
+      color: '#F59E0B',
+      title: 'Edge AI & IoT Command Portal',
+      desc: 'TinyML INT8 SRAM sizing, NMS camera ROIs, bearing vibration FFT, MFCC wake-word DSP & FedAvg ops (0761–0800).',
+      folder: '20_Edge_AI_and_IoT_Projects'
+    },
+    {
       badge: 'CAT 25 · 40 STUDIOS',
       color: '#10B981',
       title: 'Meta & Hybrid AI Operating System',
@@ -857,7 +864,7 @@ function attachEventListeners() {
         if (DOM.onlyInteractiveToggle) DOM.onlyInteractiveToggle.checked = false;
         if (DOM.categorySelect) DOM.categorySelect.value = 'all';
       } else {
-        const catMap = { cat02: '2', cat03: '3', nlp: '5', vision: '6', rl: '7', cat12: '12', cat25: '25' };
+        const catMap = { cat02: '2', cat03: '3', nlp: '5', vision: '6', rl: '7', cat12: '12', cat20: '20', cat25: '25' };
         const catId = catMap[key] || 'all';
         STATE.selectedCategory = catId;
         STATE.onlyInteractive = false;

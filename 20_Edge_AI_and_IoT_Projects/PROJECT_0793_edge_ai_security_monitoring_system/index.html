@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0793 · Edge AI Security Monitoring System | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #070916; --s1: #10142b; --s2: #181f40; --tx: #eef2ff;
+  --mu: #a5b4fc; --bd: rgba(99,102,241,0.25); --ac: #6366f1; --bt: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0793</span><span>·</span><span>Edge AI Security Monitoring System</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Edge AI Security Monitoring System</h1>
+        <p>Lightweight MQTT packet anomaly & intrusion detection at the IoT gateway</p>
+      </div>
+      <span class="badge">Federated Learning & Ops</span>
+    </section>
+    
+    <section class="grid">
+      <div class="panel">
+        <div class="ptitle"><span>FedAvg &amp; Security Controls</span><button class="btn" id="rogue-btn" type="button">Inject Rogue Node</button></div>
+        <div class="ctrl">
+          <div class="clbl"><span>Connected Edge Clients (K)</span><span class="vtag" id="lbl-cl">16</span></div>
+          <input type="range" id="cl-sl" min="4" max="32" step="2" value="16" />
+        </div>
+        <div class="ctrl">
+          <div class="clbl"><span>DP Gaussian Sigma (Privacy)</span><span class="vtag" id="lbl-dp">0.35</span></div>
+          <input type="range" id="dp-sl" min="0" max="1.5" step="0.05" value="0.35" />
+        </div>
+        <div class="ctrl">
+          <div class="clbl"><span>Communication Rounds (R)</span><span class="vtag" id="lbl-rd">25</span></div>
+          <input type="range" id="rd-sl" min="10" max="60" step="5" value="25" />
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span class="klbl">Global Accuracy</span><span class="kval" id="k-gacc">89%</span></div>
+          <div class="kpi"><span class="klbl">Privacy (eps)</span><span class="kval" id="k-eps">24.3</span></div>
+          <div class="kpi"><span class="klbl">Fleet Security</span><span class="kval" id="k-sec">VERIFIED</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span>Edge Twin Mesh &amp; Convergence</span><span class="badge">FEDAVG + DP + IDS</span></div>
+        <div class="cbox"><canvas id="fed-c" width="640" height="310"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0793 · PROJECT_0793_edge_ai_security_monitoring_system</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+    const clEl = document.getElementById("cl-sl"), dpEl = document.getElementById("dp-sl"), rdEl = document.getElementById("rd-sl");
+    const canvas = document.getElementById("fed-c"), ctx = canvas.getContext("2d");
+    let rogue = false;
+
+    function updateFed() {
+      const K = parseInt(clEl.value, 10), sigma = parseFloat(dpEl.value), R = parseInt(rdEl.value, 10);
+      document.getElementById("lbl-cl").textContent = K;
+      document.getElementById("lbl-dp").textContent = sigma.toFixed(2);
+      document.getElementById("lbl-rd").textContent = R;
+
+      const pts = [];
+      for (let r = 1; r <= R; r++) {
+        let a = 0.54 + 0.39 * (1 - Math.exp(-r / (12 - Math.min(8, K * 0.16)))) - 0.06 * sigma;
+        if (rogue) a -= 0.14;
+        pts.push(Math.max(0.35, Math.min(0.96, a)));
+      }
+      const eps = sigma > 0 ? (8.5 / Math.max(0.15, sigma)).toFixed(1) : "Inf";
+      document.getElementById("k-gacc").textContent = (pts[pts.length - 1] * 100).toFixed(1) + "%";
+      document.getElementById("k-eps").textContent = eps;
+      const sc = document.getElementById("k-sec");
+      sc.textContent = rogue ? "ALERT: QUARANTINE" : "VERIFIED";
+      sc.style.color = rogue ? "#f43f5e" : "#34d399";
+
+      const W = canvas.width, H = canvas.height, pad = 42;
+      ctx.fillStyle = "#10142b"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(165,180,252,0.18)"; ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+      ctx.strokeStyle = rogue ? "#f43f5e" : "#818cf8"; ctx.lineWidth = 3; ctx.beginPath();
+      pts.forEach((v, i) => {
+        const x = pad + (i / (pts.length - 1)) * (W - pad * 2);
+        const y = H - pad - ((v - 0.3) / 0.7) * (H - pad * 2);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // Draw mini fleet ring indicator on right corner
+      const cx = W - 110, cy = 110, rad = 48;
+      ctx.fillStyle = "#6366f1"; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i < Math.min(K, 12); i++) {
+        const ang = (i / Math.min(K, 12)) * Math.PI * 2;
+        const nx = cx + Math.cos(ang) * rad, ny = cy + Math.sin(ang) * rad;
+        ctx.strokeStyle = "rgba(165,180,252,0.3)";
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(nx, ny); ctx.stroke();
+        ctx.fillStyle = (rogue && i === 0) ? "#f43f5e" : "#34d399";
+        ctx.beginPath(); ctx.arc(nx, ny, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#eef2ff"; ctx.font = "600 12px Inter, sans-serif";
+      ctx.fillText(`FedAvg Convergence Curve (R=${R}, K=${K} nodes)`, pad, 24);
+    }
+    document.getElementById("rogue-btn").addEventListener("click", (e) => {
+      rogue = !rogue; e.target.textContent = rogue ? "Quarantine Rogue Node" : "Inject Rogue Node";
+      updateFed();
+    });
+    [clEl, dpEl, rdEl].forEach((e) => e.addEventListener("input", updateFed));
+    updateFed();
+  </script>
+</body>
+</html>

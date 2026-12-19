@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0788 · Drone Edge Vision Inspection System | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #060c14; --s1: #0d1826; --s2: #15253a; --tx: #ecfeff;
+  --mu: #94a3b8; --bd: rgba(6,182,212,0.24); --ac: #06b6d4; --bt: #04121f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0788</span><span>·</span><span>Drone Edge Vision Inspection System</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Drone Edge Vision Inspection System</h1>
+        <p>Onboard UAV structural crack localization with thermal hotspot overlay</p>
+      </div>
+      <span class="badge">Edge Vision & Camera</span>
+    </section>
+    
+        <section class="grid">
+          <div class="panel">
+            <div class="ptitle"><span>Inference &amp; NMS Controls</span><button class="btn pri" id="pause-cam" type="button">Pause Feed</button></div>
+            <div class="ctrl">
+              <div class="clbl"><span>Confidence Threshold</span><span class="vtag" id="lbl-conf">0.45</span></div>
+              <input type="range" id="conf-sl" min="0.20" max="0.90" step="0.05" value="0.45" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>NMS IoU Overlap Cutoff</span><span class="vtag" id="lbl-iou">0.50</span></div>
+              <input type="range" id="iou-sl" min="0.15" max="0.85" step="0.05" value="0.50" />
+            </div>
+            <div class="ctrl">
+              <label class="clbl" for="cam-mode"><span>Overlay Shader Mode</span></label>
+              <select id="cam-mode">
+                <option value="rgb">Edge Optical RGB</option>
+                <option value="thermal">IR Thermal / High Contrast</option>
+              </select>
+            </div>
+            <div class="twrap">
+              <table>
+                <thead><tr><th>ROI Label</th><th>Score</th><th>IoU</th><th>State</th></tr></thead>
+                <tbody id="det-rows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ptitle"><span>UAV Structural Crack & Thermal Overlay</span><span class="badge" id="fps-badge">68.5 FPS</span></div>
+            <div class="cbox"><canvas id="cam-canvas" width="620" height="350"></canvas></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0788 · PROJECT_0788_drone_edge_vision_inspection_system</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const V_MODE = "drone";
+        const confEl = document.getElementById("conf-sl"), iouEl = document.getElementById("iou-sl"), modeEl = document.getElementById("cam-mode");
+        const canvas = document.getElementById("cam-canvas"), ctx = canvas.getContext("2d");
+        let runCam = true, tick = 0;
+
+        function iou(a, b) {
+          const x1 = Math.max(a.x, b.x), y1 = Math.max(a.y, b.y);
+          const x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
+          const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
+          return inter / (a.w * a.h + b.w * b.h - inter + 1e-5);
+        }
+
+        function drawCam() {
+          const conf = parseFloat(confEl.value), iouCut = parseFloat(iouEl.value), ir = modeEl.value === "thermal";
+          document.getElementById("lbl-conf").textContent = conf.toFixed(2);
+          document.getElementById("lbl-iou").textContent = iouCut.toFixed(2);
+          const W = canvas.width, H = canvas.height;
+          ctx.fillStyle = ir ? "#12091d" : "#0b1420";
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = ir ? "rgba(244,63,94,0.16)" : "rgba(6,182,212,0.14)";
+          for (let g = 0; g < W; g += 40) { ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, H); ctx.stroke(); }
+
+          const dx = Math.sin(tick * 0.03) * 35;
+          const raw = [
+            { lbl: V_MODE.toUpperCase() + " #1", x: 110 + dx, y: 95, w: 135, h: 105, s: 0.93 },
+            { lbl: "DUP_ANCHOR", x: 132 + dx, y: 112, w: 130, h: 100, s: 0.62 },
+            { lbl: V_MODE.toUpperCase() + " #2", x: 370 - dx * 0.6, y: 135, w: 145, h: 110, s: 0.86 },
+            { lbl: "LOW_CONF_ROI", x: 265, y: 50, w: 80, h: 65, s: 0.37 }
+          ];
+          const kept = [];
+          const rows = [];
+          raw.sort((a, b) => b.s - a.s).forEach((b) => {
+            let maxIou = 0;
+            for (const k of kept) maxIou = Math.max(maxIou, iou(b, k));
+            const pass = b.s >= conf && maxIou <= iouCut;
+            if (pass) kept.push(b);
+            rows.push(`<tr><td>${b.lbl}</td><td>${(b.s*100).toFixed(0)}%</td><td>${maxIou.toFixed(2)}</td><td style="font-weight:700;color:${pass?'#34d399':'#f43f5e'}">${pass?'KEPT':'SUPPRESSED'}</td></tr>`);
+            if (pass) {
+              ctx.strokeStyle = ir ? "#f43f5e" : "#22d3ee"; ctx.lineWidth = 3;
+              ctx.strokeRect(b.x, b.y, b.w, b.h);
+              ctx.fillStyle = ir ? "#f43f5e" : "#22d3ee";
+              ctx.fillRect(b.x, b.y - 20, b.w, 20);
+              ctx.fillStyle = "#04121f"; ctx.font = "700 11px Inter, sans-serif";
+              ctx.fillText(`${b.lbl} (${(b.s*100).toFixed(0)}%)`, b.x + 6, b.y - 6);
+            }
+          });
+          document.getElementById("det-rows").innerHTML = rows.join("");
+          if (runCam) { tick++; requestAnimationFrame(drawCam); }
+        }
+        document.getElementById("pause-cam").addEventListener("click", (e) => {
+          runCam = !runCam; e.target.textContent = runCam ? "Pause Feed" : "Resume Feed";
+          if (runCam) requestAnimationFrame(drawCam);
+        });
+        [confEl, iouEl, modeEl].forEach((el) => el.addEventListener("input", () => { if (!runCam) drawCam(); }));
+        drawCam();
+  </script>
+</body>
+</html>

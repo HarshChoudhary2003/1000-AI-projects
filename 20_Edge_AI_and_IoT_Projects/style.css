@@ -1,0 +1,97 @@
+:root {
+  --bg: #070b10;
+  --surface: #0e1621;
+  --surface2: #152131;
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.pcb-grid {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.container { position: relative; z-index: 1; width: min(1240px, 100% - 2rem); margin-inline: auto; }
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: rgba(7, 11, 16, 0.88);
+  backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 62px; flex-wrap: wrap; padding-block: 0.45rem;
+}
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--text); text-decoration: none; font-size: 0.94rem; }
+.led-dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22); }
+.sep { color: var(--muted); }
+.topbar-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+.btn-ghost, .btn-primary {
+  padding: 0.48rem 0.88rem; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+}
+.btn-ghost { background: var(--surface); color: var(--text); }
+.btn-ghost:hover { border-color: var(--accent); }
+.btn-primary { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #111827; border-color: transparent; }
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.4rem; align-items: center; padding: 2rem 0 1.4rem;
+}
+.chip-tag {
+  display: inline-block; padding: 0.3rem 0.72rem; border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.38);
+  color: #6ee7b7; font-size: 0.74rem; font-weight: 700; margin-bottom: 0.75rem;
+}
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.7rem, 3.1vw, 2.6rem); line-height: 1.15; margin-bottom: 0.65rem; }
+.hero-sub { color: var(--muted); font-size: 0.96rem; max-width: 68ch; }
+.stats-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0.95rem 0.75rem; text-align: center; }
+.stat-num { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 700; color: var(--accent); }
+.stat-lbl { font-size: 0.74rem; color: var(--muted); }
+.controls { display: flex; flex-direction: column; gap: 0.85rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.controls input {
+  width: 100%; padding: 0.74rem 1rem; border-radius: 10px; background: var(--bg);
+  border: 1px solid var(--border); color: var(--text); font-size: 0.92rem; outline: none;
+}
+.controls input:focus { border-color: var(--accent); }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pill {
+  padding: 0.42rem 0.8rem; border-radius: 999px; background: var(--surface2); color: var(--muted);
+  border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.pill.active { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: var(--accent); }
+.results-meta { display: flex; justify-content: space-between; align-items: center; margin: 1rem 0; font-size: 0.85rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem; }
+.results-meta code { background: var(--surface); padding: 0.2rem 0.5rem; border-radius: 6px; color: #34d399; font-family: 'JetBrains Mono', monospace; }
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; padding-bottom: 2.5rem; }
+.card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--tc, var(--accent));
+  border-radius: 16px; padding: 1.1rem; transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--tc, var(--accent)); }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+.card-id { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--tc, var(--accent)); }
+.badge { font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.55rem; border-radius: 999px; background: var(--surface2); }
+.card h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.04rem; line-height: 1.3; margin-top: 0.4rem; }
+.card p { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+.card-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn-launch {
+  flex: 1; text-align: center; padding: 0.5rem 0.75rem; border-radius: 10px;
+  font-size: 0.82rem; font-weight: 700; text-decoration: none; background: var(--tc, var(--accent)); color: #0b111a;
+}
+.btn-doc {
+  padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+}
+.footer { border-top: 1px solid var(--border); padding: 1.3rem 0 1.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; color: var(--muted); font-size: 0.83rem; }
+.toast {
+  position: fixed; bottom: 1.2rem; right: 1.2rem; background: var(--surface2); color: var(--text);
+  border: 1px solid var(--accent); padding: 0.68rem 1rem; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 960px) { .hero { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .stats-row, .cards-grid { grid-template-columns: 1fr; } }

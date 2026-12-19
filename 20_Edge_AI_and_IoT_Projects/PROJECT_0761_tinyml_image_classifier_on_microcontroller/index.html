@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0761 · TinyML Image Classifier on Microcontroller | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0b0d12; --s1: #131722; --s2: #1b2232; --tx: #f8fafc;
+  --mu: #cbd5e1; --bd: rgba(245,158,11,0.22); --ac: #f59e0b; --bt: #111827;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0761</span><span>·</span><span>TinyML Image Classifier on Microcontroller</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>TinyML Image Classifier on Microcontroller</h1>
+        <p>Ultra-compact SRAM-bounded INT8 image classification for Cortex-M microcontrollers</p>
+      </div>
+      <span class="badge">TinyML & Quantization</span>
+    </section>
+    
+        <section class="grid">
+          <div class="panel">
+            <div class="ptitle"><span>Hardware &amp; Compression Config</span></div>
+            <div class="ctrl">
+              <label class="clbl" for="hw-sel"><span>Target Silicon</span></label>
+              <select id="hw-sel">
+                <option value="256">ARM Cortex-M4 (256 KB SRAM)</option>
+                <option value="512">ESP32-S3 Vector (512 KB SRAM)</option>
+                <option value="4096">Raspberry Pi 4 (Cortex-A72)</option>
+                <option value="8192">Jetson Orin Nano (NPU)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <label class="clbl" for="bit-sel"><span>Quantization Precision</span></label>
+              <select id="bit-sel">
+                <option value="32">FP32 (Full Precision)</option>
+                <option value="16">FP16 (Half Precision)</option>
+                <option value="8" selected>INT8 (CMSIS-NN / TFLite Quantized)</option>
+                <option value="4">INT4 (Ultra-Compact Weight Packing)</option>
+              </select>
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Channel Pruning Sparsity</span><span class="vtag" id="lbl-sp">35%</span></div>
+              <input type="range" id="sp-sl" min="0" max="85" step="5" value="35" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Base Model Parameters (K)</span><span class="vtag" id="lbl-pk">180K</span></div>
+              <input type="range" id="pk-sl" min="40" max="800" step="20" value="180" />
+            </div>
+            
+            <div class="ptitle" style="margin-top:0.25rem;"><span>Interactive 16x16 MCU Input Grid</span></div>
+            <div class="btns">
+              <button class="btn pri" id="pre-bolt" type="button">Load Bolt</button>
+              <button class="btn" id="pre-gear" type="button">Load Gear</button>
+              <button class="btn" id="pre-clear" type="button">Clear</button>
+            </div>
+            <div class="cbox"><canvas id="pad-canvas" width="256" height="256" style="max-width:256px;cursor:crosshair;"></canvas></div>
+            <div id="pad-pred" style="font-weight:700;color:var(--ac);font-size:0.9rem;"></div>
+        
+          </div>
+          <div class="panel">
+            <div class="ptitle"><span>Pareto Latency vs Accuracy &amp; SRAM Check</span><span class="badge" id="fit-badge">FITS IN SRAM</span></div>
+            <div class="kpis">
+              <div class="kpi"><span class="klbl">SRAM Arena</span><span class="kval" id="k-sram">0 KB</span></div>
+              <div class="kpi"><span class="klbl">Latency</span><span class="kval" id="k-lat">0 ms</span></div>
+              <div class="kpi"><span class="klbl">Top-1 Acc</span><span class="kval" id="k-acc">0%</span></div>
+              <div class="kpi"><span class="klbl">Throughput</span><span class="kval" id="k-fps">0 FPS</span></div>
+            </div>
+            <div class="cbox"><canvas id="pareto-canvas" width="640" height="310"></canvas></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0761 · PROJECT_0761_tinyml_image_classifier_on_microcontroller</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const hwEl = document.getElementById("hw-sel"), bitEl = document.getElementById("bit-sel");
+        const spEl = document.getElementById("sp-sl"), pkEl = document.getElementById("pk-sl");
+        const canvas = document.getElementById("pareto-canvas"), ctx = canvas.getContext("2d");
+
+        function sim(pk, sp, b) {
+          const eff = pk * 1000 * (1 - sp * 0.88);
+          const sram = (eff * (b / 8)) / 1024 + 42;
+          const simd = {32:1, 16:1.8, 8:3.4, 4:4.9}[b];
+          const lat = Math.max(1.4, (pk * 0.085) * (1 - 0.62 * sp) / simd);
+          const qDrop = {32:0, 16:0.002, 8:0.009, 4:0.042}[b];
+          const acc = Math.max(0.55, 0.945 - qDrop - 0.14 * Math.pow(sp, 2.3));
+          return { sram, lat, acc };
+        }
+
+        function update() {
+          const budget = parseFloat(hwEl.value), bits = parseInt(bitEl.value, 10);
+          const sp = parseFloat(spEl.value) / 100, pk = parseFloat(pkEl.value);
+          document.getElementById("lbl-sp").textContent = Math.round(sp * 100) + "%";
+          document.getElementById("lbl-pk").textContent = pk + "K";
+
+          const cur = sim(pk, sp, bits);
+          const fits = cur.sram <= budget;
+          document.getElementById("k-sram").textContent = cur.sram.toFixed(1) + " KB";
+          document.getElementById("k-lat").textContent = cur.lat.toFixed(2) + " ms";
+          document.getElementById("k-acc").textContent = (cur.acc * 100).toFixed(1) + "%";
+          document.getElementById("k-fps").textContent = Math.round(1000 / cur.lat) + " FPS";
+          const fb = document.getElementById("fit-badge");
+          fb.textContent = fits ? "FITS IN SRAM" : "SRAM OVERFLOW";
+          fb.style.color = fits ? "#34d399" : "#f43f5e";
+          fb.style.borderColor = fits ? "#34d399" : "#f43f5e";
+
+          const W = canvas.width, H = canvas.height, pad = 42;
+          ctx.fillStyle = "#131722";
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = "rgba(255,255,255,0.14)";
+          ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+          const maxLat = Math.max(25, sim(pk, 0, 32).lat * 1.1);
+          const configs = [[32,"#94a3b8"],[16,"#38bdf8"],[8,"#f59e0b"],[4,"#f43f5e"]];
+          configs.forEach(([b, col]) => {
+            ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+            [0, 0.25, 0.5, 0.75].forEach((s, idx) => {
+              const p = sim(pk, s, b);
+              const x = pad + (p.lat / maxLat) * (W - pad * 2);
+              const y = H - pad - ((p.acc - 0.55) / 0.42) * (H - pad * 2);
+              if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+          });
+          const cx = pad + (cur.lat / maxLat) * (W - pad * 2);
+          const cy = H - pad - ((cur.acc - 0.55) / 0.42) * (H - pad * 2);
+          ctx.fillStyle = "#22c55e";
+          ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "600 12px Inter, sans-serif";
+          ctx.fillText("Latency (ms) vs Quantized Accuracy (%)", pad, 24);
+        }
+        [hwEl, bitEl, spEl, pkEl].forEach((e) => e.addEventListener("input", update));
+        update();
+        
+        const pad = document.getElementById("pad-canvas");
+        const pCtx = pad.getContext("2d");
+        const grid = new Float32Array(256);
+        let drawing = false;
+
+        function renderPad() {
+          pCtx.fillStyle = "#0b0d12";
+          pCtx.fillRect(0, 0, 256, 256);
+          let edgeSum = 0, centerSum = 0, ringSum = 0;
+          for (let y = 0; y < 16; y++) {
+            for (let x = 0; x < 16; x++) {
+              const v = grid[y * 16 + x];
+              if (v > 0) {
+                pCtx.fillStyle = `rgba(245, 158, 11, ${v})`;
+                pCtx.fillRect(x * 16, y * 16, 15, 15);
+              }
+              const r = Math.hypot(x - 7.5, y - 7.5);
+              if (r < 3.5) centerSum += v;
+              else if (r < 6.5) ringSum += v;
+              else edgeSum += v;
+            }
+          }
+          const tot = centerSum + ringSum + edgeSum + 1e-5;
+          const sBolt = Math.exp(centerSum * 0.6 - ringSum * 0.2);
+          const sGear = Math.exp(ringSum * 0.7 - centerSum * 0.15);
+          const sBlank = Math.exp(Math.max(0, 4 - tot));
+          const norm = sBolt + sGear + sBlank;
+          const cls = tot < 1.5 ? ["Idle / Blank", sBlank / norm] : sGear > sBolt ? ["Cog / Gear", sGear / norm] : ["Fastener / Bolt", sBolt / norm];
+          document.getElementById("pad-pred").textContent = `INT8 Micro-Pred: ${cls[0]} (${(cls[1]*100).toFixed(1)}%)`;
+        }
+        function paintAt(ev) {
+          const rect = pad.getBoundingClientRect();
+          const gx = Math.floor(((ev.clientX - rect.left) / rect.width) * 16);
+          const gy = Math.floor(((ev.clientY - rect.top) / rect.height) * 16);
+          for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+            const nx = gx + dx, ny = gy + dy;
+            if (nx >= 0 && nx < 16 && ny >= 0 && ny < 16) grid[ny * 16 + nx] = 1;
+          }
+          renderPad();
+        }
+        pad.addEventListener("pointerdown", (e) => { drawing = true; paintAt(e); });
+        pad.addEventListener("pointermove", (e) => { if (drawing) paintAt(e); });
+        window.addEventListener("pointerup", () => { drawing = false; });
+        document.getElementById("pre-clear").addEventListener("click", () => { grid.fill(0); renderPad(); });
+        document.getElementById("pre-bolt").addEventListener("click", () => {
+          grid.fill(0);
+          for (let y = 3; y <= 12; y++) for (let x = 6; x <= 9; x++) grid[y * 16 + x] = 1;
+          for (let x = 4; x <= 11; x++) { grid[3 * 16 + x] = 1; grid[4 * 16 + x] = 1; }
+          renderPad();
+        });
+        document.getElementById("pre-gear").addEventListener("click", () => {
+          grid.fill(0);
+          for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+            const r = Math.hypot(x - 7.5, y - 7.5);
+            if (r >= 3.5 && r <= 6.2) grid[y * 16 + x] = 1;
+          }
+          renderPad();
+        });
+        document.getElementById("pre-bolt").click();
+        
+  </script>
+</body>
+</html>

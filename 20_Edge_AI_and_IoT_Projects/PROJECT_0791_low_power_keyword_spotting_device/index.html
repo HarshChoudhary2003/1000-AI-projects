@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0791 · Low-Power Keyword Spotting Device | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0b0714; --s1: #140e24; --s2: #1f1636; --tx: #faf5ff;
+  --mu: #c4b5fd; --bd: rgba(168,85,247,0.25); --ac: #a855f7; --bt: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0791</span><span>·</span><span>Low-Power Keyword Spotting Device</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Low-Power Keyword Spotting Device</h1>
+        <p>Sub-milliwatt always-on audio DSP front-end and wake-word trigger console</p>
+      </div>
+      <span class="badge">Low-Power Audio & KWS</span>
+    </section>
+    
+        <section class="grid">
+          <div class="panel">
+            <div class="ptitle"><span>Wake-Word Phrase &amp; DSP Thresholds</span></div>
+            <div class="btns">
+              <button class="btn pri" data-kw="Hey Edge" type="button">"Hey Edge"</button>
+              <button class="btn" data-kw="Lights On" type="button">"Lights On"</button>
+              <button class="btn" data-kw="Fan Noise" type="button">Ambient Noise</button>
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>SNR (dB)</span><span class="vtag" id="lbl-snr">16 dB</span></div>
+              <input type="range" id="snr-sl" min="-5" max="30" step="1" value="16" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>VAD Energy Gate</span><span class="vtag" id="lbl-vad">0.22</span></div>
+              <input type="range" id="vad-sl" min="0.05" max="0.65" step="0.01" value="0.22" />
+            </div>
+            <div class="kpis">
+              <div class="kpi"><span class="klbl">Detected KWS</span><span class="kval" id="k-kw">Hey Edge</span></div>
+              <div class="kpi"><span class="klbl">Frame Energy</span><span class="kval" id="k-eng">0.72</span></div>
+              <div class="kpi"><span class="klbl">Confidence</span><span class="kval" id="k-cf">94%</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ptitle"><span>16-Band Mel Filterbank &amp; PCM Frame</span><span class="badge">ULTRA-LOW POWER DSP</span></div>
+            <div class="cbox"><canvas id="mel-c" width="640" height="290"></canvas></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0791 · PROJECT_0791_low_power_keyword_spotting_device</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const snrEl = document.getElementById("snr-sl"), vadEl = document.getElementById("vad-sl");
+        const canvas = document.getElementById("mel-c"), ctx = canvas.getContext("2d");
+        let activeKw = "Hey Edge";
+
+        function drawAudio() {
+          const snr = parseFloat(snrEl.value), vad = parseFloat(vadEl.value);
+          document.getElementById("lbl-snr").textContent = snr + " dB";
+          document.getElementById("lbl-vad").textContent = vad.toFixed(2);
+          const peakBand = activeKw === "Hey Edge" ? 5 : activeKw === "Lights On" ? 10 : 2;
+          const baseAmp = activeKw === "Fan Noise" ? 0.24 : 0.86;
+          const noise = Math.max(0.02, 0.35 * Math.pow(10, -snr / 25));
+
+          const bands = [];
+          let sumE = 0;
+          for (let b = 0; b < 16; b++) {
+            const val = Math.min(1, baseAmp * Math.exp(-Math.pow((b - peakBand) / 2.6, 2)) + noise * ((b % 3) + 1) * 0.35);
+            bands.push(val); sumE += val;
+          }
+          const avgE = sumE / 16;
+          const triggered = avgE >= vad && activeKw !== "Fan Noise";
+          document.getElementById("k-eng").textContent = avgE.toFixed(2);
+          document.getElementById("k-kw").textContent = avgE < vad ? "VAD SLEEP" : activeKw;
+          document.getElementById("k-cf").textContent = triggered ? Math.min(98, Math.round(78 + snr * 0.6)) + "%" : "Idle";
+
+          const W = canvas.width, H = canvas.height;
+          ctx.fillStyle = "#140e24"; ctx.fillRect(0, 0, W, H);
+          const bw = (W - 40) / 16;
+          bands.forEach((v, i) => {
+            const h = v * (H - 55);
+            ctx.fillStyle = v > vad ? "#a855f7" : "#4c1d95";
+            ctx.fillRect(20 + i * bw + 4, H - h - 24, bw - 8, h);
+            ctx.fillStyle = "#c4b5fd"; ctx.font = "600 10px Inter, sans-serif";
+            ctx.fillText("M" + (i + 1), 20 + i * bw + 6, H - 8);
+          });
+          const vy = H - vad * (H - 55) - 24;
+          ctx.strokeStyle = "#f43f5e"; ctx.setLineDash([6, 4]);
+          ctx.beginPath(); ctx.moveTo(20, vy); ctx.lineTo(W - 20, vy); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        document.querySelectorAll("[data-kw]").forEach((b) => b.addEventListener("click", () => { activeKw = b.dataset.kw; drawAudio(); }));
+        [snrEl, vadEl].forEach((e) => e.addEventListener("input", drawAudio));
+        drawAudio();
+  </script>
+</body>
+</html>

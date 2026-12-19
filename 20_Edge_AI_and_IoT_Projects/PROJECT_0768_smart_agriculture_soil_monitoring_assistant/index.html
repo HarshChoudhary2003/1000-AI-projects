@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT_0768 · Smart Agriculture Soil Monitoring Assistant | Edge AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #040d0a; --s1: #0a1914; --s2: #112820; --tx: #ecfdf5;
+  --mu: #86efac; --bd: rgba(16,185,129,0.24); --ac: #10b981; --bt: #022c22;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  min-height: 100%; background: var(--bg); color: var(--tx);
+  font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; overflow-x: hidden;
+}
+.container { width: min(1220px, 100% - 2rem); margin-inline: auto; }
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--s1); border-bottom: 1px solid var(--bd); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 60px; flex-wrap: wrap; padding-block: 0.45rem; }
+.brand { font-weight: 700; font-size: 0.94rem; display: flex; align-items: center; gap: 0.5rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.nav a {
+  padding: 0.42rem 0.78rem; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--bd); background: var(--s2); color: var(--tx);
+}
+.nav a:hover { border-color: var(--ac); }
+.hero { padding: 1.4rem 0 1rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; }
+.hero p { color: var(--mu); font-size: 0.95rem; margin-top: 0.35rem; max-width: 68ch; }
+.badge { padding: 0.36rem 0.82rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--s2); border: 1px solid var(--ac); color: var(--ac); }
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.45fr); gap: 1.15rem; margin: 0.75rem 0 1.6rem; }
+.panel { background: var(--s1); border: 1px solid var(--bd); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.ptitle { font-family: 'Space Grotesk', sans-serif; font-size: 1.02rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.ctrl { display: flex; flex-direction: column; gap: 0.35rem; }
+.clbl { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
+.vtag { font-family: 'JetBrains Mono', monospace; color: var(--ac); }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+select { width: 100%; padding: 0.56rem 0.75rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-size: 0.88rem; }
+.btns { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn { padding: 0.52rem 0.9rem; border-radius: 10px; border: 1px solid var(--bd); background: var(--s2); color: var(--tx); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+.btn.pri { background: var(--ac); color: var(--bt); border-color: transparent; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0.65rem; }
+.kpi { background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.72rem; }
+.klbl { font-size: 0.72rem; color: var(--mu); display: block; }
+.kval { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ac); }
+.cbox { width: 100%; background: var(--s2); border: 1px solid var(--bd); border-radius: 12px; padding: 0.6rem; overflow: hidden; }
+canvas, svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+.twrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+th, td { text-align: left; padding: 0.48rem 0.55rem; border-bottom: 1px solid var(--bd); }
+th { color: var(--mu); font-weight: 600; }
+.footer { border-top: 1px solid var(--bd); padding: 1.15rem 0 1.75rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; font-size: 0.82rem; color: var(--mu); }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .container { width: min(100%, 100% - 1.1rem); } .panel { padding: 0.9rem; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="dot"></span><span>PROJECT_0768</span><span>·</span><span>Smart Agriculture Soil Monitoring Assistant</span></div>
+      <nav class="nav" aria-label="Navigation">
+        <a href="../index.html">Category 20 Portal</a>
+        <a href="../../showcase/index.html">1,000 AI Showcase</a>
+        <a href="README.md">README</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Smart Agriculture Soil Monitoring Assistant</h1>
+        <p>LoRaWAN volumetric soil moisture, EC salinity, and irrigation trigger telemetry</p>
+      </div>
+      <span class="badge">Sensor Telemetry & FFT</span>
+    </section>
+    
+        <section class="grid">
+          <div class="panel">
+            <div class="ptitle"><span>Sensor Bus &amp; Bearing Controls</span><button class="btn pri" id="run-btn" type="button">Pause Bus</button></div>
+            <div class="ctrl">
+              <div class="clbl"><span>Primary Cadence (RPM / Hz)</span><span class="vtag" id="lbl-rpm">1800 RPM</span></div>
+              <input type="range" id="rpm-sl" min="600" max="3600" step="100" value="1800" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Fault Harmonic / Spike Intensity</span><span class="vtag" id="lbl-flt">0.80 g</span></div>
+              <input type="range" id="flt-sl" min="0" max="2.0" step="0.1" value="0.8" />
+            </div>
+            <div class="ctrl">
+              <div class="clbl"><span>Z-Score Alarm Threshold</span><span class="vtag" id="lbl-z">2.5 sigma</span></div>
+              <input type="range" id="z-sl" min="1.2" max="4.5" step="0.1" value="2.5" />
+            </div>
+            <div class="kpis">
+              <div class="kpi"><span class="klbl">Peak FFT Freq</span><span class="kval" id="k-freq">30 Hz</span></div>
+              <div class="kpi"><span class="klbl">Estimated RUL</span><span class="kval" id="k-rul">470 hrs</span></div>
+              <div class="kpi"><span class="klbl">Bus Status</span><span class="kval" id="k-stat">NOMINAL</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ptitle"><span>Time-Domain Signal &amp; Live DFT Magnitude</span><span class="badge">LIVE EDGE DSP</span></div>
+            <div class="cbox"><canvas id="wave-c" width="640" height="190"></canvas></div>
+            <div class="cbox"><canvas id="fft-c" width="640" height="180"></canvas></div>
+          </div>
+        </section>
+  </main>
+
+  <footer class="container footer">
+    <span>PROJECT_0768 · PROJECT_0768_smart_agriculture_soil_monitoring_assistant</span>
+    <span>Streamlit Twin: <code>streamlit run app.py</code></span>
+  </footer>
+
+  <script>
+
+        const rpmEl = document.getElementById("rpm-sl"), fltEl = document.getElementById("flt-sl"), zEl = document.getElementById("z-sl");
+        const wC = document.getElementById("wave-c"), wCtx = wC.getContext("2d");
+        const fC = document.getElementById("fft-c"), fCtx = fC.getContext("2d");
+        let run = true, ph = 0;
+
+        function tickBus() {
+          const rpm = parseInt(rpmEl.value, 10), flt = parseFloat(fltEl.value), zCut = parseFloat(zEl.value);
+          document.getElementById("lbl-rpm").textContent = rpm + " RPM";
+          document.getElementById("lbl-flt").textContent = flt.toFixed(2) + " g";
+          document.getElementById("lbl-z").textContent = zCut.toFixed(1) + " sigma";
+
+          const N = 128, fs = 256, f0 = rpm / 60, bpfo = f0 * 3.15;
+          const samples = new Float32Array(N);
+          let peakAbs = 0;
+          for (let n = 0; n < N; n++) {
+            const t = (n / fs) + ph * 0.04;
+            const v = Math.sin(2 * Math.PI * f0 * t) + flt * Math.sin(2 * Math.PI * bpfo * t) + 0.16 * Math.sin(n * 19.3 + ph);
+            samples[n] = v;
+            if (Math.abs(v) > peakAbs) peakAbs = Math.abs(v);
+          }
+
+          // Real DFT across 48 frequency bins
+          const bins = [];
+          let maxMag = 0, peakBin = 0;
+          for (let k = 1; k <= 48; k++) {
+            let re = 0, im = 0;
+            const f = (k * fs) / N;
+            for (let n = 0; n < N; n++) {
+              const ang = (2 * Math.PI * k * n) / N;
+              re += samples[n] * Math.cos(ang);
+              im -= samples[n] * Math.sin(ang);
+            }
+            const mag = Math.hypot(re, im) / (N / 2);
+            bins.push({ f, mag });
+            if (mag > maxMag) { maxMag = mag; peakBin = f; }
+          }
+
+          document.getElementById("k-freq").textContent = Math.round(peakBin) + " Hz";
+          document.getElementById("k-rul").textContent = Math.max(12, Math.round(720 - flt * 310)) + " hrs";
+          const st = document.getElementById("k-stat");
+          const alertOn = peakAbs > zCut * 0.72;
+          st.textContent = alertOn ? "FAULT ALARM" : "NOMINAL";
+          st.style.color = alertOn ? "#f43f5e" : "#10b981";
+
+          wCtx.fillStyle = "#040d0a"; wCtx.fillRect(0, 0, wC.width, wC.height);
+          wCtx.strokeStyle = alertOn ? "#fbbf24" : "#10b981"; wCtx.lineWidth = 2.2; wCtx.beginPath();
+          for (let i = 0; i < N; i++) {
+            const x = (i / (N - 1)) * wC.width, y = wC.height * 0.5 - samples[i] * (wC.height * 0.16);
+            if (i === 0) wCtx.moveTo(x, y); else wCtx.lineTo(x, y);
+          }
+          wCtx.stroke();
+
+          fCtx.fillStyle = "#061510"; fCtx.fillRect(0, 0, fC.width, fC.height);
+          const bw = (fC.width - 24) / bins.length;
+          bins.forEach((b, i) => {
+            const bh = Math.min(fC.height - 28, (b.mag / Math.max(1.5, maxMag)) * (fC.height - 32));
+            fCtx.fillStyle = b.f > 50 && flt > 0.9 ? "#f43f5e" : "#34d399";
+            fCtx.fillRect(12 + i * bw, fC.height - bh - 18, bw - 2, bh);
+          });
+          fCtx.fillStyle = "#86efac"; fCtx.font = "600 11px Inter, sans-serif";
+          fCtx.fillText("Real-Time Discrete Fourier Transform (DFT) Harmonic Spectrum", 12, 15);
+          if (run) { ph += 0.12; requestAnimationFrame(tickBus); }
+        }
+        document.getElementById("run-btn").addEventListener("click", (e) => {
+          run = !run; e.target.textContent = run ? "Pause Bus" : "Resume Bus";
+          if (run) requestAnimationFrame(tickBus);
+        });
+        [rpmEl, fltEl, zEl].forEach((e) => e.addEventListener("input", () => { if (!run) tickBus(); }));
+        tickBus();
+  </script>
+</body>
+</html>

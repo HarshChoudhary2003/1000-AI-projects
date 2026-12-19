@@ -2,3 +2,6 @@ matplotlib
 numpy
 scikit-learn
 tensorflow
+pandas>=2.0.0
+streamlit>=1.32.0
+plotly>=5.18.0

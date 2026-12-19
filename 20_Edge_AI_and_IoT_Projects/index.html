@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category 20 · Edge AI &amp; IoT Command Portal (0761–0800)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="pcb-grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../showcase/index.html">
+        <span class="led-dot" aria-hidden="true"></span>
+        <span>1,000 AI Projects</span>
+        <span class="sep">/</span>
+        <strong>Category 20 · Edge AI &amp; IoT</strong>
+      </a>
+      <nav class="topbar-actions" aria-label="Portal Navigation">
+        <a class="btn-ghost" href="../showcase/index.html">All Categories</a>
+        <a class="btn-ghost" href="README.md">Docs</a>
+        <button id="copy-cli-btn" class="btn-primary" type="button">Copy Streamlit Launch</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="chip-tag">SILICON BENCHMARK · MCU / NPU / IOT FLEET READY</span>
+        <h1>Edge AI &amp; IoT Operations Command Portal</h1>
+        <p class="hero-sub">
+          40 interactive, hardware-constrained Edge AI studios covering <strong>TinyML INT8/INT4 Quantization</strong>,
+          <strong>Real-Time NMS Edge Vision</strong>, <strong>Bearing Vibration FFT &amp; IMU Fall Sensors</strong>,
+          <strong>MFCC Wake-Word DSP</strong>, <strong>24h Battery/Energy MPC</strong>, and <strong>Federated Learning OTA Ops</strong>.
+        </p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span class="stat-num">40</span><span class="stat-lbl">Edge Studios</span></div>
+        <div class="stat-box"><span class="stat-num">6</span><span class="stat-lbl">Hardware Tracks</span></div>
+        <div class="stat-box"><span class="stat-num">0761–0800</span><span class="stat-lbl">Project IDs</span></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="search-input" type="search" placeholder="Search 40 Edge AI labs by ID, hardware target, protocol, or model (e.g. INT8, FFT, 0776, MQTT, KWS)..." autocomplete="off" />
+      <div id="track-filters" class="filter-pills">
+        <button class="pill active" data-track="all" type="button">All (40)</button>
+        <button class="pill" data-track="tinyml_quant" type="button">TinyML &amp; Quantization (7)</button>
+        <button class="pill" data-track="edge_vision" type="button">Edge Vision (9)</button>
+        <button class="pill" data-track="iot_telemetry" type="button">Telemetry &amp; FFT (12)</button>
+        <button class="pill" data-track="edge_audio" type="button">Audio &amp; KWS (2)</button>
+        <button class="pill" data-track="energy_grid" type="button">Energy &amp; Battery (4)</button>
+        <button class="pill" data-track="federated_ops" type="button">Federated &amp; Twin (6)</button>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <span id="results-count">Showing 40 of 40 studios</span>
+      <code>streamlit run app.py</code>
+    </div>
+
+    <section id="cards-grid" class="cards-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer container">
+    <span>Category 20 · Edge AI and IoT Projects (0761–0800)</span>
+    <span>Part of the 1,000 AI Projects Implementation Library</span>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
